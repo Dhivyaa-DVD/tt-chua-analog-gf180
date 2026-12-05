@@ -1,0 +1,9 @@
+# 128 -> 127 at 2.5 ms with bit 7 falling 1 us after bits 0-6 rise: code 255 for 1 us
+0 PWL(0 0 2.5m 0 2.500002m VDD)
+1 PWL(0 0 2.5m 0 2.500002m VDD)
+2 PWL(0 0 2.5m 0 2.500002m VDD)
+3 PWL(0 0 2.5m 0 2.500002m VDD)
+4 PWL(0 0 2.5m 0 2.500002m VDD)
+5 PWL(0 0 2.5m 0 2.500002m VDD)
+6 PWL(0 0 2.5m 0 2.500002m VDD)
+7 PWL(0 0 10u VDD 2.501m VDD 2.501002m 0)

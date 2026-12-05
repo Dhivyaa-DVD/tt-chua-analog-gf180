@@ -1,0 +1,37 @@
+#!/bin/bash
+# Build the layout: python -> draw.tcl -> magic (.mag/.gds/.lef) -> magic DRC -> extraction.
+# Usage: scripts/layout/build.sh   (from anywhere; needs `source tools/env.sh` for `an`)
+set -e
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/tools/env.sh"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/../.." && pwd)"
+B="$ROOT/build/layout"
+mkdir -p "$B" "$ROOT/gds" "$ROOT/lef" "$ROOT/mag" "$ROOT/netlist"
+cp "$ROOT/../tools/build/tt-chua-gf/tt/tech/gf180mcuD/def/analog/tt_analog_2x2.def" "$B/"
+python3 "$HERE/build_top.py" "$B"
+cat > "$B/run.tcl" <<TCL
+source $B/draw.tcl
+select top cell
+cellname rename tt_um_chua_analog_gf180 tt_um_chua_analog_gf180
+cd $ROOT/mag
+save tt_um_chua_analog_gf180
+cellname list top
+gds write $ROOT/gds/tt_um_chua_analog_gf180.gds
+lef write $ROOT/lef/tt_um_chua_analog_gf180.lef -hide -pinonly
+drc euclidean on
+drc style drc(full)
+drc check
+drc catchup
+set n [drc listall count total]
+puts "DRCCOUNT \$n"
+set fo [open $B/magic_drc.txt w]
+puts \$fo "magic DRC (drc(full)) total: \$n"
+foreach {msg boxes} [drc listall why] { puts \$fo "[llength \$boxes] :: \$msg :: [lrange \$boxes 0 2]" }
+close \$fo
+quit -noprompt
+TCL
+cd "$B"
+an bash -c 'magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc run.tcl' > "$B/magic_build.log" 2>&1 || true
+"$ROOT/../tools/venv-gf180-analog/bin/python" "$HERE/add_hres.py" "$ROOT/gds/tt_um_chua_analog_gf180.gds"
+grep -E "DRCCOUNT|rror" "$B/magic_build.log" | head -20
+cat "$B/magic_drc.txt" | head -40

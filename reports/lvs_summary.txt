@@ -1,0 +1,8 @@
+LVS source: /home/brianm/projects/embedded/chua-tapeout/analog-chua-gf180/gds/tt_um_chua_analog_gf180.gds (magic gds read + extract), reference: netlist/tt_um_chua_analog_gf180.spice
+Final result: Circuits match uniquely.
+No property errors (strict W)
+total devices: layout 823, netlist 823
+DEVCHECK PASS: identical device sizes and counts
+Negative test (reference with MREF = 4 x W10/L8 instead of 40 x W1/L8):
+  netgen: Final result: Circuits match uniquely. / 1 property-error report(s)
+  devcheck: DEVCHECK FAIL

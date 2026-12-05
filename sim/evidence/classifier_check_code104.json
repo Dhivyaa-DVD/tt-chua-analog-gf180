@@ -1,0 +1,17 @@
+{
+ "note": "Classifier check: code 104, typical 27 C, 10 ms. The previous netlist (NMOS-only clamps) is the case the design review found periodic; the classifier finds period 12. The current netlist (transmission-gate clamps) is aperiodic at code 104.",
+ "previous_netlist": {
+  "cls": "periodic-window",
+  "period": 12,
+  "npeaks": 1151,
+  "switches": 192,
+  "v1pp": 0.4758418600000003
+ },
+ "current_netlist": {
+  "cls": "double-scroll",
+  "period": null,
+  "npeaks": 1097,
+  "switches": 198,
+  "v1pp": 0.4790976899999999
+ }
+}

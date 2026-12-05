@@ -1,0 +1,9 @@
+# 127 -> 128 at 2.5 ms with bit 7 rising 50 ns after bits 0-6 fall: code 0 for 50 ns
+0 PWL(0 0 10u VDD 2.5m VDD 2.500002m 0)
+1 PWL(0 0 10u VDD 2.5m VDD 2.500002m 0)
+2 PWL(0 0 10u VDD 2.5m VDD 2.500002m 0)
+3 PWL(0 0 10u VDD 2.5m VDD 2.500002m 0)
+4 PWL(0 0 10u VDD 2.5m VDD 2.500002m 0)
+5 PWL(0 0 10u VDD 2.5m VDD 2.500002m 0)
+6 PWL(0 0 10u VDD 2.5m VDD 2.500002m 0)
+7 PWL(0 0 2.50005m 0 2.500052m VDD)

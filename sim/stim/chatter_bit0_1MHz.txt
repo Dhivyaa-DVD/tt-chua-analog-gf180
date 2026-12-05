@@ -1,0 +1,2 @@
+# code 128, bit 0 toggles at 1 MHz from 2.5 ms (128 <-> 129 chatter, a noisy switch)
+0 PULSE(0 VDD 2.5m 2n 2n 498n 1u)

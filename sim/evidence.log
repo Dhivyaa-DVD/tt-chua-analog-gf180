@@ -1,0 +1,9 @@
+{"v1pp": 1.5352, "v2pp": 1.0893, "vlpp": 2.0393, "switches": 480, "period": 1, "cls": "periodic-2lobe", "rail": true, "fpeak_hz": 120000.0, "tag": "ev_start_noreset_ff_85", "vcm": 1.9806, "idd": 0.0004}
+{"v1pp": 1.492, "v2pp": 1.1442, "vlpp": 2.2936, "switches": 375, "period": 1, "cls": "periodic-2lobe", "rail": true, "fpeak_hz": 94000.3765, "tag": "ev_start_noreset", "vcm": 1.9798, "idd": 0.0003}
+{"v1pp": 1.4066, "v2pp": 1.1554, "vlpp": 2.5005, "switches": 298, "period": 1, "cls": "periodic-2lobe", "rail": true, "fpeak_hz": 74500.3163, "tag": "ev_start_noreset_ss_m40", "vcm": 1.9799, "idd": 0.0002}
+{"v1pp": 0.4298, "v2pp": 0.1044, "vlpp": 0.2831, "switches": 80, "period": null, "cls": "double-scroll", "rail": false, "fpeak_hz": 21999.9895, "tag": "ev_start_slowramp", "vcm": 1.98, "idd": 0.0003}
+{"v1pp": 0.3724, "v2pp": 0.087, "vlpp": 0.2427, "switches": 132, "period": null, "cls": "double-scroll", "rail": false, "fpeak_hz": 12916.6867, "tag": "ev_sw128_160", "vcm": 1.98, "idd": 0.0003}
+{"v1pp": 0.4298, "v2pp": 0.1044, "vlpp": 0.2831, "switches": 133, "period": null, "cls": "double-scroll", "rail": false, "fpeak_hz": 18899.9947, "tag": "ev_nom128_kick", "vcm": 1.9801, "idd": 0.0003}
+{"v1pp": 0.4882, "v2pp": 0.1242, "vlpp": 0.3261, "switches": 70, "period": null, "cls": "double-scroll", "rail": false, "fpeak_hz": 16250.0314, "tag": "ev_sw128_100", "vcm": 1.98, "idd": 0.0003}
+{"v1pp": 0.4298, "v2pp": 0.1044, "vlpp": 0.2831, "switches": 129, "period": null, "cls": "double-scroll", "rail": false, "fpeak_hz": 20999.9099, "tag": "ev_nom128", "vcm": 1.9799, "idd": 0.0003}
+done

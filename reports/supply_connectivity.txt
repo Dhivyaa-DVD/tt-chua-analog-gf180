@@ -1,0 +1,12 @@
+M4 stripes by net root: [[1.0], [4.0], [352.0], [356.0], [600.0], [604.0], [703.0], [707.0]]
+ptap islands: 70 by stripe x: {(356.0,): 6, (604.0,): 43, (4.0,): 21} NOT metal-connected to a stripe: 0 []
+ntap islands: 24 by stripe x: {(352.0,): 16, (600.0,): 8} NOT metal-connected to a stripe: 0 []
+cap array (x362-477,y18-207) -> S/D diffusions tied directly to power stripes at x: {(604.0,): 142}
+OTA column + clamps (x500-560,y15-258) -> S/D diffusions tied directly to power stripes at x: {(604.0,): 80, (600.0,): 7}
+output buffers (x205-330,y9-58) -> S/D diffusions tied directly to power stripes at x: {(356.0,): 15, (352.0,): 3}
+digital row inverters/switches (x255-330,y285-310) -> S/D diffusions tied directly to power stripes at x: {(352.0,): 17, (356.0,): 9}
+tie cells (x28-205,y299-310) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 24}
+DAC unit array (x24-318,y235-283) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 287}
+MND unit array (x140-288,y216-222) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 12}
+DAC pmos mirror (x148-210,y290-300) -> S/D diffusions tied directly to power stripes at x: {(352.0,): 7}
+MREF unit array (x57-241,y109-118) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 30}
