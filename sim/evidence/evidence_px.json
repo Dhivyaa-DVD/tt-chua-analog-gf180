@@ -22,7 +22,7 @@
   }
  },
  "sensitivity": {
-  "kick": "1 nA x 100 ns into v1 at 4 ms, on the attractor (dV ~ 25 uV on C1 = 4 pF)",
+  "kick": "1 nA x 100 ns into v1 at 4 ms, on the attractor (0.1 fC: 25 uV on C1 = 4 pF; dv_after_kick_V is the measured median |dV1| 2-20 us after the kick)",
   "code128": {
    "cls": "double-scroll",
    "kick_time_ms": 4.0,

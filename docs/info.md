@@ -34,11 +34,11 @@ double scroll.
 2. Set `ui_in` to 128 (0x80).
 3. Hold `rst_n` low for at least 20 µs, then release it.
 4. Look for the double scroll: two spirals, with V1 about ±0.2 V around 1.98 V. The spiral
-   frequency is about 165 kHz at room temperature (130–225 kHz over process and temperature).
+   frequency is about 165 kHz at room temperature (130–223 kHz over process and temperature).
 5. If you see a single spiral, a small closed loop, or a large square loop, change the code by 8
-   and do steps 3 and 4 again. Typical behaviour against code at 27 °C:
+   and do steps 3 and 4 again. Typical behavior against code at 27 °C:
 
-   | Codes | Behaviour |
+   | Codes | Behavior |
    |---|---|
    | 0..64 | fixed point or a periodic single-lobe oscillation |
    | about 72 | single scroll (chaotic, one lobe) |

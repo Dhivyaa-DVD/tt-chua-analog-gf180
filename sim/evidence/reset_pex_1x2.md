@@ -56,13 +56,18 @@ Largest |V − vcm| with `rst_n` low: 0.192 mV over 45 conditions.
 
 ## Pulse: start on the large cycle (no reset at power-up), `rst_n` low at 2 ms for W
 
-Each cell: largest |V − vcm| at the end of the pulse, against the settled vcm (hold result at the same corner, temperature and supply), / class after release (`L` large cycle, `D` double scroll, `w` periodic window, `p` periodic, `x` stopped).
+Each cell: largest |V − vcm| at the end of the pulse, against the settled vcm (hold result at the same corner, temperature and supply), / class after release (`L` large cycle, `D` double scroll, `w` periodic window, `p` periodic, `s` single scroll, `x` stopped; class over 3.0–4.5 ms, lobe switches counted with a fixed ±40 mV hysteresis around vcm).
 
 | corner | T [°C] | VDD [V] | before | 5 µs | 10 µs | 20 µs |
 |---|---|---|---|---|---|---|
-| ss | -40 | 3 | L | 31.88 mV / L | 7.24 mV / D | 0.33 mV / D |
+| ss | -40 | 3 | L | 31.88 mV / L | 7.24 mV / s | 0.33 mV / s |
 | ss | 85 | 3 | L | 49.29 mV / D | 9.93 mV / D | 0.33 mV / D |
 | sf | -40 | 3 | L | 58.91 mV / L | 10.40 mV / D | 0.33 mV / D |
 | typical | 27 | 3.3 | L | 81.62 mV / L | 13.16 mV / D | 0.32 mV / D |
 
 At 20 µs: largest residual 0.33 mV; every run leaves the large cycle: True.
+
+Single scroll after the release (V1 stays on one side of vcm over 3.0–4.5 ms):
+
+- ss -40 °C, 3 V, 10 µs: V1 -121 to +31 mV around vcm
+- ss -40 °C, 3 V, 20 µs: V1 -121 to +31 mV around vcm

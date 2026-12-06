@@ -1,6 +1,9 @@
+# 1x2 layout, code 40 (periodic orbit), typical 27 C, 1 ms, gear, largest time step 20 ns.
+# full = netlist/tt_um_chua_analog_gf180_pex.spice (812 MOSFETs), merged = netlist/tt_um_chua_analog_gf180_pex_sim.spice (157 instances).
+# Runs from the independent review (same netlists up to element order), compared with scripts/merge_equiv.py.
 full: sim/runs/eqp_pex  merged: sim/runs/eqp_pex_sim
-V1-vcm: max |full - merged| over the run = 4.79 mV (signal 300 mVpp)
-V2-vcm: max |full - merged| over the run = 2.25 mV (signal 212 mVpp)
-VL-vcm: max |full - merged| over the run = 3.89 mV (signal 366 mVpp)
-eqp_pex {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.29996384, 'v2pp': 0.2117774499999998, 'fspec_hz': 175491.2254387238, 'idd': 0.00028760590586050696, 'vbn': 0.822631264, 'vcm': 1.98015427}
-eqp_pex_sim {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.30002050999999996, 'v2pp': 0.2117747299999999, 'fspec_hz': 175491.2254387238, 'idd': 0.0002876061580860957, 'vbn': 0.822631336, 'vcm': 1.98016774}
+V1-vcm: max |full - merged| over the run = 0.0001 mV (signal 289 mVpp)
+V2-vcm: max |full - merged| over the run = 0.0002 mV (signal 206 mVpp)
+VL-vcm: max |full - merged| over the run = 0.0002 mV (signal 357 mVpp)
+eqp_pex {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.2885962000000002, 'v2pp': 0.2058775100000001, 'fspec_hz': 175491.2254387238, 'idd': 0.00027807862923263834, 'vbn': 0.81907275, 'vcm': 1.97990742}
+eqp_pex_sim {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.2885962000000002, 'v2pp': 0.2058775100000001, 'fspec_hz': 175491.2254387238, 'idd': 0.00027807862923368834, 'vbn': 0.81907275, 'vcm': 1.97990742}
