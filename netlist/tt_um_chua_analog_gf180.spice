@@ -50,7 +50,7 @@ XM5 tail vbias vss vss nfet_03v3 w=1u l=8u m=16
 .ends ota_r
 
 .subckt tt_um_chua_analog_gf180 VGND VDPWR ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7] uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7] uio_in[0] uio_in[1] uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7] uio_out[0] uio_out[1] uio_out[2] uio_out[3] uio_out[4] uio_out[5] uio_out[6] uio_out[7] uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5] uio_oe[6] uio_oe[7] ua[0] ua[1] ua[2] ua[3] ua[4] ua[5] ua[6] ua[7] ena clk rst_n
-* ---- bias: resistor reference -> ua[3] (also on ua[3] for trim/override)
+* ---- bias: resistor reference -> vbn (also on ua[3] for trim/override)
 XRB0 VDPWR RB_n1 VGND ppolyf_u_1k r_width=1u r_length=40u
 XRB1 RB_n1 RB_n2 VGND ppolyf_u_1k r_width=1u r_length=40u
 XRB2 RB_n2 RB_n3 VGND ppolyf_u_1k r_width=1u r_length=40u
@@ -58,7 +58,7 @@ XRB3 RB_n3 RB_n4 VGND ppolyf_u_1k r_width=1u r_length=40u
 XRB4 RB_n4 RB_n5 VGND ppolyf_u_1k r_width=1u r_length=40u
 XRB5 RB_n5 ua[3] VGND ppolyf_u_1k r_width=1u r_length=40u
 XMREF ua[3] ua[3] VGND VGND nfet_03v3 w=1u l=8u m=40
-* ua[3] is wired straight to ua[3]
+* ua[3] is wired straight to vbn
 * ---- mid-rail reference vcm = 0.6*VDPWR
 XRVT0 VDPWR RVT_n1 VGND ppolyf_u_1k r_width=1u r_length=40u
 XRVT1 RVT_n1 vcm VGND ppolyf_u_1k r_width=1u r_length=40u
@@ -117,7 +117,7 @@ XMI1P7 bn7 ui_in[7] VDPWR VDPWR pfet_03v3 w=1u l=0.28u
 XMI1N7 bn7 ui_in[7] VGND VGND nfet_03v3 w=0.5u l=0.28u
 XMIDF dsrcf ua[3] VGND VGND nfet_03v3 w=1u l=8u m=128
 XMSWF idac VDPWR dsrcf VGND nfet_03v3 w=2u l=0.5u
-* DAC current -> pmos mirror 11:1 -> nmos diode (16u) -> R OTA tails (16u each)
+* DAC current -> pmos mirror 11:1 -> nmos diode (16u) -> R OTA tails
 XMPD idac idac VDPWR VDPWR pfet_03v3 w=4u l=4u m=11
 XMPO vbr idac VDPWR VDPWR pfet_03v3 w=4u l=4u
 XMND vbr vbr VGND VGND nfet_03v3 w=1u l=8u m=16

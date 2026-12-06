@@ -15,6 +15,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -44,7 +45,6 @@ def mm_netlist(a, workdir):
     independent unit devices."""
     if a.mm_seed is None:
         return a.netlist
-    import re
     nl = open(a.netlist).read()
     nl = re.sub(r"(nfet_03v3|pfet_03v3)( .*?) m=(\d+)", r"\1\2 m=\3 par=\3", nl)
     p = os.path.join(workdir, "netlist_mm.spice")
@@ -74,6 +74,16 @@ def make_tb(a, workdir):
         # extracted netlists can contain metal islands connected only through coupling caps
         L.append(".options rshunt=1e12")
     vdd = a.vdd
+    if a.ic:
+        # basin scan: DC supply, no reset; the initial operating point holds v1, v2, vl at
+        # vcm + (dv1, dv2, dvl), then the transient releases them
+        a.tramp, a.no_reset = 1e-12, True
+        dv = [float(x) for x in a.ic.split(",")]
+        # vcm from the divider in the netlist (XRVT* top, XRVB* bottom); 0.6 VDD if not found
+        txt = open(a.netlist).read()
+        nt, nb = len(re.findall(r"^XRVT\d", txt, re.M)), len(re.findall(r"^XRVB\d", txt, re.M))
+        vcm0 = vdd * nb / (nt + nb) if nt and nb else 0.6 * vdd
+        L.append(".ic " + " ".join(f"v(xdut.{n})={vcm0 + d:.4f}" for n, d in zip(("v1", "v2", "vl"), dv)))
     # supply ramp (start-up from rest), reset release
     L.append(f"VDD VDPWR 0 PWL(0 0 {a.tramp} {vdd})")
     L.append("VSS VGND 0 0")
@@ -94,6 +104,18 @@ def make_tb(a, workdir):
         bit = (code >> i) & 1
         if i in usrc:
             L.append(f"VUI{i} ui_in[{i}] 0 {usrc[i]}")
+        elif a.codesched:
+            # piecewise-constant code schedule "t1:c1,t2:c2,...": the code is a.code until t1, then c1 ...
+            pts, lvl = [f"0 0 {a.tramp} {bit * vdd}"], bit
+            for item in a.codesched.split(","):
+                ts, c = item.split(":")
+                ts, nb = spice_time(ts), (int(c) >> i) & 1
+                if nb != lvl:
+                    # 20 ns edges, times on a 1 ps grid: 2 ns edges on several bits at once made
+                    # the 256-step walk stop with "timestep too small"
+                    pts.append(f"{ts:.12g} {lvl * vdd} {round(ts + 20e-9, 12):.12g} {nb * vdd}")
+                    lvl = nb
+            L.append(f"VUI{i} ui_in[{i}] 0 PWL({' '.join(pts)})")
         elif a.code2 is not None and a.tswitch is not None:
             bit2 = (a.code2 >> i) & 1
             ts = a.tswitch
@@ -161,9 +183,8 @@ def make_tb(a, workdir):
     L.append(".end")
     tb = "\n".join(L) + "\n"
     # testbench node names without brackets (ngspice vector syntax); DUT ports keep their names
-    import re
     out = []
-    if a.op:
+    if a.op or a.ic:
         # DC: every ramped source at its final value
         tb = re.sub(r"PWL\(0 0 [^ ]+ ([^ )]+)\)", r"\1", tb)
         tb = tb.replace("PWL(0 0)", "0")
@@ -184,7 +205,7 @@ def run_one(a, tag):
     with open(os.path.join(wd, "ngspice.log"), "w") as f:
         f.write(p.stdout + p.stderr)
     base = dict(tag=tag, code=a.code, corner=a.corner, temp=a.temp, vdd=a.vdd, seed=a.mm_seed,
-                method=a.method, tmax=a.tmax)
+                method=a.method, tmax=a.tmax, ic=a.ic)
     if a.op:
         try:
             d = np.loadtxt(os.path.join(wd, "op.txt"))
@@ -215,7 +236,7 @@ def run_one(a, tag):
     vcm = d[:, 4]
     v1, v2, vl = d[:, 1] - vcm, d[:, 2] - vcm, d[:, 3] - vcm
     t0 = a.tsettle if a.tsettle else spice_time(a.tstop) / 3
-    r = classify(t, v1, v2, vl, t0)
+    r = classify(t, v1, v2, vl, t0, vcm=float(np.mean(vcm[t >= t0])), vdd=a.vdd, lrule=a.lrule)
     if t[-1] < 0.98 * spice_time(a.tstop):
         # the transient ended early: the class of a truncated run is not valid
         r["cls"] = "sim-error"
@@ -265,7 +286,7 @@ def main():
     if sys.argv[1:2] == ["selftest"]:
         sys.exit(selftest())
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["run", "sweep", "corners", "mismatch", "selftest"])
+    ap.add_argument("mode", choices=["run", "sweep", "corners", "mismatch", "basin", "selftest"])
     ap.add_argument("--code", type=int, default=128)
     ap.add_argument("--code2", type=int, default=None)
     ap.add_argument("--tswitch", type=float, default=None)
@@ -287,12 +308,16 @@ def main():
     ap.add_argument("--uisrc", default=None, help="file with lines '<bit> <source spec>' replacing VUI<bit>")
     ap.add_argument("--vdds", default="3.3", help="mode corners: comma list of supplies")
     ap.add_argument("--op", action="store_true", help="operating point only (with rst_n held low)")
+    ap.add_argument("--codesched", default=None, help="code schedule 't1:c1,t2:c2,...' (starts at --code)")
     ap.add_argument("--tsettle", type=float, default=None)
     ap.add_argument("--kick", type=float, default=0.0, help="kick current into v1 [A], 100 ns long")
     ap.add_argument("--tkick", type=float, default=None, help="kick start time [s] (default: 1 us after reset)")
     ap.add_argument("--method", default="gear", choices=["gear", "trap"], help="ngspice integration method")
     ap.add_argument("--no-reset", action="store_true")
+    ap.add_argument("--ic", default=None, help="'dv1,dv2,dvl': start from these offsets from vcm (DC supply, no reset)")
+    ap.add_argument("--ics", default=None, help="mode basin: ';'-separated list of --ic triples")
     ap.add_argument("--rst-edge", type=float, default=1e-8, help="rst_n rise time [s]")
+    ap.add_argument("--lrule", default="rail", choices=["rail", "legacy"], help="large-cycle rule (see chua_classify.classify)")
     ap.add_argument("--tag", default=None)
     ap.add_argument("--netlist", default=DEF_NETLIST)
     ap.add_argument("--outdir", default=os.path.join(ROOT, "sim", "runs"))
@@ -313,6 +338,9 @@ def main():
     elif a.mode == "corners":
         jobs = [(c, k, float(t), float(v), a.mm_seed) for k in a.corners.split(",") for t in a.temps.split(",")
                 for v in a.vdds.split(",") for c in codes]
+    elif a.mode == "basin":
+        # one corner (--corner/--temp/--vdd); every code x every initial state
+        jobs = [(c, a.corner, a.temp, a.vdd, a.mm_seed, ic) for c in codes for ic in a.ics.split(";")]
     else:
         jobs = [(c, k, float(t), a.vdd, int(sd)) for k in a.corners.split(",") for t in a.temps.split(",")
                 for sd in a.seeds.split(",") for c in codes]
@@ -320,7 +348,9 @@ def main():
     def work(j):
         import copy
         b = copy.copy(a)
-        b.code, b.corner, b.temp, b.vdd, b.mm_seed = j
+        b.code, b.corner, b.temp, b.vdd, b.mm_seed = j[:5]
+        if len(j) > 5:
+            b.ic = j[5]
         if b.rstpwl:
             b.rstpwl = b.rstpwl.replace("VDD", f"{b.vdd:g}")
         if a.tag and a.mode == "run":
@@ -332,6 +362,8 @@ def main():
             if b.mm_seed is not None:
                 tag += f"_s{b.mm_seed}"
             tag += f"_c{b.code:03d}"
+            if len(j) > 5:
+                tag += "_ic" + j[5].replace(",", "_").replace("-", "m")
         return run_one(b, tag)
 
     results = []

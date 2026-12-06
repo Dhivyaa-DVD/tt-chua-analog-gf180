@@ -2,45 +2,80 @@
 """Generate the transistor-level SPICE netlist of tt_um_chua_analog_gf180.
 
 The same netlist is used for ngspice simulation and as the LVS reference.
-All sizes live in the SIZES table below (also reproduced in README.md).
+All sizes live in the CFG table below (also reproduced in README.md).
 
-Output: netlist/tt_um_chua_analog_gf180.spice
+  gen_netlist.py                         write netlist/tt_um_chua_analog_gf180.spice
+  gen_netlist.py --cfg v.json --out x.sp variant: CFG deep-merged with the JSON file
+  gen_netlist.py --area                  print the area estimate (gate area + MOS-cap area)
 """
+import argparse
+import copy
+import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "netlist", "tt_um_chua_analog_gf180.spice")
 
-# Unit NMOS current device (all tails and DAC cells are multiples of it)
-UNIT_N = dict(w=1.0, l=8.0)        # ~0.25 uA at vbn
-
-# OTA definitions: pair (nmos), load (pmos), tail multiplicity in units
-# gm targets relative to G0 = gm(R OTA, mid code) ~ 10 uS
-OTAS = {
-    #        pair W, L,   load W, L,  tail units
-    "ota_gb":  dict(pw=3.5, pl=8.0, lw=2.0, ll=8.0, tail=7),    # |Gb| ~ 0.75 G0, saturates at ~0.28 V
-    "ota_da":  dict(pw=16.0, pl=2.0, lw=1.0, ll=8.0, tail=3),   # breakpoint pair (weak inversion), Ga-Gb
-    "ota_ga":  dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, tail=16),   # gyrator V2 -> VL (G0)
-    "ota_gl":  dict(pw=6.0, pl=8.0, lw=12.0, ll=8.0, tail=48),  # gyrator VL -> V2 (3 G0)
-    "ota_buf": dict(pw=8.0, pl=1.0, lw=20.0, ll=2.0, tail=8, tw=5.0, tl=2.0), # output buffers (~40 uA)
+CFG = {
+    # Unit NMOS current device (all tails and DAC cells are multiples of it), ~0.25 uA at vbn
+    "unit_n": dict(w=1.0, l=8.0),
+    # 5-transistor OTAs: NMOS pair (pw/pl; pw2 = second input device if it differs), PMOS load
+    # (lw/ll), tail = number of unit devices (or tw/tl for a single wide tail device).
+    "otas": {
+        "ota_gb":  dict(pw=3.5, pl=8.0, lw=2.0, ll=8.0, tail=7),    # |Gb| ~ 0.75 G0, saturates at ~0.28 V
+        "ota_da":  dict(pw=16.0, pl=2.0, lw=1.0, ll=8.0, tail=3),   # breakpoint pair (weak inversion), Ga-Gb
+        "ota_ga":  dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, tail=16),   # gyrator V2 -> VL (G0)
+        "ota_gl":  dict(pw=6.0, pl=8.0, lw=12.0, ll=8.0, tail=48),  # gyrator VL -> V2 (3 G0)
+        "ota_buf": dict(pw=8.0, pl=1.0, lw=20.0, ll=2.0, tail=8, tw=5.0, tl=2.0),  # output buffers (~40 uA)
+        "ota_r":   dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, tail=16),   # tail at vbr (DAC-controlled)
+    },
+    # Core instances: name -> [ota, inp, inn, out, bias].  Output current = gm*(inp-inn) into out.
+    # Bias "vbn" is the reference node (ua[3]); "vbr" is the DAC-controlled R bias.
+    "core": {
+        "XR1": ["ota_r", "v2", "v1", "v1", "vbr"],
+        "XR2": ["ota_r", "v1", "v2", "v2", "vbr"],
+        "XDB": ["ota_gb", "v1", "vcm", "v1", "vbn"],
+        "XDA": ["ota_da", "v1", "vcm", "v1", "vbn"],
+        "XGA": ["ota_ga", "vcm", "v2", "vl", "vbn"],
+        "XGL": ["ota_gl", "vl", "vcm", "v2", "vbn"],
+    },
+    # Capacitors: MOS gate capacitors (nfet_03v3, gate = node at ~2 V, D/S/B = VGND), ~4.0 fF/um^2
+    # in strong inversion (flat to 0.3 % over 1.7..2.3 V).  MIM is not usable: on gf180mcuD it is an
+    # M4-M5 device and Metal5 is forbidden in Tiny Tapeout projects.  Unit = W10/L10 = 0.40 pF.
+    "cap_unit": dict(w=10.0, l=10.0),
+    "caps": {"C1": ["v1", 10], "C2": ["v2", 100], "CL": ["vl", 13], "CVCM": ["vcm", 5]},
+    "res_unit": dict(w=1.0, l=40.0),   # ppolyf_u_1k, ~40 kOhm
+    "bias": dict(n_rbias=6, ref_units=40),    # 240 kOhm into a 40-unit diode -> ~10 uA, 0.25 uA/unit
+    "vcm_div": [2, 3],                  # top / bottom resistor units: vcm = 0.6 VDD
+    # DAC: 8 binary bits + 'fixed' always-on units -> PMOS mirror mirror_in:1 -> NMOS diode 'mnd' units
+    "dac": dict(bits=8, fixed=128, mirror_in=11, mirror_w=4.0, mirror_l=4.0, mnd=16),
+    "reset": True,
+    # reset transmission gates (NMOS gate = rst, PMOS gate = rstb) and the rstb inverter
+    "clamp": dict(nw=1.0, pw=2.0, l=0.5, ipw=1.0, inw=0.5),
+    "buffers": True,
+    # Current limiters (dead-zone conductance to vcm): name -> dict(node, N, d, pw, pl, gain, pm, nm).
+    # A wide NMOS pair (tail 2N units) senses node-vcm.  Its vcm-side drain current I1 is copied twice:
+    # against a sink of N+d units (excess -> sourced into the node) and against N-d units (deficit ->
+    # sunk from the node), each through a rectifying diode and a mirror pair.  Inside the threshold
+    # both rectifiers are off: the conductance at the origin is zero whatever the mismatch.
+    "lims": {},
 }
-OTA_R = dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, tail=16)  # tail at vbr (DAC-controlled)
 
-# Capacitors: MOS gate capacitors (nfet_03v3, gate = node at ~2 V, D/S/B = VGND), ~4.0 fF/um^2 in
-# strong inversion (flat to 0.3 % over 1.7..2.3 V).  MIM is not usable: on gf180mcuD it is an M4-M5
-# device and Metal5 is forbidden in Tiny Tapeout projects.  Unit = W10/L10 = 0.40 pF.
-CAP_UNIT = dict(w=10.0, l=10.0)
-CAPS = {"C1": 10, "C2": 100, "CL": 13, "CVCM": 5}   # units -> 4.0 / 40 / 5.2 / 2.0 pF
 
-RES_UNIT = dict(w=1.0, l=40.0)    # ppolyf_u_1k, ~40 kOhm
-N_RBIAS = 6                       # 240 kOhm bias resistor -> ~10 uA reference
-N_RVCM_TOP, N_RVCM_BOT = 2, 3     # vcm = 0.6 VDD
-
-DAC_FIXED = 128                   # always-on units (sets minimum G; keeps R-OTA current > diode saturation current)
-DAC_BITS = 8
-# reset transmission gates (NMOS gate = rst, PMOS gate = rstb) and the rstb inverter
-CLAMP = dict(nw=1.0, pw=2.0, l=0.5, ipw=1.0, inw=0.5)
-REF_UNITS = 40                    # reference diode: 10 uA / 40 = 0.25 uA unit
+def merge(a, b):
+    for k, v in b.items():
+        if isinstance(v, dict) and isinstance(a.get(k), dict) and not k == "core":
+            merge(a[k], v)
+        elif k == "core" and isinstance(v, dict):
+            for n, spec in v.items():
+                if spec is None:
+                    a["core"].pop(n, None)
+                else:
+                    a["core"][n] = spec
+        else:
+            a[k] = v
+    return a
 
 
 def fet(name, d, g, s, b, typ, w, l, m=1):
@@ -48,37 +83,69 @@ def fet(name, d, g, s, b, typ, w, l, m=1):
     return f"X{name} {d} {g} {s} {b} {typ} w={w:g}u l={l:g}u{ms}"
 
 
-def ota(name, p):
+def ota(name, p, unit):
     """5-transistor OTA: out current = gm*(inp-inn) flowing into 'out'."""
     return "\n".join([
         f".subckt {name} inp inn out vbias vdd vss",
         fet("M1", "x", "inp", "tail", "vss", "nfet_03v3", p["pw"], p["pl"]),
-        fet("M2", "out", "inn", "tail", "vss", "nfet_03v3", p["pw"], p["pl"]),
+        fet("M2", "out", "inn", "tail", "vss", "nfet_03v3", p.get("pw2", p["pw"]), p["pl"]),
         fet("M3", "x", "x", "vdd", "vdd", "pfet_03v3", p["lw"], p["ll"]),
         fet("M4", "out", "x", "vdd", "vdd", "pfet_03v3", p["lw"], p["ll"]),
-        fet("M5", "tail", "vbias", "vss", "vss", "nfet_03v3", p.get("tw", UNIT_N["w"]), p.get("tl", UNIT_N["l"]), p["tail"]),
+        fet("M5", "tail", "vbias", "vss", "vss", "nfet_03v3", p.get("tw", unit["w"]), p.get("tl", unit["l"]), p["tail"]),
         f".ends {name}",
     ])
 
 
-def res_chain(prefix, a, b, n, sub):
+def limiter(name, p, unit):
+    """Current limiter: zero current for |node-ref| < ~(d/N)*Vov, then a passive slope gm/2*gain,
+    saturating at (N-d) units * gain.  The gain is in the last mirror (MQ1O, MQ2O: m = gain), so the
+    rectifier devices carry only the small excess current.  Ports: node ref vbias vdd vss."""
+    pm, nm, g = p.get("pm", [2.0, 4.0]), p.get("nm", [1.0, 4.0]), p.get("gain", 1)
+    N, d = p["N"], p["d"]
+    return "\n".join([
+        f".subckt {name} node ref vbias vdd vss",
+        fet("M1", "a", "ref", "t", "vss", "nfet_03v3", p["pw"], p["pl"]),
+        fet("M2", "vdd", "node", "t", "vss", "nfet_03v3", p["pw"], p["pl"]),
+        fet("MT", "t", "vbias", "vss", "vss", "nfet_03v3", unit["w"], unit["l"], 2 * N),
+        fet("MP0", "a", "a", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
+        fet("MP1", "n1", "a", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
+        fet("MP2", "n2", "a", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
+        fet("MS1", "n1", "vbias", "vss", "vss", "nfet_03v3", unit["w"], unit["l"], N + d),
+        fet("MS2", "n2", "vbias", "vss", "vss", "nfet_03v3", unit["w"], unit["l"], N - d),
+        # source branch: excess of I1 over (N+d) units -> nmos diode -> nmos/pmos mirrors -> into node
+        fet("MR1", "n1", "n1", "vss", "vss", "nfet_03v3", nm[0], nm[1]),
+        fet("MR1O", "p1", "n1", "vss", "vss", "nfet_03v3", nm[0], nm[1]),
+        fet("MQ1", "p1", "p1", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
+        fet("MQ1O", "node", "p1", "vdd", "vdd", "pfet_03v3", pm[0], pm[1], g),
+        # sink branch: deficit of I1 below (N-d) units -> pmos diode -> pmos/nmos mirrors -> out of node
+        fet("MR2", "n2", "n2", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
+        fet("MR2O", "k2", "n2", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
+        fet("MQ2", "k2", "k2", "vss", "vss", "nfet_03v3", nm[0], nm[1]),
+        fet("MQ2O", "node", "k2", "vss", "vss", "nfet_03v3", nm[0], nm[1], g),
+        f".ends {name}",
+    ])
+
+
+def res_chain(prefix, a, b, n, sub, ru):
     lines = []
     nodes = [a] + [f"{prefix}_n{i}" for i in range(1, n)] + [b]
     for i in range(n):
-        lines.append(f"X{prefix}{i} {nodes[i]} {nodes[i+1]} {sub} ppolyf_u_1k r_width={RES_UNIT['w']:g}u r_length={RES_UNIT['l']:g}u")
+        lines.append(f"X{prefix}{i} {nodes[i]} {nodes[i+1]} {sub} ppolyf_u_1k r_width={ru['w']:g}u r_length={ru['l']:g}u")
     return lines
 
 
-def moscap(name, node, gnd, units):
-    return [fet(name, gnd, node, gnd, gnd, "nfet_03v3", CAP_UNIT["w"], CAP_UNIT["l"], units)]
-
-
-def main():
+def build(C):
+    U = C["unit_n"]
     L = ["* tt_um_chua_analog_gf180 -- gm-C Chua oscillator with 8-bit static current-DAC resistor",
          "* generated by scripts/gen_netlist.py -- do not edit by hand", ""]
-    for name, p in OTAS.items():
-        L.append(ota(name, p)); L.append("")
-    L.append(ota("ota_r", OTA_R)); L.append("")
+    used = {spec[0] for spec in C["core"].values()} | ({"ota_buf"} if C["buffers"] else set())
+    order = [n for n in C["otas"] if n != "ota_r"] + ["ota_r"]
+    for name in order:
+        if name in used:
+            L.append(ota(name, C["otas"][name], U)); L.append("")
+
+    for name, p in C["lims"].items():
+        L.append(limiter(f"lim_{name}", p, U)); L.append("")
 
     ports = ["VGND", "VDPWR"] + [f"ui_in[{i}]" for i in range(8)] + \
             [f"uo_out[{i}]" for i in range(8)] + [f"uio_in[{i}]" for i in range(8)] + \
@@ -86,73 +153,129 @@ def main():
             [f"ua[{i}]" for i in range(8)] + ["ena", "clk", "rst_n"]
     L.append(".subckt tt_um_chua_analog_gf180 " + " ".join(ports))
     V, G = "VDPWR", "VGND"
+    B = C["bias"]
 
     L.append("* ---- bias: resistor reference -> vbn (also on ua[3] for trim/override)")
-    L += res_chain("RB", V, "vbn", N_RBIAS, G)
-    L.append(fet("MREF", "vbn", "vbn", G, G, "nfet_03v3", UNIT_N["w"], UNIT_N["l"], REF_UNITS))
+    L += res_chain("RB", V, "ua[3]", B["n_rbias"], G, C["res_unit"])
+    L.append(fet("MREF", "ua[3]", "ua[3]", G, G, "nfet_03v3", U["w"], U["l"], B["ref_units"]))
     L.append("* ua[3] is wired straight to vbn")
-    # tie ua[3] to vbn by naming: use the port as the node
-    L = [ln.replace(" vbn", " ua[3]") for ln in L]
 
     L.append("* ---- mid-rail reference vcm = 0.6*VDPWR")
-    L += res_chain("RVT", V, "vcm", N_RVCM_TOP, G)
-    L += res_chain("RVB", "vcm", G, N_RVCM_BOT, G)
-    L += moscap("CVCM", "vcm", G, CAPS["CVCM"])
+    L += res_chain("RVT", V, "vcm", C["vcm_div"][0], G, C["res_unit"])
+    L += res_chain("RVB", "vcm", G, C["vcm_div"][1], G, C["res_unit"])
+    cu = C["cap_unit"]
+    node, n = C["caps"]["CVCM"]
+    L.append(fet("CVCM", G, node, G, G, "nfet_03v3", cu["w"], cu["l"], n))
 
-    L.append("* ---- 8-bit static current-steering DAC (ui_in[7:0]), no clock")
-    for i in range(DAC_BITS):
+    D = C["dac"]
+    L.append(f"* ---- {D['bits']}-bit static current-steering DAC (ui_in[{D['bits']-1}:0]), no clock")
+    for i in range(D["bits"]):
         m = 2 ** i
         sw_w = 1.0 if m < 32 else 2.0
         L.append(f"* bit {i}")
-        L.append(fet(f"MID{i}", f"dsrc{i}", "ua[3]", G, G, "nfet_03v3", UNIT_N["w"], UNIT_N["l"], m))
+        L.append(fet(f"MID{i}", f"dsrc{i}", "ua[3]", G, G, "nfet_03v3", U["w"], U["l"], m))
         # current-steering pair: ui_in[i]=1 steers the bit current to idac, 0 dumps it to VDPWR
         L.append(fet(f"MSWP{i}", "idac", f"ui_in[{i}]", f"dsrc{i}", G, "nfet_03v3", sw_w, 0.5))
         L.append(fet(f"MSWN{i}", V, f"bn{i}", f"dsrc{i}", G, "nfet_03v3", sw_w, 0.5))
         # static CMOS inverter for the complementary gate (own supply strap in layout)
         L.append(fet(f"MI1P{i}", f"bn{i}", f"ui_in[{i}]", V, V, "pfet_03v3", 1.0, 0.28))
         L.append(fet(f"MI1N{i}", f"bn{i}", f"ui_in[{i}]", G, G, "nfet_03v3", 0.5, 0.28))
-    L.append(fet("MIDF", "dsrcf", "ua[3]", G, G, "nfet_03v3", UNIT_N["w"], UNIT_N["l"], DAC_FIXED))
+    L.append(fet("MIDF", "dsrcf", "ua[3]", G, G, "nfet_03v3", U["w"], U["l"], D["fixed"]))
     L.append(fet("MSWF", "idac", V, "dsrcf", G, "nfet_03v3", 2.0, 0.5))
-    L.append("* DAC current -> pmos mirror 11:1 -> nmos diode (16u) -> R OTA tails (16u each)")
-    L.append(fet("MPD", "idac", "idac", V, V, "pfet_03v3", 4.0, 4.0, 11))
-    L.append(fet("MPO", "vbr", "idac", V, V, "pfet_03v3", 4.0, 4.0, 1))
-    L.append(fet("MND", "vbr", "vbr", G, G, "nfet_03v3", UNIT_N["w"], UNIT_N["l"], 16))
+    L.append(f"* DAC current -> pmos mirror {D['mirror_in']}:1 -> nmos diode ({D['mnd']}u) -> R OTA tails")
+    L.append(fet("MPD", "idac", "idac", V, V, "pfet_03v3", D["mirror_w"], D["mirror_l"], D["mirror_in"]))
+    L.append(fet("MPO", "vbr", "idac", V, V, "pfet_03v3", D["mirror_w"], D["mirror_l"], 1))
+    L.append(fet("MND", "vbr", "vbr", G, G, "nfet_03v3", U["w"], U["l"], D["mnd"]))
 
     L.append("* ---- Chua core (all voltages referred to vcm)")
-    L.append(f"XR1 v2 v1 v1 vbr {V} {G} ota_r")
-    L.append(f"XR2 v1 v2 v2 vbr {V} {G} ota_r")
-    L.append(f"XDB v1 vcm v1 ua[3] {V} {G} ota_gb")
-    L.append(f"XDA v1 vcm v1 ua[3] {V} {G} ota_da")
-    L.append(f"XGA vcm v2 vl ua[3] {V} {G} ota_ga")
-    L.append(f"XGL vl vcm v2 ua[3] {V} {G} ota_gl")
-    L += moscap("C1", "v1", G, CAPS["C1"])
-    L += moscap("C2", "v2", G, CAPS["C2"])
-    L += moscap("CL", "vl", G, CAPS["CL"])
+    for inst, (o, inp, inn, out, bias) in C["core"].items():
+        bias = "ua[3]" if bias == "vbn" else bias
+        L.append(f"{inst} {inp} {inn} {out} {bias} {V} {G} {o}")
+    for name, p in C["lims"].items():
+        L.append(f"XQ{name} {p['node']} vcm ua[3] {V} {G} lim_{name}")
+    for cname, (node, n) in C["caps"].items():
+        if cname != "CVCM":
+            L.append(fet(cname, G, node, G, G, "nfet_03v3", cu["w"], cu["l"], n))
 
-    L.append("* ---- reset: rst_n low clamps v1, v2, vl to vcm through transmission gates (static, async)")
-    L.append("* rst = not rst_n (digital row); rstb = not rst (static inverter next to the clamps)")
-    L.append(fet("MRSTP", "rst", "rst_n", V, V, "pfet_03v3", 1.0, 0.28))
-    L.append(fet("MRSTN", "rst", "rst_n", G, G, "nfet_03v3", 0.5, 0.28))
-    L.append(fet("MRBP", "rstb", "rst", V, V, "pfet_03v3", CLAMP["ipw"], 0.28))
-    L.append(fet("MRBN", "rstb", "rst", G, G, "nfet_03v3", CLAMP["inw"], 0.28))
-    for n in ("v1", "v2", "vl"):
-        L.append(fet(f"MCL{n}", n, "rst", "vcm", G, "nfet_03v3", CLAMP["nw"], CLAMP["l"]))
-        L.append(fet(f"MCP{n}", n, "rstb", "vcm", V, "pfet_03v3", CLAMP["pw"], CLAMP["l"]))
+    if C["reset"]:
+        K = C["clamp"]
+        L.append("* ---- reset: rst_n low clamps v1, v2, vl to vcm through transmission gates (static, async)")
+        L.append("* rst = not rst_n (digital row); rstb = not rst (static inverter next to the clamps)")
+        L.append(fet("MRSTP", "rst", "rst_n", V, V, "pfet_03v3", 1.0, 0.28))
+        L.append(fet("MRSTN", "rst", "rst_n", G, G, "nfet_03v3", 0.5, 0.28))
+        L.append(fet("MRBP", "rstb", "rst", V, V, "pfet_03v3", K["ipw"], 0.28))
+        L.append(fet("MRBN", "rstb", "rst", G, G, "nfet_03v3", K["inw"], 0.28))
+        for n in ("v1", "v2", "vl"):
+            L.append(fet(f"MCL{n}", n, "rst", "vcm", G, "nfet_03v3", K["nw"], K["l"]))
+            L.append(fet(f"MCP{n}", n, "rstb", "vcm", V, "pfet_03v3", K["pw"], K["l"]))
 
-    L.append("* ---- output buffers (unity gain) -> analog pins")
-    L.append(f"XB0 v1 ua[0] ua[0] ua[3] {V} {G} ota_buf")
-    L.append(f"XB1 v2 ua[1] ua[1] ua[3] {V} {G} ota_buf")
-    L.append(f"XB2 vl ua[2] ua[2] ua[3] {V} {G} ota_buf")
+    if C["buffers"]:
+        L.append("* ---- output buffers (unity gain) -> analog pins")
+        L.append(f"XB0 v1 ua[0] ua[0] ua[3] {V} {G} ota_buf")
+        L.append(f"XB1 v2 ua[1] ua[1] ua[3] {V} {G} ota_buf")
+        L.append(f"XB2 vl ua[2] ua[2] ua[3] {V} {G} ota_buf")
 
     L.append("* ---- digital outputs tied low through nmos ties (TT rule: outputs driven)")
     for bus in ("uo_out", "uio_out", "uio_oe"):
         for i in range(8):
             L.append(fet(f"MT_{bus}{i}", f"{bus}[{i}]", V, G, G, "nfet_03v3", 0.5, 0.28))
     L.append(".ends tt_um_chua_analog_gf180")
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w") as f:
-        f.write("\n".join(L) + "\n")
-    print("wrote", os.path.normpath(OUT))
+    return "\n".join(L) + "\n"
+
+
+def area(netlist_text, cap_names):
+    """Gate area (W*L*m) per top-level instance group, MOS caps separately, resistors as W*L."""
+    subs, cur = {}, None
+    for ln in netlist_text.splitlines():
+        if ln.startswith(".subckt"):
+            cur = ln.split()[1]; subs[cur] = []
+        elif ln.startswith(".ends"):
+            cur = None
+        elif cur:
+            subs[cur].append(ln)
+
+    def a_fet(ln):
+        w = float(re.search(r" w=([\d.]+)u", ln).group(1)); l = float(re.search(r" l=([\d.]+)u", ln).group(1))
+        m = re.search(r" m=(\d+)", ln)
+        return w * l * (int(m.group(1)) if m else 1)
+
+    groups = {}
+    for ln in subs["tt_um_chua_analog_gf180"]:
+        if not ln.startswith("X"):
+            continue
+        nm = ln.split()[0]
+        if "ppolyf" in ln:
+            w = float(re.search(r"r_width=([\d.]+)u", ln).group(1)); l = float(re.search(r"r_length=([\d.]+)u", ln).group(1))
+            k, a = "resistors", w * l
+        elif "fet_03v3" in ln:
+            k = "caps" if nm[1:] in cap_names else re.sub(r"\d+$", "", nm)
+            a = a_fet(ln)
+        else:
+            k, a = nm, sum(a_fet(x) for x in subs[ln.split()[-1]] if x.startswith("X"))
+        groups[k] = groups.get(k, 0.0) + a
+    return groups
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cfg", default=None, help="JSON file deep-merged into CFG")
+    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--area", action="store_true")
+    a = ap.parse_args()
+    C = copy.deepcopy(CFG)
+    if a.cfg:
+        merge(C, json.load(open(a.cfg)))
+    txt = build(C)
+    if a.area:
+        g = area(txt, C["caps"])
+        for k, v in sorted(g.items(), key=lambda x: -x[1]):
+            print(f"{k:14s} {v:9.1f}")
+        print(f"{'total':14s} {sum(g.values()):9.1f} um^2")
+        return
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    with open(a.out, "w") as f:
+        f.write(txt)
+    print("wrote", os.path.normpath(a.out))
 
 
 if __name__ == "__main__":
