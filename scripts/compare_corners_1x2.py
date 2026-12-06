@@ -6,7 +6,7 @@ Both sides: the merged extracted netlist (ext2spice scale off), gear, largest ti
 The 1x2 runs are re-classified from their kept waveforms (out.npy), so both sides use the same
 classifier version.
 
-usage: compare_corners_1x2.py <1x2 runs dir> <2x2 corners json or runs dir> <out.md> [out.json]
+usage: compare_corners_1x2.py <1x2 runs dir> <2x2 corners json or runs dir[,...]> <out.md> [out.json]
 """
 import glob
 import json
@@ -45,12 +45,18 @@ def load_1x2(d):
     return out
 
 
-def load_2x2(p):
-    if os.path.isdir(p):
-        rs = [json.load(open(f)) for f in glob.glob(os.path.join(p, "pexcor_*", "result.json"))]
-    else:
-        rs = json.load(open(p))
-    return {(r["corner"], float(r["temp"]), int(r["code"])): r for r in rs}
+def load_2x2(paths):
+    """Comma-separated list of corner json files or runs dirs (pexcor_*); a later entry does not
+    replace a run that an earlier entry already has."""
+    out = {}
+    for p in paths.split(","):
+        if os.path.isdir(p):
+            rs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(p, "pexcor_*", "result.json")))]
+        else:
+            rs = json.load(open(p))
+        for r in rs:
+            out.setdefault((r["corner"], float(r["temp"]), int(r["code"])), r)
+    return out
 
 
 def main():
@@ -106,11 +112,11 @@ def main():
     pairs = [(a[k], b[k]) for k in a if k in b and a[k]["cls"] == "double-scroll" and b[k]["cls"] == "double-scroll"]
     if pairs:
         dv = [x["v1pp"] / y["v1pp"] - 1 for x, y in pairs]
-        df = [(x.get("fspec_hz") or 0) / (y.get("fspec_hz") or 1) - 1 for x, y in pairs]
         di = [x["idd"] / y["idd"] - 1 for x, y in pairs]
         L += ["", f"Runs that are a double scroll on both layouts: {len(pairs)}. 1x2 relative to 2x2: "
-              f"V1 amplitude {100*min(dv):+.1f} % to {100*max(dv):+.1f} %, dominant line {100*min(df):+.1f} % to "
-              f"{100*max(df):+.1f} %, supply current {100*min(di):+.1f} % to {100*max(di):+.1f} %."]
+              f"V1 amplitude {100*min(dv):+.2f} % to {100*max(dv):+.2f} %, supply current {100*min(di):+.2f} % to "
+              f"{100*max(di):+.2f} %. The dominant line is not compared run by run: in a chaotic spectrum it can "
+              "jump between peaks (the 50 kHz values in the ranges table)."]
     open(sys.argv[3], "w").write("\n".join(L) + "\n")
     if len(sys.argv) > 4:
         json.dump(dict(summary=summ, diffs=diffs, same=same, total=tot,

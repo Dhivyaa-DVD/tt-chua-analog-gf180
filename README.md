@@ -7,15 +7,15 @@ transconductance amplifiers (OTAs) and MOS capacitors. An asynchronous 8-bit cur
 DAC, driven by `ui_in[7:0]`, sets the coupling conductance G = 1/R. Terms and abbreviations are
 defined at first use and listed in the [Glossary of terms](#glossary-of-terms).
 
-- **Tile:** 2x2 (711.2 x 325.36 µm).
+- **Tile:** 1x2 (346.64 x 325.36 µm). The circuit is the same as in the signed-off 2x2 design (commit 20b6483).
 - **Analog pins:** 4.
 - **Supply:** VDPWR (3.3 V) only.
-- **Supply current:** 284 µA at typical 27 °C, code 128 (schematic). 218–401 µA at code 128 over 15 corners (extracted netlist).
+- **Supply current:** 284 µA at typical 27 °C, code 128 (schematic and extracted netlist). 211–388 µA at code 128 over 15 corners (extracted netlist of the 1x2 layout).
 
 **No clock is required; the DAC is static.** `clk` and `ena` are not connected.
 
 **The chaotic code window differs from chip to chip.** Local mismatch moves it by several codes
-(see [Mismatch](#mismatch)). On each chip, sweep the code to find the double scroll.
+(see [Local mismatch](#local-mismatch)). On each chip, sweep the code to find the double scroll.
 
 ![layout](docs/layout.png)
 
@@ -30,15 +30,19 @@ each value names its source.
 | KLayout DRC, antenna, TT precheck | 0 violations, 0 violations, 13 of 13 checks pass | `reports/precheck/` |
 | LVS from the GDS | Circuits match uniquely. Every device size and count is identical (823 devices) | `reports/lvs_summary.txt`, `reports/devcheck.txt` |
 | GDS against `.mag` XOR | Only the HRES marker (GDS layer 62/0) differs | `reports/xor_gds_vs_mag.txt` |
-| Nominal, code 128, typical 27 °C | Double scroll. V1 0.430 Vpp (schematic) and 0.442 Vpp (extracted), about 167 kHz, 284 µA (schematic) and 294 µA (extracted) | `sim/evidence/` |
-| Code 128 on the extracted netlist, 15 corners, no mismatch | Double scroll in all 15 corners. 130–220 kHz, V1 0.28–0.63 Vpp, 218–401 µA. With mismatch, not on every chip (see the mismatch row) | `sim/corners_pex.md` |
-| Codes chaotic in all 15 corners | 72..88, 104, 120..168 and 192 (12 of 32 codes, step 8) | `sim/corners_pex.md` |
+| Nominal, code 128, typical 27 °C | Double scroll. V1 0.430 Vpp, 284 µA (schematic and extracted 1x2). Dominant line 168 kHz (schematic) and 165 kHz (extracted 1x2) | `sim/evidence/` |
+| Sensitivity, extracted 1x2 | A 13 µV kick at 4 ms gives a 100 mV difference after 0.079 ms at code 128. The same kick at code 40 (periodic) gives at most 0.11 mV | `sim/evidence/evidence_px.json` |
+| Corners, extracted 1x2, codes 112–176, no mismatch | Chaotic in 67 of 75 runs (2x2: 69 of 75). The others are periodic windows. Code 128: double scroll in 14 of 15 corners, 130–223 kHz, V1 0.27–0.62 Vpp, 211–388 µA | `sim/evidence/corners_pex_1x2_vs_2x2.md` |
+| 1x2 against 2x2, extracted | Same class in 63 of 75 runs. In runs that are chaotic on both, V1 is 0.11–0.25 % smaller and the supply current is the same | `sim/evidence/corners_pex_1x2_vs_2x2.md` |
 | Local mismatch, code 128 | Chaotic for 8 of 8 seeds at typical 27 °C and for 6 of 8 seeds at ss −40 °C. Every seed has chaotic codes, but no single code is chaotic for all 16 seeds | `sim/mismatch.md` |
-| Reset hold | V1, V2 and VL are within 0.19 mV of `vcm` (45 conditions) | `sim/reset_tests.md` |
-| Reset pulse width | Hold `rst_n` low for at least 20 µs | `sim/reset_tests.md` |
+| Reset hold | V1, V2 and VL are within 0.19 mV of `vcm` (45 conditions, schematic and extracted 1x2) | `sim/reset_tests.md`, `sim/evidence/reset_pex_1x2.md` |
+| Reset pulse width | Hold `rst_n` low for at least 20 µs. Extracted 1x2 at ss −40 °C, ss 85 °C and sf −40 °C, 3.0 V: residual at most 0.33 mV after 20 µs | `sim/reset_tests.md`, `sim/evidence/reset_pex_1x2.md` |
+| Output load, extracted 1x2 | Gain to the pad 0.993 (V1) and 0.990 (V2) with a 10× probe | `sim/evidence/evidence_px.json` |
+| Free area | 22022 µm² in usable pockets inside the core guard ring, 19.5 % of the tile | `reports/free_area.txt` |
 
 **Code 128 is not chaotic on every chip.** In simulation with local mismatch, 2 of 8 seeds at ss
-−40 °C are on a periodic window at code 128. Sweep the code on each chip.
+−40 °C are on a periodic window at code 128. On the extracted 1x2 netlist without mismatch, code
+128 is a periodic window at ss −40 °C. Sweep the code on each chip.
 
 ## Architecture
 
@@ -81,14 +85,14 @@ saturation current of the diode OTAs, or V1 latches to a rail.
 ### Output load limits
 
 The analog pins are driven by 5T OTA followers through the Tiny Tapeout analog multiplexer
-(modeled as 500 Ω). Measured gain from the internal node to the pad at code 128
-(`sim/evidence/evidence_ev.json`, `pad_load`):
+(modeled as 500 Ω). Measured gain from the internal node to the pad at code 128, typical 27 °C
+(`pad_load` in `sim/evidence/evidence_ev.json` and `sim/evidence/evidence_px.json`):
 
-| Load at the pad | Gain, V1 | Gain, V2 |
-|---|---|---|
-| 10 MΩ ∥ 15 pF (10× probe) | 0.993 | 0.991 |
-| 1 MΩ ∥ 100 pF (1× probe) | 0.918 | 0.833 |
-| 10 kΩ ∥ 15 pF | 0.007 | 0.006 |
+| Load at the pad | Gain V1, schematic | Gain V2, schematic | Gain V1, extracted 1x2 | Gain V2, extracted 1x2 |
+|---|---|---|---|---|
+| 10 MΩ ∥ 15 pF (10× probe) | 0.993 | 0.991 | 0.993 | 0.990 |
+| 1 MΩ ∥ 100 pF (1× probe) | 0.918 | 0.833 | 0.919 | 0.835 |
+| 10 kΩ ∥ 15 pF | 0.007 | 0.006 | 0.007 | 0.007 |
 
 Use 10× probes only. Do not load a pin with less than about 1 MΩ, and keep the capacitance low.
 The followers were not made stronger.
@@ -146,29 +150,39 @@ reports it as `w` (`sim/evidence/classifier_check_code104.json`). On the current
 
 ### Nominal operation, code 128
 
-Typical corner, 27 °C, 10 ms run, measured from 1 ms to 10 ms (`sim/evidence/evidence_ev.json`,
-`sim/evidence/evidence_pex.json`, `ev_nominal_128.png`, `pex_nominal_128.png`):
+Typical corner, 27 °C, 10 ms run, measured from 1 ms to 10 ms. The extracted column is the 1x2
+layout, simulated with gear integration and a largest time step of 20 ns
+(`sim/evidence/evidence_ev.json`, `sim/evidence/evidence_px.json`, `ev_nominal_128.png`,
+`px_nominal_128.png`):
 
-| Quantity | Schematic | Extracted |
+| Quantity | Schematic | Extracted, 1x2 layout |
 |---|---|---|
 | Class | Double scroll | Double scroll |
-| Lobe switches | 378 | 376 |
-| V1 around `vcm` | −0.215 to +0.215 V | −0.221 to +0.221 V |
-| V2 around `vcm` | −0.053 to +0.052 V | −0.055 to +0.054 V |
-| VL around `vcm` | −0.141 to +0.142 V | −0.146 to +0.147 V |
-| `ua[0]` at the pad | 1.766 to 2.193 V | 1.760 to 2.199 V |
-| Dominant spectral line of V1 | 168 kHz | 166 kHz |
-| Supply current, mean | 284 µA | 294 µA |
+| Lobe switches | 378 | 342 |
+| V1 around `vcm` | −0.215 to +0.215 V | −0.215 to +0.215 V |
+| V2 around `vcm` | −0.053 to +0.052 V | −0.053 to +0.052 V |
+| VL around `vcm` | −0.141 to +0.142 V | −0.142 to +0.142 V |
+| `ua[0]` at the pad | 1.766 to 2.193 V | 1.766 to 2.193 V |
+| Dominant spectral line of V1 | 168 kHz | 165 kHz |
+| Supply current, mean | 284 µA | 284 µA |
 
-The V1 amplitude is the same in the first and the second half of the window (0.4297 Vpp and
-0.4297 Vpp), so the orbit does not grow or decay.
+On the extracted netlist, the V1 amplitude is 0.4297 Vpp in the first half of the window and
+0.4296 Vpp in the second half, so the orbit does not grow or decay. The bias point with `rst_n`
+low (operating point, `sim/runs/px_op128`) is `vbn` = 0.819 V, `vcm` = 1.980 V and a supply
+current of 284 µA.
 
 ### Sensitivity to initial conditions
 
-A second run adds 1 nA for 100 ns into V1 at about 31 µs. This changes V1 by about 25 µV. The two
-runs then differ by more than 100 mV after 0.132 ms (schematic) and 0.079 ms (extracted). The
-largest difference is 0.417 V and 0.430 V, about the full V1 swing (`ev_sensitivity.png`,
-`pex_sensitivity.png`).
+Schematic netlist: a second run adds 1 nA for 100 ns into V1 at about 31 µs. The two runs then
+differ by more than 100 mV after 0.132 ms, and the largest difference is 0.417 V
+(`ev_sensitivity.png`).
+
+Extracted netlist, 1x2 layout: the kick (1 nA for 100 ns into V1) comes at 4 ms, when the circuit
+is on the attractor. It changes V1 by 13 µV. The reference run has the same kick source with zero
+amplitude, and the two runs are identical up to 4 ms. At code 128, the runs differ by more than
+100 mV 0.079 ms after the kick, and the largest difference is 0.424 V. The control run at code 40
+(a periodic orbit) gets the same kick: the largest difference stays at 0.11 mV, and V1 of the two
+runs has a correlation of 1.000 from 1 ms to 2 ms after the kick (`px_sensitivity.png`).
 
 ### Code sweep, typical 27 °C
 
@@ -193,40 +207,68 @@ The double-scroll runs have V1 0.31–0.54 Vpp and a supply current of 281–289
 
 ### Corners on the extracted netlist
 
-The extracted netlist was simulated at the corners typical, ff, ss, fs and sf, at −40, 27 and
-85 °C, for codes 0 to 248 in steps of 8. Each run is 10 ms (480 runs, `sim/corners_pex.md`,
-`sim/corners_pex.png`).
+The extracted netlist of the 1x2 layout was simulated at the corners typical, ff, ss, fs and sf,
+at −40, 27 and 85 °C, for codes 112, 128, 144, 152 and 176 (75 runs). Each run is 10 ms, with gear
+integration and a largest time step of 20 ns (`scripts/corner_pool_1x2.py`,
+`sim/evidence/corners_pex_1x2_vs_2x2.md`, `sim/evidence/corners_pex_1x2.json`).
 
-- Code 128 is a double scroll in all 15 corners. These runs have no local mismatch. With mismatch,
-  code 128 is not chaotic on every chip (see [Local mismatch](#local-mismatch)).
-- 12 codes are chaotic in all 15 corners: 72..88, 104, 120..168 and 192.
-- Four runs are periodic windows: ff 27 °C at code 96, fs −40 °C at codes 112 and 176, and sf
-  85 °C at code 184.
-- The double-scroll window moves with the corner. The first double-scroll code is between 72 and
-  96. The last is between 192 and 232.
+The 2x2 reference uses the same settings on the 2x2 layout of commit 20b6483, extracted again with
+`ext2spice scale off`. Its runs come from the corrected 2x2 corner set on the `main` branch
+(`analog-chua-gf180/sim/runs/pexcor_*`). The points that this set did not have yet were run here
+with `scripts/corner_pool_ref2x2.py`. The older 2x2 table `sim/corners_pex.md` used a largest time
+step of 100 ns and the extraction before the `scale off` fix. It is not used for the comparison.
 
-Code 128 over the 15 corners:
+Classes, 1x2 / 2x2 (`D` double scroll, `w` periodic window):
+
+| Corner | T (°C) | Code 112 | Code 128 | Code 144 | Code 152 | Code 176 |
+|---|---|---|---|---|---|---|
+| typical | −40 | w / D | D / D | D / D | D / D | D / D |
+| typical | 27 | D / D | D / D | D / D | D / D | D / D |
+| typical | 85 | D / D | D / D | D / D | D / w | w / D |
+| ff | −40 | D / D | D / w | D / D | D / D | D / D |
+| ff | 27 | D / D | D / D | D / D | w / D | D / D |
+| ff | 85 | D / D | D / D | D / D | D / D | D / D |
+| ss | −40 | D / D | w / D | D / D | D / D | D / D |
+| ss | 27 | D / D | D / D | D / D | D / w | D / D |
+| ss | 85 | D / D | D / D | D / D | D / D | w / D |
+| fs | −40 | D / D | D / w | D / D | D / D | D / w |
+| fs | 27 | D / D | D / D | w / D | D / D | D / D |
+| fs | 85 | D / D | D / D | D / D | D / D | D / D |
+| sf | −40 | D / D | D / D | D / D | D / D | D / D |
+| sf | 27 | w / w | D / D | D / D | D / D | D / D |
+| sf | 85 | D / D | D / D | w / D | D / D | D / D |
+
+- The 1x2 layout is chaotic in 67 of 75 runs, and the 2x2 layout in 69 of 75. Every run that is not
+  a double scroll is a periodic window, with a period of 2 to 14 maxima. No run reaches the large
+  cycle, stops, or goes to a fixed point.
+- The two layouts have the same class in 63 of 75 runs. The 12 differences are all a change
+  between a double scroll and a periodic window. They are spread over the corners and codes, in
+  both directions.
+- In the 62 runs that are a double scroll on both layouts, the V1 amplitude of the 1x2 layout is
+  0.11–0.25 % smaller, and the supply current is the same to 0.01 %.
+- Code 128 on the 1x2 layout is a double scroll in 14 of 15 corners. ss −40 °C is a periodic
+  window with a period of 14 maxima (V1 0.269 Vpp). On the 2x2 layout, ff −40 °C and fs −40 °C
+  are periodic windows at code 128.
+- None of the five codes is chaotic in all 15 corners on the 1x2 layout. Each code has one or two
+  corners with a periodic window.
+
+The periodic windows are narrow features of the bifurcation structure. The small change of the
+wiring capacitance between the layouts moves them from one sampled point to another. They are
+not a property of one layout. Local mismatch moves the window structure much more (see
+[Local mismatch](#local-mismatch)), so the code must be swept on each chip in any case.
+
+Code 128 over the 15 corners, 1x2 layout:
 
 | Quantity | Range | Low end | High end |
 |---|---|---|---|
-| Dominant spectral line of V1 | 130–220 kHz | ss 85 °C | ff −40 °C |
-| V1 | 0.28–0.63 Vpp | ss −40 °C | ff 85 °C |
-| V2 | 61–169 mVpp | ss −40 °C | ff 85 °C |
-| Supply current, mean | 218–401 µA | ss −40 °C | ff 85 °C |
+| Dominant spectral line of V1 | 130–223 kHz | ss 85 °C | ff −40 °C |
+| V1 | 0.27–0.62 Vpp | ss −40 °C | ff 85 °C |
+| Supply current, mean | 211–388 µA | ss −40 °C | ff 85 °C |
 
-All 240 double-scroll runs in the corner set have V1 0.13–0.79 Vpp and a supply current of
-217–407 µA. Over all 480 runs, the mean supply current is 212–411 µA, and the highest
-instantaneous value is 491 µA.
-
-The corner runs use two speed-ups. Both were checked against the full extracted netlist
-(`sim/evidence/pex_merge_equivalence.txt`):
-
-- Identical parallel MOSFETs (same nets, model, W and L) are merged into one instance with
-  m = N. This reduces 812 MOSFETs to 157 instances. At code 40, the merged and the full netlist
-  give the same periodic orbit (0.29996 and 0.30002 Vpp), and the waveforms differ by at most
-  4.8 mV.
-- The largest time step is 100 ns. At code 128, the largest time steps of 20 ns, 50 ns and 100 ns
-  give V1 0.4420, 0.4421 and 0.4419 Vpp.
+The extracted-netlist runs use one speed-up. Identical parallel MOSFETs (same nets, model, W and
+L) are merged into one instance with m = N. This reduces 812 MOSFETs to 157 instances. On the 2x2
+layout at code 40, the merged and the full netlist give the same periodic orbit (0.29996 and
+0.30002 Vpp), and the waveforms differ by at most 4.8 mV (`sim/evidence/pex_merge_equivalence.txt`).
 
 ### Local mismatch
 
@@ -265,51 +307,55 @@ every chip.
 ### Code changes and glitches
 
 The DAC has no latch, so a code change on `ui_in` takes effect at once. These runs change the code
-at 2.5 ms while the circuit is on the double scroll (schematic netlist, typical 27 °C,
-`sim/evidence/evidence_ev.json`, `ev_code_change.png`, `ev_code_glitch.png`):
+at 2.5 ms while the circuit is on the double scroll (typical 27 °C, `sim/evidence/evidence_ev.json`,
+`sim/evidence/evidence_px.json`, `ev_code_change.png`, `ev_code_glitch.png`, `px_code_change.png`,
+`px_code_glitch.png`):
 
-| Change | Result after the change |
-|---|---|
-| 128 to 160 | Double scroll, V1 0.372 Vpp |
-| 128 to 100 | Double scroll, V1 0.488 Vpp |
-| 127 to 128 through code 0 for 1 µs (all bits low during a multi-bit change) | Double scroll, V1 0.430 Vpp |
-| 128 to 127 through code 255 for 1 µs | Double scroll, V1 0.431 Vpp |
-| 127 to 128 through code 0 for 50 ns | Double scroll, V1 0.430 Vpp |
-| Bit 0 toggles at 1 MHz (128 and 129) from 2.5 ms | Double scroll, V1 0.429 Vpp |
+| Change | After the change, schematic | After the change, extracted 1x2 |
+|---|---|---|
+| 128 to 160 | Double scroll, V1 0.372 Vpp | Double scroll, V1 0.372 Vpp |
+| 128 to 100 | Double scroll, V1 0.488 Vpp | Double scroll, V1 0.488 Vpp |
+| 127 to 128 through code 0 for 1 µs (all bits low during a multi-bit change) | Double scroll, V1 0.430 Vpp | Double scroll, V1 0.430 Vpp |
+| 128 to 127 through code 255 for 1 µs | Double scroll, V1 0.431 Vpp | Double scroll, V1 0.431 Vpp |
+| 127 to 128 through code 0 for 50 ns | Double scroll, V1 0.430 Vpp | Double scroll, V1 0.430 Vpp |
+| Bit 0 toggles at 1 MHz (128 and 129) from 2.5 ms | Double scroll, V1 0.429 Vpp | Double scroll, V1 0.429 Vpp |
 
-No run reaches the large cycle. In the 2 µs after a glitch edge, V1 changes by 56–166 mV. Before
-the change, V1 changes by up to 215–251 mV in 2 µs during normal operation. A glitch therefore moves
-the trajectory, but it does not kick it out of the double scroll.
+No run reaches the large cycle. On the extracted netlist, V1 changes by 56–173 mV in the 2 µs
+after a glitch edge. Before the change, V1 changes by up to 236–244 mV in 2 µs during normal
+operation. A glitch therefore moves the trajectory, but it does not kick it out of the double
+scroll.
 
 ### Startup
 
-Schematic netlist, typical 27 °C unless a corner is given, code 128 (`sim/evidence/evidence_ev.json`,
-`ev_startup.png`):
+Code 128, typical 27 °C unless a corner is given (`sim/evidence/evidence_ev.json`,
+`sim/evidence/evidence_px.json`, `ev_startup.png`, `px_startup.png`):
 
-| Run | Result | Peak supply current |
-|---|---|---|
-| Supply ramp of 10 µs, `rst_n` low until 30 µs | Double scroll | 0.296 mA |
-| Supply ramp of 1 ms, `rst_n` low until 1.2 ms | Double scroll | 0.289 mA |
-| No reset, typical 27 °C | Large cycle, V1 1.49 Vpp | 0.329 mA |
-| No reset, ss −40 °C | Large cycle, V1 1.41 Vpp | 0.250 mA |
-| No reset, ff 85 °C | Large cycle, V1 1.54 Vpp | 0.424 mA |
+| Run | Schematic | Extracted 1x2 | Peak supply current, extracted 1x2 |
+|---|---|---|---|
+| Supply ramp of 10 µs, `rst_n` low until 30 µs | Double scroll | Double scroll | 0.340 mA |
+| Supply ramp of 1 ms, `rst_n` low until 1.2 ms | Double scroll | Double scroll | 0.340 mA |
+| No reset, typical 27 °C | Large cycle, V1 1.49 Vpp | Large cycle, V1 1.49 Vpp | 0.328 mA |
+| No reset, ss −40 °C | Large cycle, V1 1.41 Vpp | Large cycle, V1 1.41 Vpp | 0.250 mA |
+| No reset, ff 85 °C | Large cycle, V1 1.54 Vpp | Large cycle, V1 1.54 Vpp | 0.424 mA |
 
 Without a reset pulse, the circuit can start on the large cycle. The large cycle coexists with the
-double scroll. A reset pulse moves the circuit to the double scroll.
+double scroll. A reset pulse moves the circuit to the attractor of the current code.
 
 ### Reset
 
-`scripts/reset_tests.py` writes `sim/reset_tests.md`, `sim/reset_hold.json` and
-`sim/reset_pulse.json`.
+Schematic netlist: `scripts/reset_tests.py` writes `sim/reset_tests.md`, `sim/reset_hold.json` and
+`sim/reset_pulse.json`. Extracted netlist of the 1x2 layout: `scripts/reset_pex_1x2.py` writes
+`sim/evidence/reset_pex_1x2.md` and its two JSON files.
 
 **Hold.** With `rst_n` held low (operating point, code 128), V1, V2 and VL are within 0.19 mV of
-`vcm` at all 45 conditions: 5 corners, −40, 27 and 85 °C, and VDPWR 3.0, 3.3 and 3.6 V. The
-previous NMOS-only clamps left an offset of 123 mV at ss −40 °C, 3.3 V, and 195 mV at ss 85 °C,
-3.0 V.
+`vcm` at all 45 conditions: 5 corners, −40, 27 and 85 °C, and VDPWR 3.0, 3.3 and 3.6 V. This is
+true for the schematic and for the extracted 1x2 netlist (largest offset 0.192 mV, V2 at ss 85 °C,
+3.0 V). The previous NMOS-only clamps left an offset of 123 mV at ss −40 °C, 3.3 V, and 195 mV at
+ss 85 °C, 3.0 V.
 
-**Pulse width.** Each run starts without a reset, so the circuit is on the large cycle. At 2 ms,
-`rst_n` goes low for 0.5 to 20 µs. The test covers the 15 corners at 3.3 V, and typical 27 °C,
-ss −40 °C, ss 85 °C and ff −40 °C at 3.0 V and 3.6 V (23 conditions).
+**Pulse width, schematic.** Each run starts without a reset, so the circuit is on the large cycle.
+At 2 ms, `rst_n` goes low for 0.5 to 20 µs. The test covers the 15 corners at 3.3 V, and typical
+27 °C, ss −40 °C, ss 85 °C and ff −40 °C at 3.0 V and 3.6 V (23 conditions).
 
 | Pulse width | Result |
 |---|---|
@@ -318,9 +364,20 @@ ss −40 °C, ss 85 °C and ff −40 °C at 3.0 V and 3.6 V (23 conditions).
 | 10 µs | The circuit leaves the large cycle at all 23 conditions. The residual offset is up to 13.4 mV |
 | 20 µs | The circuit leaves the large cycle at all 23 conditions. The residual offset is at most 0.33 mV |
 
+**Pulse width, extracted 1x2.** The same test at the slowest conditions of the schematic test
+(the *residual* is the largest distance of V1, V2 or VL from the settled `vcm` at the end of the
+pulse):
+
+| Condition | 5 µs | 10 µs | 20 µs |
+|---|---|---|---|
+| ss −40 °C, 3.0 V | 31.9 mV, stays on the large cycle | 7.2 mV, double scroll | 0.33 mV, double scroll |
+| ss 85 °C, 3.0 V | 49.3 mV, double scroll | 9.9 mV, double scroll | 0.33 mV, double scroll |
+| sf −40 °C, 3.0 V | 58.9 mV, stays on the large cycle | 10.4 mV, double scroll | 0.33 mV, double scroll |
+| typical 27 °C, 3.3 V | 81.6 mV, stays on the large cycle | 13.2 mV, double scroll | 0.32 mV, double scroll |
+
 Hold `rst_n` low for at least 20 µs. After the pulse, the circuit goes to the attractor of the
-current code. At ss −40 °C, 3.3 V, code 128 on the schematic netlist, this attractor is a periodic
-window.
+current code. At some corners this attractor is a periodic window (see
+[Corners on the extracted netlist](#corners-on-the-extracted-netlist)).
 
 ### Output load
 
@@ -341,36 +398,110 @@ See [Output load limits](#output-load-limits).
    not simulated.
 5. **Mismatch on the schematic netlist only.** The mismatch runs use the schematic netlist,
    without the extracted capacitance.
-6. **Step of 8 codes.** The sweeps and the corners sample every eighth code. Narrow periodic
-   windows between the sampled codes are not excluded.
-7. **Corner speed-ups.** The corner runs use the merged extracted netlist and a largest time
-   step of 100 ns. Both were checked at one or two codes, as given in
+6. **Step of 8 codes.** The schematic sweep samples every eighth code. The 1x2 corner runs cover
+   only codes 112, 128, 144, 152 and 176. Narrow periodic windows between the sampled codes are not
+   excluded.
+7. **Merged netlist.** The extracted-netlist runs use the merged extracted netlist (identical
+   parallel MOSFETs as one instance with m = N), with gear integration and a largest time step of
+   20 ns. The merge was checked at one code, as given in
    [Corners on the extracted netlist](#corners-on-the-extracted-netlist).
 8. **No dedicated supply decoupling.** See [Decoupling](#decoupling).
+9. **Fixes of the 2x2 evidence are applied locally.** The extraction uses `ext2spice scale off`,
+   the transient runs use a largest time step of 20 ns with gear integration, and the classifier
+   reports a stopped oscillation as `x`. These fixes are applied on this branch by hand. The
+   `main` branch was not merged, because its fix commit did not exist when this branch was
+   finished. The schematic sweep and mismatch sections are copied from the 2x2 README without new
+   runs.
 
 ## Layout
 
 The layout is generated by Python (`scripts/layout/build_top.py`, `lay.py`, `blocks.py`). It
-emits a magic Tcl script that starts from the TT 2x2 analog DEF template
-(`tt/tech/gf180mcuD/def/analog/tt_analog_2x2.def`). The script `scripts/layout/build.sh` then:
+emits a magic Tcl script that starts from the TT 1x2 analog DEF template
+(`tt/tech/gf180mcuD/def/analog/tt_analog_1x2.def`). The pin positions of this template are the
+same as in the 2x2 template. The script `scripts/layout/build.sh` then:
 
 1. Runs magic to write `mag/`, `gds/` and `lef/`.
 2. Runs magic DRC (`drc(full)`).
 3. Adds the HRES marker (see [Limitations](#limitations-and-open-items), item 2).
 
+The circuit is the same as in the 2x2 version (the 2x2 signoff is commit 20b6483). Only the
+placement and the routing changed. The capacitors keep their full size.
+
+### Modular generator
+
+Each block is one function in `build_top.py`, with its own local wiring. The function takes its
+origin from the `FLOORPLAN` table and returns its connection points:
+
+| Block | Function | Contents |
+|---|---|---|
+| Digital row | `digital_row` | Output ties, DAC inverters, the `rst_n` inverter and the current-steering switches |
+| DAC | `dac_block` | DAC unit array (383 units in 12 rows), the MND row (16 units, bottom row of the array) and the PMOS mirror MPD/MPO |
+| Bias | `bias_block` | 11 horizontal ppolyf_u_1k resistors (bias and `vcm` divider) and the MREF unit array (40 units) |
+| Output buffers | `buffers_block` | XB0..2 inside a p+ ring and an n-well ring |
+| Capacitor array | `cap_array` | C2, C1, CL and CVCM rows, right-aligned |
+| Gyrator | `ota_stack` | XGL and XGA (OTA column 1) |
+| Reset clamps | `reset_clamps` | Three transmission gates and the `rstb` inverter |
+| R pair | `ota_stack` | XR2 and XR1 (OTA column 2, lower half) |
+| Chua diode | `ota_stack` | XDB and XDA (OTA column 2, upper half) |
+
+A *core router* joins the blocks through vertical metal3 trunk channels and short metal2 bridges.
+The *trunk channels* are TR (x 179.5–193.5 µm: `rst`, V1, V2, VL, `vcm`, `vbn`), TMa and TMb
+(x 264–277 µm) between the two OTA columns, and TRR (x 320.5–324.5 µm) on the right. To move a
+block, change its `FLOORPLAN` entry and run `scripts/run_all.sh layout`. A new block needs a new
+`FLOORPLAN` entry, and new nets need new trunk positions. The generator writes the bounding box of
+each block to `reports/floorplan_blocks.json`.
+
 ### Floorplan
 
-| Region | Location (µm) | Contents |
+Block bounding boxes, including the power drops of each block (`reports/free_area.txt`):
+
+| Block | x (µm) | y (µm) | Area (µm²) |
+|---|---|---|---|
+| Digital row | 1.1–343.9 | 301.4–325.4 | 8213 |
+| DAC with MND row and mirror | 4.1–343.9 | 231.7–318.3 | 29427 |
+| Bias resistors and MREF | 1.1–166.5 | 0.8–24.0 | 3838 |
+| Output buffers | 193.3–343.9 | 0.0–60.6 | 9126 |
+| Capacitor array | 15.4–191.7 | 31.4–163.0 | 23191 |
+| Gyrator (XGL, XGA) | 189.3–268.2 | 71.3–173.8 | 8088 |
+| Reset clamps and `rstb` inverter | 179.3–260.5 | 175.1–190.2 | 1226 |
+| R pair (XR2, XR1) | 270.8–331.7 | 71.3–130.6 | 3612 |
+| Chua diode (XDB, XDA) | 270.8–331.7 | 132.5–182.8 | 3064 |
+| Core guard ring (polygon) | 7.5–334.6 | 25.4–228.0 | 60496 inside |
+
+The core guard ring is a polygon. It encloses the capacitor array, both OTA columns and the
+clamps. Its lower-right notch (x > 200 µm, y < 62 µm) leaves the output buffers outside the ring.
+The bias block sits below the ring, and the DAC sits above it.
+
+Metal4 power stripes, 2 µm wide, from y 5 µm to y 320.4 µm:
+
+| Stripe pair (VDPWR, VGND), left edge x (µm) | Supplies |
+|---|---|
+| 1.0, 4.0 | DAC unit array, MND row, MREF, bias resistors, output ties |
+| 255.0, 258.6 | Capacitor ground plates, OTA column 1, reset clamps, core guard ring |
+| 326.6, 329.8 | OTA column 2 |
+| 338.0, 342.0 | Digital row, PMOS mirror, output buffers |
+
+The four VDPWR stripes and the four VGND stripes are not joined in the layout. Tiny Tapeout
+connects each stripe to the supply pins.
+
+### Free area for later changes
+
+`scripts/pv/free_area.py` measures the area inside the core guard ring that has no device and no
+metal1–3 within 1 µm. A *usable pocket* is a free region that is at least 10 µm wide.
+
+| Quantity | Area (µm²) | Part of the tile |
 |---|---|---|
-| Top-left | y 286–324, x 20–330 | Digital row, under the `ui_in`, `uo_out` and `uio` pins: output ties, DAC inverters, the `rst_n` inverter, the current-steering switches and the PMOS mirror MPD/MPO |
-| Upper-left | y 235–283, x 24–318 | DAC unit array: 383 unit devices in 12 rows of 8 slots (4 units per slot) |
-| Left | y 216–222, x 140–288 | MND unit array (16 units) |
-| Left | x 30–52, y 139–182 | Bias and `vcm` resistors |
-| Left | y 109–118, x 57–241 | MREF unit array (40 units) |
-| Bottom | x 202–332, y 7–60 | Output buffers inside a double guard ring |
-| Right half | x 366–477 | MOS capacitor array, cap ground trunk at x = 477 |
-| Right half | x 504–560 | OTA column with unit-array tails, transmission-gate clamps and the `rstb` inverter on top; core trunks at x 480–496 and 548–554 |
-| Right half | x 361–597, y 2.6–257 | p+ guard ring around the analog core |
+| Tile | 112783 | 100 % |
+| Inside the core guard ring | 60496 | 53.6 % |
+| Free, no device or metal1–3 within 1 µm | 27348 | 24.2 % |
+| Free, in usable pockets | 22022 | 19.5 % |
+| Free of devices, in pockets of at least 10 µm (metal1–3 can cross) | 33086 | 29.3 % |
+
+The three largest usable pockets are 13282 µm² (x 15–184 µm, y 111–226 µm, above the capacitor
+array), 3989 µm² (x 181–274 µm, y 178–226 µm, above OTA column 1) and 2419 µm² (x 276–333 µm,
+y 184–226 µm, above OTA column 2). This area is for later stability changes, for example an outer
+bounding segment of the Chua diode, a constant-gm bias, larger mirror and reference devices, or a
+trim DAC on `uio_in`.
 
 ### Unit devices and LVS
 
@@ -381,9 +512,9 @@ with the same count for every (model, W, L) (`reports/devcheck.txt`).
 Netgen merges parallel devices before it compares, and by default it adds their widths. A W8
 finger would then match 8 W1 units. The LVS setup `scripts/lvs/netgen_strict.tcl` makes the MOS
 width a critical property, so devices of different widths are not merged. The flow proves that
-this check works. It runs a negative test with a reference netlist in which MREF is 4 x W10/L8 (the
-old layout). The default gf180mcuD setup accepts that netlist. The strict setup reports "Property
-errors were found", and the device count check fails (`reports/lvs_summary.txt`).
+this check works. It runs a negative test with a reference netlist in which MREF is 4 x W10/L8 (an
+old layout). The default gf180mcuD setup accepts that netlist. The strict setup reports a property
+error, and the device count check fails (`reports/lvs_summary.txt`).
 
 ### Substrate taps and guard rings
 
@@ -392,30 +523,28 @@ Measured on the GDS by `scripts/pv/taps.py` and `scripts/pv/conn2.py`
 
 - Every NCOMP (n+ diffusion outside n-well) is within 20 µm of a p-tap, and every PCOMP (p+
   diffusion in n-well) is within 20 µm of an n-tap.
-- Each MOS capacitor row has a p-tap strip under its full length, so every capacitor finger is
-  within 12 µm of a tap.
-- A closed p+ ring surrounds the analog core (caps, OTA column, clamps). It is tied to the VGND
-  stripe at x = 604.
+- Each MOS capacitor row has a p-tap strip under its full length.
+- A closed p+ ring surrounds the analog core (capacitors, both OTA columns, clamps). It is tied to
+  the VGND stripe at x = 258.6 µm.
 - The three pad-connected output buffers sit inside a closed p+ ring (VGND) and an outer closed
   n-well ring (VDPWR).
-- All 70 p-tap islands and 24 n-tap islands connect through metal to a power stripe. The cap
-  array and the OTA column connect only to the analog stripes at x = 600 and 604.
+- All 55 p-tap islands and 24 n-tap islands connect through metal to a power stripe.
+- The capacitor ground plates connect only to the VGND stripe at x = 258.6 µm.
 
 There is no deep n-well.
 
 ### Digital/analog separation
 
-- The digital signals (`ui_in`, `bn_i`) stay in the digital row (y > 282 µm). The nearest core
-  capacitor or OTA is more than 70 µm away.
-- The DAC output reaches the core as the analog current `vbr`, routed through the channel at
-  y ≈ 211.
+- The digital signals (`ui_in`, `bn_i`) stay in the digital row (y > 301 µm). The nearest core
+  capacitor or OTA is more than 100 µm away.
+- The DAC output reaches the core as the analog current `vbr`. It enters the core on metal2 at
+  y = 229 µm, then runs down the TMb trunk.
 - The only digital-level net that enters the core is `rst`. It is static during operation. Its
-  metal3 trunk is at x = 480, 6 µm from the V1 trunk at x = 486. The `rstb` inverter is local to
-  the clamps.
-- The digital row has its own tap strips and its own metal2 rails. They drop to the VDPWR and
-  VGND stripes at x = 353 and 357, at the top of the tile. The output buffers also use these
-  stripes. The capacitor ground plates, the OTA column and the clamps use only the stripes at
-  x = 601 and 605.
+  metal3 trunk is at x = 179.5 µm, 6 µm from the V1 trunk at x = 185.5 µm. It is not next to the
+  V1 or V2 trunks of TMb or TRR. The `rstb` inverter is local to the clamps.
+- The digital row and the output buffers use the stripes at x = 338 and 342 µm. The capacitor
+  ground plates, the OTA columns and the clamps use only the stripes at x = 255–259.6 µm and
+  326.6–331.8 µm.
 
 ### Decoupling
 
@@ -434,6 +563,7 @@ and CL sit between the core nodes and the analog VGND. The digital row draws cur
 | GDS vs .mag XOR | `scripts/run_all.sh pv` | `XOR PASS: only the intended 62/0 HRES shapes differ` | `reports/xor_gds_vs_mag.txt` |
 | Tap distance | (part of `pv`) | `NCOMP->ptap all within 20 um`, `PCOMP->ntap all within 20 um` | `reports/taps.txt` |
 | Tap connectivity | (part of `pv`) | 0 tap islands without a metal path to a stripe | `reports/supply_connectivity.txt` |
+| Free area and block boxes | (part of `pv`) | 22022 µm² in usable pockets inside the core guard ring (19.5 % of the tile) | `reports/free_area.txt`, `reports/floorplan_blocks.json` |
 | KLayout gf180mcu DRC | `scripts/run_all.sh precheck` | 0 violations | `reports/precheck/drc_gf180mcuD.xml` |
 | Antenna | (part of `precheck`) | 0 violations | `reports/precheck/drc_antenna.xml` |
 | TT precheck | `scripts/run_all.sh precheck` | All 13 checks pass | `reports/precheck/results.md` |
@@ -454,12 +584,14 @@ netgen, KLayout; `pc`: TT precheck).
 | `scripts/gen_netlist.py` | Sizes and the netlist `netlist/tt_um_chua_analog_gf180.spice` (simulation and LVS reference) |
 | `scripts/sim_chua.py` | ngspice runner (`run`, `sweep`, `corners`, `mismatch`; `--op`, `--rstpwl`, `--mm-seed`, `--load`, `--uisrc`, `--code2/--tswitch`, `--kick`, `--no-reset`, `--netlist`) and the behaviour classifier |
 | `scripts/evidence_sims.sh`, `scripts/pex_sims.sh`, `scripts/plot_evidence.py` | Evidence runs and plots |
+| `scripts/pex_evidence_1x2.sh`, `scripts/reset_pex_1x2.py` | Evidence runs and reset tests on the extracted netlist of the 1x2 layout |
+| `scripts/corner_pool_1x2.py`, `scripts/corner_pool_ref2x2.py`, `scripts/compare_corners_1x2.py` | Extracted-netlist corners of the 1x2 layout, the 2x2 reference runs, and the comparison table |
 | `scripts/reset_tests.py`, `scripts/mismatch_sims.sh`, `scripts/report_mismatch.py`, `scripts/report_sweep.py` | Reset tests, mismatch runs, sweep and corner tables |
 | `sim/stim/` | `ui_in` stimulus files for the glitch and chatter runs |
 | `scripts/behav_model.py` | Python behavioural model used for the architecture decisions |
 | `scripts/layout/{build_top,lay,blocks}.py`, `build.sh`, `add_hres.py`, `render.py` | Layout generator |
 | `scripts/lvs/run_lvs.sh`, `netgen_strict.tcl`, `devcheck.py`, `fix_pex_ports.py`, `merge_parallel.py` | LVS from the GDS, device check, PEX netlists |
-| `scripts/pv/run_pv.sh`, `xor.py`, `taps.py`, `conn2.py` | XOR, tap distance and tap connectivity checks (taps.py and conn2.py come from the design review) |
+| `scripts/pv/run_pv.sh`, `xor.py`, `taps.py`, `conn2.py`, `free_area.py` | XOR, tap distance and tap connectivity checks (taps.py and conn2.py come from the design review), free area inside the core guard ring |
 | `gds/`, `lef/`, `mag/` | Layout deliverables |
 | `netlist/tt_um_chua_analog_gf180_pex.spice` | Extracted netlist (magic, C to substrate and coupling C) |
 | `netlist/tt_um_chua_analog_gf180_pex_sim.spice` | The same with identical parallel MOSFETs merged into m = N (used for the post-layout simulations) |
@@ -476,6 +608,7 @@ this design was finished. Change the tag when TT publishes one for the GF26e shu
 
 | Term | Definition | First use |
 |---|---|---|
+| Core router | The part of `build_top.py` that joins the blocks through the trunk channels and short metal2 bridges | [Modular generator](#modular-generator) |
 | DAC | Digital-to-analog converter. Here, a current-steering DAC: binary-weighted current sources, each switched by one `ui_in` bit | [Introduction](#tt_um_chua_analog_gf180-analog-chua-oscillator-with-a-static-8-bit-dac-tuned-r-gf180mcu-tt-gf26e) |
 | Double scroll | The chaotic Chua attractor with two lobes. V1 spirals around one side of `vcm` and switches to the other side at irregular times | [Behaviour classes](#behaviour-classes) |
 | Extracted netlist | The netlist that magic extracts from the GDS, with the capacitance to the substrate and the coupling capacitance. Also called the PEX netlist | [Simulation results](#simulation-results) |
@@ -486,10 +619,13 @@ this design was finished. Change the tag when TT publishes one for the GF26e shu
 | OTA | Operational transconductance amplifier: an amplifier with a differential voltage input and a current output | [Introduction](#tt_um_chua_analog_gf180-analog-chua-oscillator-with-a-static-8-bit-dac-tuned-r-gf180mcu-tt-gf26e) |
 | Periodic window | A code at which the circuit switches lobes, but the sequence of V1 maxima repeats exactly. It is not chaotic | [Behaviour classes](#behaviour-classes) |
 | PEX | Parasitic extraction. See extracted netlist | [Flow and files](#flow-and-files) |
+| Residual | After a reset pulse, the largest distance of V1, V2 or VL from the settled `vcm` at the end of the pulse | [Reset](#reset) |
 | Schematic netlist | The reference netlist `netlist/tt_um_chua_analog_gf180.spice`, written by `scripts/gen_netlist.py`, without layout parasitics | [Simulation results](#simulation-results) |
 | Seed | The random-number seed of one mismatch run. Each seed is one simulated chip | [Local mismatch](#local-mismatch) |
 | Single scroll | A chaotic attractor on one side of `vcm` only, with no lobe switches | [Behaviour classes](#behaviour-classes) |
 | Transmission gate | An NMOS and a PMOS transistor in parallel, with complementary gate signals. It conducts at any voltage between the rails | [Architecture](#architecture) |
+| Trunk channel | A group of vertical metal3 wires (TR, TMa, TMb, TRR) that carry the core nets between the blocks | [Modular generator](#modular-generator) |
 | Unit device | An NMOS of W1/L8. Every current source except the buffer tails is an array of separate unit devices | [Architecture](#architecture) |
+| Usable pocket | A free region inside the core guard ring, at least 10 µm wide, with no device and no metal1–3 within 1 µm | [Free area for later changes](#free-area-for-later-changes) |
 | `vcm` | The on-chip common-mode voltage, 0.6 × VDPWR. All core voltages are referred to it | [Architecture](#architecture) |
 | XOR | A layer-by-layer geometric difference of two layouts | [Status summary](#status-summary) |

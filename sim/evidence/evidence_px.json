@@ -1,0 +1,178 @@
+{
+ "nominal": {
+  "code": 128,
+  "window_ms": [
+   1.0,
+   9.999999776482582
+  ],
+  "lobe_switches": 342,
+  "v1_min": -0.21475613117218018,
+  "v1_max": 0.21492314338684082,
+  "v2_min": -0.05315196514129639,
+  "v2_max": 0.05194497108459473,
+  "vl_min": -0.14169132709503174,
+  "vl_max": 0.1420910358428955,
+  "ua0_min": 1.7663017511367798,
+  "ua0_max": 2.1930887699127197,
+  "idd_uA": 284.16874816698146,
+  "cls": "double-scroll",
+  "bounded": {
+   "first_half_pp": 0.429679274559021,
+   "second_half_pp": 0.42959165573120117
+  }
+ },
+ "sensitivity": {
+  "kick": "1 nA x 100 ns into v1 at 4 ms, on the attractor (dV ~ 25 uV on C1 = 4 pF)",
+  "code128": {
+   "cls": "double-scroll",
+   "kick_time_ms": 4.0,
+   "max_dv_before_kick_V": 0.0,
+   "dv_after_kick_V": 1.2874603271484375e-05,
+   "t_diverge_100mV_after_kick_ms": 0.07940009608864776,
+   "max_dv_after_kick_V": 0.424375057220459,
+   "corr_v1_1_to_2ms_after_kick": 0.14993253526367145,
+   "window_end_ms": 6.000000052154064
+  },
+  "control_code40": {
+   "cls": "periodic-1",
+   "kick_time_ms": 4.0,
+   "max_dv_before_kick_V": 0.0,
+   "dv_after_kick_V": 1.3709068298339844e-05,
+   "t_diverge_100mV_after_kick_ms": null,
+   "max_dv_after_kick_V": 0.00011444091796875,
+   "corr_v1_1_to_2ms_after_kick": 0.9999999925881373,
+   "window_end_ms": 6.000000052154064
+  }
+ },
+ "code_change": {
+  "px_sw128_160": {
+   "t_switch_ms": 2.5,
+   "lobe_switches_before": 59,
+   "lobe_switches_after": 129,
+   "v1pp_after": 0.37203001976013184,
+   "cls_after": "double-scroll",
+   "rail_after": false
+  },
+  "px_sw128_100": {
+   "t_switch_ms": 2.5,
+   "lobe_switches_before": 59,
+   "lobe_switches_after": 65,
+   "v1pp_after": 0.488369345664978,
+   "cls_after": "double-scroll",
+   "rail_after": false
+  }
+ },
+ "startup": {
+  "px_nom128": {
+   "cls": "double-scroll",
+   "rail": false,
+   "v1pp": 0.42967942000000003,
+   "idd_max_mA": 0.3398953122086823,
+   "idd_end_uA": 287.2366167139262,
+   "vcm_end": 1.9801729917526245,
+   "vbn_end": 0.8190705180168152
+  },
+  "px_start_slowramp": {
+   "cls": "double-scroll",
+   "rail": false,
+   "v1pp": 0.42962820999999995,
+   "idd_max_mA": 0.33989158691838384,
+   "idd_end_uA": 286.94700449705124,
+   "vcm_end": 1.9801318645477295,
+   "vbn_end": 0.8190662264823914
+  },
+  "px_start_noreset": {
+   "cls": "large-cycle",
+   "rail": true,
+   "v1pp": 1.4942105,
+   "idd_max_mA": 0.3275022318121046,
+   "idd_end_uA": 248.99584241211414,
+   "vcm_end": 1.9796334505081177,
+   "vbn_end": 0.818989634513855
+  },
+  "px_start_noreset_ss_m40": {
+   "cls": "large-cycle",
+   "rail": true,
+   "v1pp": 1.4106286399999999,
+   "idd_max_mA": 0.2501506241969764,
+   "idd_end_uA": 214.26887542475015,
+   "vcm_end": 1.977995753288269,
+   "vbn_end": 0.9536086320877075
+  },
+  "px_start_noreset_ff_85": {
+   "cls": "large-cycle",
+   "rail": true,
+   "v1pp": 1.5352827599999999,
+   "idd_max_mA": 0.4244562005624175,
+   "idd_end_uA": 408.0786311533302
+  }
+ },
+ "glitch": {
+  "px_glitch_via0_1u": {
+   "what": "127->128 via code 0 for 1 us",
+   "lobe_switches_before": 50,
+   "lobe_switches_after": 100,
+   "cls_after": "double-scroll",
+   "rail_after": false,
+   "v1pp_after": 0.4296795129776001,
+   "v1_change_in_2us_after_edge_mV": 172.60432243347168,
+   "v1_max_change_in_2us_before_mV": 238.49940299987793
+  },
+  "px_glitch_via255_1u": {
+   "what": "128->127 via code 255 for 1 us",
+   "lobe_switches_before": 59,
+   "lobe_switches_after": 81,
+   "cls_after": "double-scroll",
+   "rail_after": false,
+   "v1pp_after": 0.4313981533050537,
+   "v1_change_in_2us_after_edge_mV": 56.03015422821045,
+   "v1_max_change_in_2us_before_mV": 235.94462871551514
+  },
+  "px_glitch_via0_50n": {
+   "what": "127->128 via code 0 for 50 ns",
+   "lobe_switches_before": 50,
+   "lobe_switches_after": 103,
+   "cls_after": "double-scroll",
+   "rail_after": false,
+   "v1pp_after": 0.4295922517776489,
+   "v1_change_in_2us_after_edge_mV": 131.4237117767334,
+   "v1_max_change_in_2us_before_mV": 238.49940299987793
+  },
+  "px_chatter_bit0": {
+   "what": "128<->129 at 1 MHz from 2.5 ms",
+   "lobe_switches_before": 59,
+   "lobe_switches_after": 97,
+   "cls_after": "double-scroll",
+   "rail_after": false,
+   "v1pp_after": 0.4288139343261719,
+   "v1_change_in_2us_after_edge_mV": 118.16799640655518,
+   "v1_max_change_in_2us_before_mV": 243.80159378051758
+  }
+ },
+ "pad_load": {
+  "px_nom128": {
+   "load": "10 Mohm || 15 pF (10x probe)",
+   "gain_v1": 0.9931967418872428,
+   "gain_v2": 0.9903003919330577,
+   "v1pp_internal": 0.42967942000000003,
+   "v2pp_internal": 0.10509702999999981,
+   "cls": "double-scroll"
+  },
+  "px_load_1M_100p": {
+   "load": "1 Mohm || 100 pF (1x probe)",
+   "gain_v1": 0.9193466429632591,
+   "gain_v2": 0.8351257837735109,
+   "v1pp_internal": 0.42968788000000036,
+   "v2pp_internal": 0.10526000000000035,
+   "cls": "double-scroll"
+  },
+  "px_load_10k": {
+   "load": "10 kohm || 15 pF",
+   "gain_v1": 0.006573223770600136,
+   "gain_v2": 0.006720531101217372,
+   "v1pp_internal": 0.42945016,
+   "v2pp_internal": 0.10503157999999968,
+   "cls": "double-scroll"
+  }
+ }
+}
