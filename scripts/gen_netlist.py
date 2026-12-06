@@ -65,9 +65,14 @@ CFG = {
     # against a sink of N+d units (excess -> sourced into the node) and against N-d units (deficit ->
     # sunk from the node), each through a rectifying diode and a mirror pair.  Inside the threshold
     # both rectifiers are off: the conductance at the origin is zero whatever the mismatch.
-    # V2 limiter: threshold ~ (d/N) x overdrive of the sensing pair (~0.07-0.10 V on V2), removes the
-    # relay-tank large cycle and keeps the double scroll (V2 0.09-0.24 Vpp) inside its dead zone.
-    "lims": {"2": dict(node="v2", N=10, d=2, pw=2.0, pl=8.0, gain=16)},
+    # V2 limiter: threshold ~ (d/N) x overdrive of the sensing pair, 0.071 V (ss -40 C) to 0.14 V
+    # (ff 85 C), 0.101 / -0.107 V at typical 27 C, 3.9 / 4.5 mV sigma under mismatch.  It removes the
+    # relay-tank large cycle and the period-1 relay orbit of the cold corners (V2 about +-0.11 V),
+    # and stays above the double scroll (|V2 - vcm| <= 0.089 V at typical 27 C) by more than 3 sigma.
+    # Design iteration 1 of G3 (from pw=2.0, pl=8, gain=16): longer sensing pair W2.4/L16 (same
+    # overdrive as W1.2/L8, 4x the area for its offset), balanced pair (bal), sense mirror W4/L8,
+    # output gain 48.
+    "lims": {"2": dict(node="v2", N=10, d=2, pw=2.4, pl=16.0, gain=48, bal=True, pmm=[4.0, 8.0])},
     # Lumped node capacitances of the wiring (fF), back-annotated from the extracted netlist of the
     # 1x2 layout of the legacy core (netlist/tt_um_chua_analog_gf180_pex.spice of tile-1x2, magic,
     # C to substrate + coupling, cthresh 0.01 fF).  "gnd": the total C of each net minus its coupling
