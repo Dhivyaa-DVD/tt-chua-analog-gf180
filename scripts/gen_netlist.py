@@ -67,7 +67,9 @@ CFG = {
 
 def merge(a, b):
     for k, v in b.items():
-        if isinstance(v, dict) and isinstance(a.get(k), dict) and not k == "core":
+        if v is None:                 # null in the override removes the entry (a core instance, a limiter)
+            a.pop(k, None)
+        elif isinstance(v, dict) and isinstance(a.get(k), dict) and not k == "core":
             merge(a[k], v)
         elif k == "core" and isinstance(v, dict):
             for n, spec in v.items():

@@ -75,7 +75,7 @@ def main():
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     E, T = a.dir, a.tag
-    out = [f"# Stability evidence, tag `{T}`", "", __doc__.split("\n\n")[1].strip(), ""]
+    out = [f"# Stability evidence, tag `{T}`", "", __doc__.split("\n\n")[2].strip(), ""]
 
     f = f"{E}/{T}_corner128.json"
     if os.path.exists(f):

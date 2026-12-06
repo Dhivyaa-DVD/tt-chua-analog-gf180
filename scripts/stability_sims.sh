@@ -18,7 +18,8 @@
 # Simulation settings: gear, largest time step 20 ns, reltol 1e-4 (scripts/sim_chua.py defaults).
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-source "$ROOT/../tools/env.sh"
+# outside an "an" shell, load the launchers; inside one keep its PDK_ROOT (env.sh would reset it)
+command -v ngspice > /dev/null || source "$ROOT/../tools/env.sh"
 PY="$ROOT/../tools/venv-gf180-analog/bin/python"
 cd "$ROOT"
 STAGE="$1"

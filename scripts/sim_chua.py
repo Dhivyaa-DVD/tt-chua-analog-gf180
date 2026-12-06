@@ -233,6 +233,9 @@ def run_one(a, tag):
             json.dump(r, f, indent=1)
         return r
     t = d[:, 0]
+    if t[-1] < 0.98 * spice_time(a.tstop):
+        # ngspice stopped early (e.g. "timestep too small"): do not classify a partial run
+        return dict(base, cls="sim-error", t_end=float(t[-1]))
     vcm = d[:, 4]
     v1, v2, vl = d[:, 1] - vcm, d[:, 2] - vcm, d[:, 3] - vcm
     t0 = a.tsettle if a.tsettle else spice_time(a.tstop) / 3

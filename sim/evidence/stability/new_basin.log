@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/brianm/projects/embedded/chua-tapeout/analog-chua-gf180-stab/scripts/sim_chua.py", line 452, in <module>
+    main()
+  File "/home/brianm/projects/embedded/chua-tapeout/analog-chua-gf180-stab/scripts/sim_chua.py", line 441, in main
+    for r in ex.map(work, jobs):
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/brianm/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/brianm/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/brianm/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/brianm/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/brianm/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/brianm/projects/embedded/chua-tapeout/analog-chua-gf180-stab/scripts/sim_chua.py", line 437, in work
+    return run_one(b, tag)
+           ^^^^^^^^^^^^^^^
+  File "/home/brianm/projects/embedded/chua-tapeout/analog-chua-gf180-stab/scripts/sim_chua.py", line 305, in run_one
+    tb = make_tb(a, wd)
+         ^^^^^^^^^^^^^^
+  File "/home/brianm/projects/embedded/chua-tapeout/analog-chua-gf180-stab/scripts/sim_chua.py", line 80, in make_tb
+    nt, nb = len(re.findall(r"^XRVT\d", txt, re.M)), len(re.findall(r"^XRVB\d", txt, re.M))
+                 ^^
+UnboundLocalError: cannot access local variable 're' where it is not associated with a value
