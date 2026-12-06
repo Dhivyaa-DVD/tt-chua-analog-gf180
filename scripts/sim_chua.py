@@ -5,6 +5,7 @@ Examples
   sim_chua.py run --code 128 --corner typical --temp 27 --tstop 3m --tag nominal
   sim_chua.py sweep --codes 0:255:16 --corner typical --temp 27 --jobs 16
   sim_chua.py corners --codes 0:255:8 --jobs 30
+  sim_chua.py selftest      classifier self-test on the fixtures in sim/fixtures/ (no simulator needed)
 
 The DUT netlist is netlist/tt_um_chua_analog_gf180.spice (pre-layout) unless --netlist is given
 (e.g. the extracted post-layout netlist).  Must be run through the `an` wrapper or with PDK_ROOT set
@@ -20,6 +21,8 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from chua_classify import classify  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 DEF_NETLIST = os.path.join(ROOT, "netlist", "tt_um_chua_analog_gf180.spice")
 PDK_ROOT = os.environ.get("PDK_ROOT", "")
@@ -171,127 +174,6 @@ def make_tb(a, workdir):
     return "\n".join(out) + "\n"
 
 
-# Classes (short codes used by report_sweep.py):
-#   fixed-point      .  V1 peak-to-peak < 5 mV over the whole window
-#   stopped          x  V1 moves by 5 mV or more in the window, but by less than 5 mV in the last
-#                       10 % of it: the trajectory has come to rest (tested before periodicity)
-#   periodic-N       p  the V1 peak sequence repeats with period N at the end of the run (tested on the last
-#                       third of the maxima, so a late collapse counts), and that orbit stays in one lobe
-#   single-scroll    s  no lobe switch (V1 never passes from above +40 mV to below -40 mV), aperiodic
-#   double-scroll    D  lobe switching, aperiodic (chaotic)
-#   periodic-window  w  the peak sequence repeats (as for p), and the periodic orbit switches lobes
-#   large-cycle      L  rail-limited two-lobe limit cycle (V1 > 0.9 Vpp or any node > 1 V from vcm)
-#   transient/other  ?  1..3 lobe switches in the window
-CHAOTIC = ("single-scroll", "double-scroll")
-PMAX = 120          # longest period (in V1 maxima) that is tested
-LOBE_TH = 0.04      # lobe-switch hysteresis: V1 must pass +-40 mV around vcm
-
-
-def peaks(tu, vu):
-    """Local maxima of v1 on a uniform grid, refined by parabolic interpolation."""
-    i = np.where((vu[1:-1] > vu[:-2]) & (vu[1:-1] >= vu[2:]))[0] + 1
-    y0, y1, y2 = vu[i - 1], vu[i], vu[i + 1]
-    den = y0 - 2 * y1 + y2
-    with np.errstate(divide="ignore", invalid="ignore"):
-        d = np.where(den != 0, 0.5 * (y0 - y2) / den, 0.0)
-    return y1 - 0.25 * (y0 - y2) * d, tu[i]
-
-
-def find_period(pk, amp):
-    """Smallest P <= PMAX such that the end of the peak sequence repeats with period P to within
-    max(1 % of the V1 amplitude, 1 mV).  The tested part is the last third of the maxima (at least
-    max(3 P, 40) of them), so it always reaches the end of the run: a trajectory that collapses onto
-    a periodic orbit late in the window counts as periodic.  Returns (P, i0), where i0 is the index
-    of the first maximum from which the sequence repeats with period P up to the last maximum, or
-    (None, None) if the end of the run is aperiodic."""
-    tol = max(0.01 * amp, 1e-3)
-    n3 = len(pk) // 3
-    for P in range(1, PMAX + 1):
-        n = max(n3, 3 * P, 40)
-        if n > len(pk):
-            break
-        q = pk[-n:]
-        if np.max(np.abs(q[P:] - q[:-P])) < tol:
-            bad = np.nonzero(np.abs(pk[P:] - pk[:-P]) >= tol)[0]
-            return P, (int(bad[-1]) + 1 if len(bad) else 0)
-    return None, None
-
-
-def lobe_switches(v1):
-    """Number of changes of the hysteretic sign of v1 (threshold LOBE_TH)."""
-    state, switches = 0, 0
-    for x in v1[:: max(1, len(v1) // 200000)]:
-        sg = 1 if x > LOBE_TH else (-1 if x < -LOBE_TH else 0)
-        if sg != 0:
-            if state != 0 and sg != state:
-                switches += 1
-            state = sg
-    return switches
-
-
-def classify(t, v1, v2, vl, t0):
-    """Classify the trajectory after t0 (signals relative to vcm)."""
-    m = t >= t0
-    t, v1, v2, vl = t[m], v1[m], v2[m], vl[m]
-    if len(t) < 100:
-        return dict(cls="error")
-    res = {}
-    amp = float(np.ptp(v1))
-    res["v1pp"] = amp
-    res["v2pp"] = float(np.ptp(v2))
-    res["vlpp"] = float(np.ptp(vl))
-    res["v1min"], res["v1max"] = float(v1.min()), float(v1.max())
-    res["rail"] = bool(max(abs(v1).max(), abs(v2).max(), abs(vl).max()) > 1.0)
-    if amp < 5e-3:
-        res.update(cls="fixed-point", switches=0, period=None)
-        return res
-    # tail of the window: a trajectory at rest has a constant peak sequence, which the periodicity
-    # test would accept as period 1, so test for it first
-    tail = t >= t[-1] - 0.1 * (t[-1] - t[0])
-    res["v1pp_tail"] = float(np.ptp(v1[tail]))
-    res["v1_tail_mean"] = float(v1[tail].mean())
-    if res["v1pp_tail"] < 5e-3:
-        res.update(cls="stopped", switches=None, period=None)
-        return res
-    # lobe switching: hysteretic sign of v1, fixed threshold of +-40 mV around vcm.  (A threshold
-    # relative to the peak excursion counted the small inner swings of a one-lobe orbit as switches.)
-    switches = lobe_switches(v1)
-    res["switches"] = switches
-    tu = np.linspace(t[0], t[-1], min(len(t), 400000))
-    vu = np.interp(tu, t, v1)
-    pk, tp = peaks(tu, vu)
-    res["npeaks"] = int(len(pk))
-    per, i0 = find_period(pk, amp) if len(pk) >= 40 else (None, None)
-    res["period"] = per
-    if per:
-        # time from which the orbit repeats up to the end of the run, and the lobe switches on it
-        res["periodic_from_s"] = float(tp[i0])
-        res["switches_periodic"] = lobe_switches(v1[t >= tp[i0]])
-        k = (len(pk) - i0 - 1) // per
-        if k >= 1:
-            res["f_orbit_hz"] = float(k / (tp[i0 + k * per] - tp[i0]))
-    if amp > 0.9 or res["rail"]:
-        res["cls"] = "large-cycle"
-    elif per and len(pk) > 3:
-        # periodic at the end of the run: one lobe or both, judged on the periodic part only
-        res["cls"] = "periodic-window" if res["switches_periodic"] > 0 else "periodic-%d" % per
-    elif switches >= 4:
-        res["cls"] = "double-scroll"
-    elif switches == 0 and len(pk) > 3:
-        res["cls"] = "single-scroll"
-    else:
-        res["cls"] = "transient/other"
-    # dominant spectral line of v1 (spiral frequency)
-    sp = np.abs(np.fft.rfft((vu - vu.mean()) * np.hanning(len(vu))))
-    fr = np.fft.rfftfreq(len(vu), tu[1] - tu[0])
-    res["fpeak_hz"] = float(fr[1 + np.argmax(sp[1:])])
-    hf = fr > 50e3
-    res["fspec_hz"] = float(fr[hf][np.argmax(sp[hf])]) if hf.any() else None   # spiral line
-    # mean spiral frequency: V1 maxima per second
-    res["fspiral_hz"] = float(len(pk) / (t[-1] - t[0]))
-    return res
-
-
 def run_one(a, tag):
     wd = os.path.join(a.outdir, tag)
     os.makedirs(wd, exist_ok=True)
@@ -330,8 +212,11 @@ def run_one(a, tag):
     v1, v2, vl = d[:, 1] - vcm, d[:, 2] - vcm, d[:, 3] - vcm
     t0 = a.tsettle if a.tsettle else spice_time(a.tstop) / 3
     r = classify(t, v1, v2, vl, t0)
+    if t[-1] < 0.98 * spice_time(a.tstop):
+        # the transient ended early: the class of a truncated run is not valid
+        r["cls"] = "sim-error"
     w = t >= t0
-    r.update(base, vcm=float(vcm[-1]), vbr=float(d[-1, 9]), vbn=float(d[-1, 8]),
+    r.update(base, t0=t0, tstop=spice_time(a.tstop), t_end=float(t[-1]), vcm=float(vcm[-1]), vbr=float(d[-1, 9]), vbn=float(d[-1, 8]),
              idd=float(-d[w, 10].mean()), iddmax=float(-d[:, 10].min()),
              pad0pp=float(np.ptp(d[w, 11])), pad1pp=float(np.ptp(d[w, 12])),
              ua0pp=float(np.ptp(d[w, 5])), ua1pp=float(np.ptp(d[w, 6])))
@@ -350,9 +235,33 @@ def parse_codes(s):
     return [int(x) for x in s.split(",")]
 
 
+def selftest():
+    """Classify every fixture in sim/fixtures/ and compare with sim/fixtures/expected.json."""
+    fx = os.path.join(ROOT, "sim", "fixtures")
+    exp = json.load(open(os.path.join(fx, "expected.json")))
+    ok = 0
+    for name, e in exp["fixtures"].items():
+        z = np.load(os.path.join(fx, name + ".npz"))
+        v1, v2, vl = (z[k].astype(float) * float(z["lsb"]) for k in ("v1", "v2", "vl"))
+        t = float(z["t_start"]) + float(z["dt"]) * np.arange(len(v1))
+        r = classify(t, v1, v2, vl, t[0])
+        good = r["cls"] == e["cls"] and ("rail" not in e or r["rail"] == e["rail"])
+        if "first_half_cls" in e:
+            h = len(t) // 2
+            r1 = classify(t[:h], v1[:h], v2[:h], vl[:h], t[0])
+            good = good and r1["cls"] == e["first_half_cls"]
+        ok += good
+        print(f"{'PASS' if good else 'FAIL'}  {name:18s} expected {e['cls']:16s} got {r['cls']:16s} "
+              f"rail={r['rail']} switches={r.get('switches')} period={r.get('period')}")
+    print(f"selftest: {ok} of {len(exp['fixtures'])} fixtures classified as expected")
+    return 0 if ok == len(exp["fixtures"]) else 1
+
+
 def main():
+    if sys.argv[1:2] == ["selftest"]:
+        sys.exit(selftest())
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["run", "sweep", "corners", "mismatch"])
+    ap.add_argument("mode", choices=["run", "sweep", "corners", "mismatch", "selftest"])
     ap.add_argument("--code", type=int, default=128)
     ap.add_argument("--code2", type=int, default=None)
     ap.add_argument("--tswitch", type=float, default=None)

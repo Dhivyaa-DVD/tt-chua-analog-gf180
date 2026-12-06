@@ -39,15 +39,15 @@ each value names its source.
 |---|---|---|
 | Magic DRC | 0 errors | `reports/magic_drc.txt` |
 | KLayout DRC, antenna, TT precheck | 0 violations, 0 violations, 13 of 13 checks pass | `reports/precheck/` |
-| LVS from the GDS | Circuits match uniquely. Every device size and count is identical (823 devices) | `reports/lvs_summary.txt`, `reports/devcheck.txt` |
+| LVS from the GDS | Circuits match uniquely. Every device size and count is identical (823 devices). Negative test 1 (size error) is rejected by `devcheck.py`, negative test 2 (two swapped nets) by netgen | `reports/lvs_summary.txt`, `reports/devcheck.txt` |
+| Classifier self-test | 6 of 6 fixtures get the expected class | `sim/fixtures/expected.json` |
 | GDS against `.mag` XOR | Only the HRES marker (GDS layer 62/0) differs | `reports/xor_gds_vs_mag.txt` |
-| Nominal, code 128, typical 27 °C | Double scroll. V1 0.430 Vpp, 284 µA (schematic and extracted 1x2). Dominant line 168 kHz (schematic) and 165 kHz (extracted 1x2) | `sim/evidence/` |
+| Nominal, code 128, typical 27 °C | Double scroll. V1 0.430 Vpp, 284 µA (schematic and extracted 1x2). Dominant line 167 kHz (schematic) and 165 kHz (extracted 1x2) | `sim/evidence/evidence_ev.json`, `sim/evidence/evidence_px.json` |
 | Sensitivity, extracted 1x2 | A kick of 1 nA for 100 ns (13 µV measured on V1) at 4 ms gives a 100 mV difference about 0.1–0.2 ms after the kick at code 128. The same kick at code 40 (periodic) gives at most 0.11 mV | `sim/evidence/evidence_px.json` |
-| Corners, extracted 1x2, codes 112–176, no mismatch | Chaotic in 66 of 75 runs (2x2: 69 of 75), all double scroll. The others are 8 periodic windows and 1 one-lobe orbit of period 3 (ss −40 °C, code 176). Code 128: double scroll in 14 of 15 corners, 130–223 kHz, V1 0.27–0.62 Vpp, 211–388 µA. 10 ms runs, 20 ms at ss −40 °C and typical 85 °C, code 176 | `sim/evidence/corners_pex_1x2_vs_2x2.md` |
-| 1x2 against 2x2, extracted | Same class in 62 of 75 runs, double scroll on both in 61. In those 61 runs, V1 is 0.11–0.20 % smaller and the supply current is the same | `sim/evidence/corners_pex_1x2_vs_2x2.md`, `sim/evidence/corners_pex_2x2_ref.json` |
-| Local mismatch, code 128 | Chaotic for 8 of 8 seeds at typical 27 °C and for 6 of 8 seeds at ss −40 °C. Every seed has chaotic codes, but no single code is chaotic for all 16 seeds | `sim/mismatch.md` |
-| Reset hold | V1, V2 and VL are within 0.19 mV of `vcm` (45 conditions, schematic and extracted 1x2) | `sim/reset_tests.md`, `sim/evidence/reset_pex_1x2.md` |
-| Reset pulse width | Hold `rst_n` low for at least 20 µs. Extracted 1x2 at ss −40 °C, ss 85 °C and sf −40 °C, 3.0 V: residual at most 0.33 mV after 20 µs, and every run leaves the large cycle. After the release, ss −40 °C, 3.0 V is a single scroll, the others a double scroll | `sim/reset_tests.md`, `sim/evidence/reset_pex_1x2.md` |
+| Corners, extracted 1x2, codes 112–176, no mismatch | Chaotic in 66 of 75 runs, all double scroll. The others are 8 periodic windows and 1 one-lobe orbit of period 3 (ss −40 °C, code 176). Code 128: double scroll in 14 of 15 corners, 130–223 kHz, V1 0.27–0.62 Vpp, 211–388 µA. 10 ms runs, 20 ms at ss −40 °C and typical 85 °C, code 176 | `sim/evidence/corners_pex.md`, `sim/evidence/corners_pex.json` |
+| Local mismatch, code 128 | Chaotic for 8 of 8 seeds at typical 27 °C and for 6 of 8 seeds at ss −40 °C. Every seed has chaotic codes, but no single code is chaotic for all 16 seeds | `sim/evidence/mismatch.md` |
+| Reset hold | V1, V2 and VL are within 0.19 mV of `vcm` (45 conditions, schematic and extracted 1x2) | `sim/evidence/reset_tests.md`, `sim/evidence/reset_pex.md` |
+| Reset pulse width | Hold `rst_n` low for at least 20 µs. Schematic, 23 conditions: residual at most 1.17 mV after 20 µs. Extracted 1x2 at ss −40 °C, ss 85 °C and sf −40 °C, 3.0 V, and typical 27 °C: residual at most 0.33 mV after 20 µs. Every run leaves the large cycle. After the release, ss −40 °C, 3.0 V is a single scroll on the extracted netlist | `sim/evidence/reset_tests.md`, `sim/evidence/reset_pex.md` |
 | Output load, extracted 1x2 | Gain to the pad 0.993 (V1) and 0.990 (V2) with a 10× probe | `sim/evidence/evidence_px.json` |
 | Free area | 22022 µm² in usable pockets inside the core guard ring, 19.5 % of the tile | `reports/free_area.txt` |
 
@@ -141,23 +141,24 @@ coupling capacitance (`netlist/tt_um_chua_analog_gf180_pex_sim.spice`).
 
 ### Behavior classes
 
-`scripts/sim_chua.py` puts each run in one class. It uses the last two thirds of the run (3.3 ms
-to 10 ms in a 10 ms run, 6.7 ms to 20 ms in a 20 ms run). A *lobe switch* is a passage of V1 from
-more than 40 mV above `vcm` to more than 40 mV below it, or the reverse. The fixed ±40 mV
-hysteresis replaces a threshold of 25 % of the peak excursion, which counted the small inner swings
-of a one-lobe orbit as lobe switches.
+`scripts/chua_classify.py` puts each run in one class. `scripts/sim_chua.py`, `scripts/reset_tests.py`
+and `scripts/reclassify_kept.py` use it. It uses the last two thirds of the run (3.3 ms to 10 ms in
+a 10 ms run, 6.7 ms to 20 ms in a 20 ms run). A *lobe switch* is a passage of V1 from more than
+40 mV above `vcm` to more than 40 mV below it, or the reverse. The fixed ±40 mV hysteresis replaces
+a threshold of 25 % of the peak excursion, which counted the small inner swings of a one-lobe orbit
+as lobe switches.
 
-The *periodicity test* looks at the sequence of V1 maxima in the last third of the window (at least
-40 maxima, and at least 3 periods). It tests periods of 1 to 120 maxima, with a tolerance of the
-larger of 1 % of the V1 amplitude and 1 mV. The tested part always ends at the end of the run, so a
-trajectory that collapses onto a periodic orbit late in the run counts as periodic. For a periodic
-run, the classifier also gives the time from which the orbit repeats up to the end of the run, and
-it counts the lobe switches from that time only.
+The *periodicity test* looks at the end of the run: the last quarter of the V1 maxima, and at
+least the last 360 maxima. It tests periods of 1 to 120 maxima, with a tolerance of the larger of
+1 % of the V1 amplitude and 1 mV. A trajectory that collapses onto a periodic orbit late in the
+run therefore counts as periodic. For a periodic run, the classifier also gives the time from
+which the orbit repeats up to the end of the run, and it counts the lobe switches from that time
+only.
 
 | Class | Code | Rule |
 |---|---|---|
 | Fixed point | `.` | V1 is constant (less than 5 mV peak to peak in the window) |
-| Stopped | `x` | V1 moves by 5 mV or more in the window, but by less than 5 mV in the last 10 % of it |
+| Stopped | `x` | V1 moves by 5 mV or more in the window, but by less than 5 mV in the last 10 % of it. This test comes before the periodicity test |
 | Periodic, one lobe | `p` | The periodicity test passes, and the periodic orbit has no lobe switch |
 | Single scroll | `s` | No lobe switches. The periodicity test fails (chaotic, one lobe) |
 | Double scroll | `D` | 4 or more lobe switches. The periodicity test fails (chaotic) |
@@ -165,10 +166,29 @@ it counts the lobe switches from that time only.
 | Large cycle | `L` | V1 is more than 0.9 Vpp, or a node is more than 1 V from `vcm`. This is the rail-limited two-lobe limit cycle |
 | Other | `?` | 1 to 3 lobe switches in the window, and the periodicity test fails |
 
-The periodicity test separates the periodic windows from the double scroll. On the netlist of
-the previous review, code 104 gave a sequence of V1 maxima with a period of 12, and the classifier
-reports it as `w` (`sim/evidence/classifier_check_code104.json`). On the current netlist, code
-104 is a double scroll.
+A trajectory at rest has a constant sequence of V1 maxima. Without the stopped test, the
+periodicity test would report it as periodic with a period of 1.
+
+The classifier has no simulator code. Six *fixtures* (decimated V1, V2 and VL waveforms from real
+runs) are in `sim/fixtures/`, and `sim/fixtures/expected.json` gives the expected class of each.
+`scripts/sim_chua.py selftest` classifies them and needs only Python and NumPy. The fixtures come
+from runs of the 2x2 layout of the same circuit (tag `legacy-2x2-r1`); they test the classifier,
+not the layout.
+
+| Fixture | Source run | Expected class |
+|---|---|---|
+| `double_scroll` | Extracted netlist, typical 27 °C, code 128, 10 ms | Double scroll |
+| `late_collapse` | Extracted netlist, typical 27 °C, 20 ms. Code 128 (double scroll) until 14 ms, then code 104 (period-9 window) | Periodic window. The first half of the window is a double scroll |
+| `stopped` | Earlier extraction, 100 ns step, fs −40 °C, code 176 | Stopped |
+| `periodic_window` | Extracted netlist, typical 27 °C, code 104, 20 ms | Periodic window |
+| `large_cycle` | Extracted netlist, typical 27 °C, code 248, 10 ms | Large cycle |
+| `rail` | Schematic netlist, typical 27 °C, code 128, power-up without reset | Large cycle, with a node more than 1 V from `vcm` |
+
+*Run-length rule.* A run that is not in a *terminal class* after 10 ms is run again for 20 ms, and
+the 20 ms result replaces it (`scripts/rerun_20ms.py`). The terminal classes are fixed point,
+stopped, large cycle and periodic with one lobe. The schematic sweep and the mismatch runs follow
+this rule. The corner runs on the extracted 1x2 netlist do not follow it yet: only two of them are
+20 ms runs (see [Corners on the extracted netlist](#corners-on-the-extracted-netlist)).
 
 ### Nominal operation, code 128
 
@@ -180,98 +200,99 @@ layout, simulated with gear integration and a largest time step of 20 ns
 | Quantity | Schematic | Extracted, 1x2 layout |
 |---|---|---|
 | Class | Double scroll | Double scroll |
-| Lobe switches | 378 | 342 |
+| Lobe switches | 377 | 342 |
 | V1 around `vcm` | −0.215 to +0.215 V | −0.215 to +0.215 V |
 | V2 around `vcm` | −0.053 to +0.052 V | −0.053 to +0.052 V |
 | VL around `vcm` | −0.141 to +0.142 V | −0.142 to +0.142 V |
 | `ua[0]` at the pad | 1.766 to 2.193 V | 1.766 to 2.193 V |
-| Dominant spectral line of V1 | 168 kHz | 165 kHz |
+| Dominant spectral line of V1 | 167 kHz | 165 kHz |
 | Supply current, mean | 284 µA | 284 µA |
 
-On the extracted netlist, the V1 amplitude is 0.4297 Vpp in the first half of the window and
-0.4296 Vpp in the second half, so the orbit does not grow or decay. The bias point with `rst_n`
-low (operating point, `sim/runs/px_op128`) is `vbn` = 0.819 V, `vcm` = 1.980 V and a supply
+The V1 amplitude is the same in the first and the second half of the window (schematic 0.4297
+and 0.4297 Vpp, extracted 0.4297 and 0.4296 Vpp), so the orbit does not grow or decay. The bias
+point with `rst_n` low (operating point, `sim/runs/px_op128`) is `vbn` = 0.819 V, `vcm` = 1.980 V and a supply
 current of 284 µA.
 
 ### Sensitivity to initial conditions
 
-Schematic netlist: a second run adds 1 nA for 100 ns into V1 at about 31 µs. The two runs then
-differ by more than 100 mV after 0.132 ms, and the largest difference is 0.417 V
-(`ev_sensitivity.png`).
+Two runs at code 128 are identical up to 4 ms, when the trajectory is on the attractor. At 4 ms,
+the second run adds 1 nA for 100 ns into V1 (a charge of 0.1 fC, or 25 µV on C1 = 4 pF). The
+first run has the same current source with zero amplitude, so both runs have the same time steps
+before the kick. A periodic control run at code 40 (one lobe) gets the same kick
+(`sim/evidence/evidence_ev.json`, `sim/evidence/evidence_px.json`, `ev_sensitivity.png`,
+`px_sensitivity.png`):
 
-Extracted netlist, 1x2 layout: the kick (1 nA for 100 ns into V1, a charge of 0.1 fC, or 25 µV on
-C1 = 4 pF) comes at 4 ms, when the circuit is on the attractor. The measured change of V1 is 13 µV
-(median from 2 µs to 20 µs after the kick, `dv_after_kick_V` in `sim/evidence/evidence_px.json`).
-The reference run has the same kick source with zero amplitude, and the two runs are identical up
-to 4 ms. At code 128, the runs differ by more than 100 mV about 0.1–0.2 ms after the kick (0.079 ms
-in this run, 0.157 ms in a repeat run of the independent review), and the largest difference is
-0.424 V. The control run at code 40
-(a periodic orbit) gets the same kick: the largest difference stays at 0.11 mV, and V1 of the two
-runs has a correlation of 1.000 from 1 ms to 2 ms after the kick (`px_sensitivity.png`).
+| Quantity | Schematic | Extracted, 1x2 layout |
+|---|---|---|
+| Difference before the kick | 0 | 0 |
+| Measured change of V1 2–20 µs after the kick (median) | 6 µV | 13 µV |
+| First difference of more than 100 mV in V1, after the kick | 0.153 ms | 0.079 ms |
+| Largest V1 difference, 0 to 2 ms after the kick | 0.423 V | 0.424 V |
+| Correlation of V1 between the runs, 1 to 2 ms after the kick | −0.10 | 0.15 |
+| Control, code 40: largest V1 difference after the kick | 0.02 mV | 0.11 mV |
+| Control, code 40: correlation, 1 to 2 ms after the kick | 1.000 | 1.000 |
+
+At code 128, the kick grows to the full V1 swing in about 0.1–0.2 ms (0.157 ms in a repeat run of
+the extracted netlist in the independent review), and the two runs are then uncorrelated. At
+code 40 the kick does not grow, and the runs stay together.
 
 ### Code sweep, typical 27 °C
 
-Schematic netlist, codes 0 to 248 in steps of 8, 10 ms runs (`sim/sweep_typical_27.md`,
-`sim/sweep_typical_27.png`):
+Schematic netlist, codes 0 to 248 in steps of 8, 20 ms runs (`sim/evidence/sweep_typical_27.md`,
+`sim/evidence/sweep_typical_27.png`, `sim/evidence/sweep_typical_27.json`):
 
 ```
 code   0                               248
-       ...ppppppsDDDDDDDDDDDDDDDDLLLLLL
+       ....pppppDDDDDDDDDDDDDDDDDLLLLLL
 ```
 
 | Codes | Behavior |
 |---|---|
-| 0..16 | Fixed point |
-| 24..64 | Periodic, one lobe |
-| 72 | Single scroll |
-| 80..200 | Double scroll (all 16 codes in the step-8 sweep) |
+| 0..24 | Fixed point |
+| 32..64 | Periodic, one lobe |
+| 72..200 | Double scroll (all 17 codes in the step-8 sweep) |
 | 208..248 | Large cycle |
 
 The sweep has a step of 8 codes. Narrow periodic windows between the sampled codes are possible.
-The double-scroll runs have V1 0.31–0.54 Vpp and a supply current of 281–289 µA.
+The double-scroll runs have V1 0.31–0.54 Vpp and a supply current of 280–289 µA.
 
 ### Corners on the extracted netlist
 
 The extracted netlist of the 1x2 layout was simulated at the corners typical, ff, ss, fs and sf,
 at −40, 27 and 85 °C, for codes 112, 128, 144, 152 and 176 (75 runs). All runs use gear
-integration and a largest time step of 20 ns (`scripts/corner_pool_1x2.py`,
-`sim/evidence/corners_pex_1x2_vs_2x2.md`, `sim/evidence/corners_pex_1x2.json`).
+integration and a largest time step of 20 ns. The classes come from the kept waveforms, classified
+again with `scripts/chua_classify.py` (`scripts/reclassify_kept.py`), and the table is written by
+`scripts/report_sweep.py` (`sim/evidence/corners_pex.md`, `sim/evidence/corners_pex.png`,
+`sim/evidence/corners_pex.json`). `scripts/run_all.sh corners` runs the same grid
+(`scripts/pex_sims.sh corners`, codes in `CODES`) and then applies the run-length rule.
 
 **Run lengths.** Each run is 10 ms long, except two runs that were extended to 20 ms: ss −40 °C
 and typical 85 °C, both at code 176. The class comes from the last two thirds of each run (3.3–10 ms
 or 6.7–20 ms). A chaotic transient that collapses onto a periodic orbit after the end of a 10 ms run
 is not detected.
 
-The 2x2 reference uses the same settings on the 2x2 layout of commit 20b6483, extracted again with
-`ext2spice scale off`. Its 75 runs, all 10 ms long, are in `build/ref2x2/runs` (written by
-`scripts/corner_pool_ref2x2.py`). Their classes and values are committed as the small table
-`sim/evidence/corners_pex_2x2_ref.json`, which the comparison reads. Both layouts are classified
-again from the kept waveforms with the current classifier.
-
-Classes, 1x2 / 2x2 (`D` double scroll, `w` periodic window, `p` periodic in one lobe, `*` 1x2 run of
-20 ms):
+Classes (`D` double scroll, `w` periodic window, `p` periodic in one lobe, `*` run of 20 ms):
 
 | Corner | T (°C) | Code 112 | Code 128 | Code 144 | Code 152 | Code 176 |
 |---|---|---|---|---|---|---|
-| typical | −40 | w / D | D / D | D / D | D / D | D / D |
-| typical | 27 | D / D | D / D | D / D | D / D | D / D |
-| typical | 85 | D / D | D / D | D / D | D / w | w* / D |
-| ff | −40 | D / D | D / w | D / D | D / D | D / D |
-| ff | 27 | D / D | D / D | D / D | w / D | D / D |
-| ff | 85 | D / D | D / D | D / D | D / D | D / D |
-| ss | −40 | D / D | w / D | D / D | D / D | p* / D |
-| ss | 27 | D / D | D / D | D / D | D / w | D / D |
-| ss | 85 | D / D | D / D | D / D | D / D | w / D |
-| fs | −40 | D / D | D / w | D / D | D / D | D / w |
-| fs | 27 | D / D | D / D | w / D | D / D | D / D |
-| fs | 85 | D / D | D / D | D / D | D / D | D / D |
-| sf | −40 | D / D | D / D | D / D | D / D | D / D |
-| sf | 27 | w / w | D / D | D / D | D / D | D / D |
-| sf | 85 | D / D | D / D | w / D | D / D | D / D |
+| typical | −40 | w | D | D | D | D |
+| typical | 27 | D | D | D | D | D |
+| typical | 85 | D | D | D | D | w* |
+| ff | −40 | D | D | D | D | D |
+| ff | 27 | D | D | D | w | D |
+| ff | 85 | D | D | D | D | D |
+| ss | −40 | D | w | D | D | p* |
+| ss | 27 | D | D | D | D | D |
+| ss | 85 | D | D | D | D | w |
+| fs | −40 | D | D | D | D | D |
+| fs | 27 | D | D | w | D | D |
+| fs | 85 | D | D | D | D | D |
+| sf | −40 | D | D | D | D | D |
+| sf | 27 | w | D | D | D | D |
+| sf | 85 | D | D | w | D | D |
 
-- The 1x2 layout is chaotic in 66 of 75 runs, and the 2x2 layout in 69 of 75. All 66 chaotic
-  1x2 runs are a double scroll.
-- The 9 other 1x2 runs are periodic. Eight are periodic windows with a period of 2 to 14 maxima.
+- The 1x2 layout is chaotic in 66 of 75 runs. All 66 chaotic runs are a double scroll.
+- The 9 other runs are periodic. Eight are periodic windows with a period of 2 to 14 maxima.
   The ninth, ss −40 °C at code 176, is a one-lobe orbit with a period of 3 maxima (V1 0.117 Vpp in
   the 20 ms run). In the 10 ms run, it is a double scroll until about 6.7 ms and then collapses
   onto this orbit. No run reaches the large cycle, stops, or goes to a fixed point.
@@ -279,22 +300,17 @@ Classes, 1x2 / 2x2 (`D` double scroll, `w` periodic window, `p` periodic in one 
   run. The independent review got a double scroll in a 10 ms run at this point, with the same
   netlist in a different element order. This point is at the edge of a window, and a very small
   numerical change moves it.
-- The two layouts have the same class in 62 of 75 runs. In 61 runs, both layouts are a double
-  scroll. The 13 differences are spread over the corners and codes, in both directions.
-- In the 61 runs that are a double scroll on both layouts, the V1 amplitude of the 1x2 layout is
-  0.11–0.20 % smaller, and the supply current is the same to 0.01 %.
-- Code 128 on the 1x2 layout is a double scroll in 14 of 15 corners. ss −40 °C is a periodic
-  window with a period of 14 maxima (V1 0.269 Vpp). On the 2x2 layout, ff −40 °C and fs −40 °C
-  are periodic windows at code 128.
-- Code 176 on the 1x2 layout is chaotic in 12 of 15 corners. None of the five codes is chaotic in
-  all 15 corners on the 1x2 layout.
+- Code 128 is a double scroll in 14 of 15 corners. ss −40 °C is a periodic window with a period of
+  14 maxima (V1 0.269 Vpp).
+- Code 176 is chaotic in 12 of 15 corners. None of the five codes is chaotic in all 15 corners.
 
-The periodic windows are narrow features of the bifurcation structure. The small change of the
-wiring capacitance between the layouts moves them from one sampled point to another. They are
-not a property of one layout. Local mismatch moves the window structure much more (see
-[Local mismatch](#local-mismatch)), so the code must be swept on each chip in any case.
+The periodic windows are narrow features of the bifurcation structure, and small changes of the
+wiring capacitance move them from one sampled point to another. Local mismatch moves the window
+structure much more (see [Local mismatch](#local-mismatch)), so the code must be swept on each
+chip in any case. The extracted corners of the 2x2 layout of the same circuit are in the tag
+`legacy-2x2-r1`.
 
-Code 128 over the 15 corners, 1x2 layout:
+Code 128 over the 15 corners, 1x2 layout (`sim/evidence/corners_pex.json`):
 
 | Quantity | Range | Low end | High end |
 |---|---|---|---|
@@ -313,8 +329,10 @@ a largest time step of 20 ns (`sim/evidence/pex_merge_equivalence.txt`).
 The PDK mismatch model (`sw_stat_mismatch = 1`) was used on the schematic netlist. Each device
 with m = N is one instance with `par = N`, so it gets the mismatch of N separate unit devices.
 Each *seed* (one random-number seed, one simulated chip) was simulated at codes 128, 152 and 176
-for 10 ms. If a seed was not chaotic at one of these codes, it was also simulated at codes 96 to
-240 in steps of 16 (`sim/mismatch.md`, `sim/mismatch_stage1.md`, `sim/mismatch_trim.md`).
+with the run-length rule. If a seed was not chaotic at one of these codes, it was also simulated
+at codes 96 to 240 in steps of 16, with the same rule (`sim/evidence/mismatch.md`,
+`sim/evidence/mismatch_stage1.md`, `sim/evidence/mismatch_trim.md`). The mismatch evidence is
+these 16 simulated chips.
 
 | Corner | Code 128 | Code 152 | Code 176 |
 |---|---|---|---|
@@ -332,6 +350,9 @@ single scroll, `D` double scroll, `L` large cycle):
 | ss −40 °C | 13 | `pDwDDDwLLL` | 112, 144..176 |
 | ss −40 °C | 14 | `DDDDDLLLLL` | 96..160 |
 | ss −40 °C | 16 | `DDwwDLLLLL` | 96, 112, 160 |
+
+All nine periodic-window cells in these tables are 20 ms runs, and each repeats exactly to the end
+of the run, with a period of 2 to 11 V1 maxima.
 
 Every seed has chaotic codes. No single code is chaotic for all 16 seeds. On the nominal
 schematic at typical 27 °C, the large cycle starts at code 208. For seeds 2 and 4, it starts at
@@ -358,10 +379,10 @@ at 2.5 ms while the circuit is on the double scroll (typical 27 °C, `sim/eviden
 | 127 to 128 through code 0 for 50 ns | Double scroll, V1 0.430 Vpp | Double scroll, V1 0.430 Vpp |
 | Bit 0 toggles at 1 MHz (128 and 129) from 2.5 ms | Double scroll, V1 0.429 Vpp | Double scroll, V1 0.429 Vpp |
 
-No run reaches the large cycle. On the extracted netlist, V1 changes by 56–173 mV in the 2 µs
-after a glitch edge. Before the change, V1 changes by up to 236–244 mV in 2 µs during normal
-operation. A glitch therefore moves the trajectory, but it does not kick it out of the double
-scroll.
+No run reaches the large cycle. In the 2 µs after a glitch edge, V1 changes by 56–166 mV
+(schematic) and 56–173 mV (extracted). Before the change, V1 changes by up to 215–251 mV
+(schematic) and 236–244 mV (extracted) in 2 µs during normal operation. A glitch therefore moves
+the trajectory, but it does not kick it out of the double scroll.
 
 ### Startup
 
@@ -381,9 +402,10 @@ double scroll. A reset pulse moves the circuit to the attractor of the current c
 
 ### Reset
 
-Schematic netlist: `scripts/reset_tests.py` writes `sim/reset_tests.md`, `sim/reset_hold.json` and
-`sim/reset_pulse.json`. Extracted netlist of the 1x2 layout: `scripts/reset_pex_1x2.py` writes
-`sim/evidence/reset_pex_1x2.md` and its two JSON files.
+`scripts/reset_tests.py` writes `sim/reset_tests.md`, `sim/reset_hold.json` and
+`sim/reset_pulse.json` (schematic netlist), and with `--netlist pex` `sim/reset_pex.md`,
+`sim/reset_pex_hold.json` and `sim/reset_pex_pulse.json` (extracted netlist of the 1x2 layout).
+`scripts/run_all.sh reset` copies them to `sim/evidence/`.
 
 **Hold.** With `rst_n` held low (operating point, code 128), V1, V2 and VL are within 0.19 mV of
 `vcm` at all 45 conditions: 5 corners, −40, 27 and 85 °C, and VDPWR 3.0, 3.3 and 3.6 V. This is
@@ -393,18 +415,24 @@ ss 85 °C, 3.0 V.
 
 **Pulse width, schematic.** Each run starts without a reset, so the circuit is on the large cycle.
 At 2 ms, `rst_n` goes low for 0.5 to 20 µs. The test covers the 15 corners at 3.3 V, and typical
-27 °C, ss −40 °C, ss 85 °C and ff −40 °C at 3.0 V and 3.6 V (23 conditions).
+27 °C, ss −40 °C, ss 85 °C and ff −40 °C at 3.0 V and 3.6 V (23 conditions). The *residual* is
+the largest distance of V1, V2 or VL from the settled `vcm` at the end of the pulse. The settled
+`vcm` is the operating-point value with `rst_n` low at the same corner, temperature and supply.
+`vcm` itself is still disturbed at the end of the pulse: against the instantaneous `vcm`, the
+residual at 20 µs is at most 0.33 mV.
 
 | Pulse width | Result |
 |---|---|
 | 2 µs | Not sufficient: typical 27 °C stays on the large cycle |
 | 5 µs | Not sufficient at 9 of 23 conditions |
-| 10 µs | The circuit leaves the large cycle at all 23 conditions. The residual offset is up to 13.4 mV |
-| 20 µs | The circuit leaves the large cycle at all 23 conditions. The residual offset is at most 0.33 mV |
+| 10 µs | The circuit leaves the large cycle at all 23 conditions. The residual is up to 19.8 mV |
+| 20 µs | The circuit leaves the large cycle at all 23 conditions. The residual is at most 1.17 mV (ss −40 °C, 3.0 V) |
 
-**Pulse width, extracted 1x2.** The same test at the slowest conditions of the schematic test
-(the *residual* is the largest distance of V1, V2 or VL from the settled `vcm` at the end of the
-pulse):
+At ss −40 °C, 3.3 V, the schematic netlist goes to a periodic window at code 128 after the 10 µs
+and 20 µs pulses.
+
+**Pulse width, extracted 1x2.** The same test at three of the slowest conditions of the schematic
+test, and at typical 27 °C, 3.3 V:
 
 | Condition | 5 µs | 10 µs | 20 µs |
 |---|---|---|---|
@@ -413,9 +441,9 @@ pulse):
 | sf −40 °C, 3.0 V | 58.9 mV, stays on the large cycle | 10.4 mV, double scroll | 0.33 mV, double scroll |
 | typical 27 °C, 3.3 V | 81.6 mV, stays on the large cycle | 13.2 mV, double scroll | 0.32 mV, double scroll |
 
-The class after the release is taken from 3.0 ms to 4.5 ms (`scripts/reset_pex_1x2.py`, step
-`reclass`). At ss −40 °C, 3.0 V, V1 stays from −121 mV to +31 mV around `vcm` after the 10 µs and
-20 µs pulses. It never passes −40 mV and +40 mV in turn, so these runs are a single scroll, not a
+The class after the release is taken from 3.0 ms to 4.5 ms (`scripts/reset_tests.py
+pulse-analyze --netlist pex` classifies the kept runs again). At ss −40 °C, 3.0 V, V1 stays from
+−121 mV to +31 mV around `vcm` after the 10 µs and 20 µs pulses. It never passes −40 mV and +40 mV in turn, so these runs are a single scroll, not a
 double scroll.
 
 Hold `rst_n` low for at least 20 µs. After the pulse, the circuit goes to an attractor of the
@@ -449,17 +477,12 @@ See [Output load limits](#output-load-limits).
    20 ns. The merge was checked at one code, as given in
    [Corners on the extracted netlist](#corners-on-the-extracted-netlist).
 8. **No dedicated supply decoupling.** See [Decoupling](#decoupling).
-9. **Fixes of the 2x2 evidence are applied locally.** The extraction uses `ext2spice scale off`,
-   the transient runs use a largest time step of 20 ns with gear integration, and the classifier
-   reports a stopped oscillation as `x`. These fixes are applied on this branch by hand. The
-   `main` branch was not merged, because its fix commit did not exist when this branch was
-   finished. The schematic sweep and mismatch sections are copied from the 2x2 README without new
-   runs. They were classified with the older classifier (periodicity tested on the second half of
-   the window, lobe threshold 25 % of the peak excursion), because their waveforms were not kept.
-   The extracted-netlist corner and reset tables use the current classifier.
-10. **Corner run length.** The corner classification uses 10 ms runs, except ss −40 °C and typical
-    85 °C at code 176 (20 ms). A run that collapses onto a periodic orbit after 10 ms is reported
-    as chaotic. The reset pulse runs are classified over only 1.5 ms after the release.
+9. **Corner run length.** The corner classification uses 10 ms runs, except ss −40 °C and typical
+   85 °C at code 176 (20 ms). A run that collapses onto a periodic orbit after 10 ms is reported
+   as chaotic. The reset pulse runs are classified over only 1.5 ms after the release.
+10. **Time step.** The largest time step of 20 ns (gear) was checked against 5 ns on the extracted
+    netlist of the 2x2 layout (tag `legacy-2x2-r1`). The check (`scripts/pex_sims.sh conv`) was
+    not run again on the 1x2 layout.
 
 ## Layout
 
@@ -610,7 +633,9 @@ and CL sit between the core nodes and the analog VGND. The digital row draws cur
 | Magic DRC | `scripts/run_all.sh layout` | `magic DRC (drc(full)) total: 0` | `reports/magic_drc.txt` |
 | LVS from the GDS | `scripts/run_all.sh lvs` | `Final result: Circuits match uniquely.`, no property errors with the strict width setup, nfet 769, pfet 43, ppolyf_u_1k 11 on each side | `reports/lvs_report.txt`, `reports/lvs_summary.txt` |
 | Device size check | (part of `lvs`) | `DEVCHECK PASS: identical device sizes and counts` (823 devices) | `reports/devcheck.txt` |
-| LVS negative test | (part of `lvs`) | Wrong MREF geometry rejected: property errors, `DEVCHECK FAIL` | `reports/lvs_negative_test_report.txt` |
+| LVS negative test 1 | (part of `lvs`) | Size error (MREF drawn as 4 x W10/L8) rejected by `devcheck.py`: `DEVCHECK FAIL` | `reports/lvs_negative_test_report.txt`, `reports/lvs_summary.txt` |
+| LVS negative test 2 | (part of `lvs`) | Two swapped nets (XR1 tail bias on `ua[3]`, XDB tail bias on `vbr`) rejected by netgen: netlists do not match | `reports/lvs_negative_test2_report.txt`, `reports/lvs_summary.txt` |
+| Classifier self-test | `scripts/sim_chua.py selftest` | 6 of 6 fixtures classified as expected | `sim/fixtures/expected.json` |
 | GDS vs .mag XOR | `scripts/run_all.sh pv` | `XOR PASS: only the intended 62/0 HRES shapes differ` | `reports/xor_gds_vs_mag.txt` |
 | Tap distance | (part of `pv`) | `NCOMP->ptap all within 20 um`, `PCOMP->ntap all within 20 um` | `reports/taps.txt` |
 | Tap connectivity | (part of `pv`) | 0 tap islands without a metal path to a stripe | `reports/supply_connectivity.txt` |
@@ -626,32 +651,36 @@ the precheck.
 
 ## Flow and files
 
-`scripts/run_all.sh [all|netlist|layout|lvs|pv|precheck|sims|reset|mismatch|pex|reset1x2|corners]` runs
-everything. The steps `pex`, `reset1x2` and `corners` run the 1x2 evidence scripts on the extracted
-netlist (`scripts/pex_evidence_1x2.sh`, `scripts/reset_pex_1x2.py`, `scripts/corner_pool_1x2.py` and
-`scripts/compare_corners_1x2.py`). It uses only the open-source tools behind `tools/env.sh` (`an`: ngspice, magic,
-netgen, KLayout; `pc`: TT precheck).
+`scripts/run_all.sh [all|netlist|layout|lvs|pv|precheck|sims|reset|mismatch|pex|corners|conv] [--netlist sch|pex]`
+runs everything. `--netlist` selects the netlist of the `sims` and `reset` steps; without it, `all`
+runs both. The steps `pex`, `corners` and `conv` use the extracted netlist. The flow uses only the
+open-source tools behind `tools/env.sh` (`an`: ngspice, magic, netgen, KLayout; `pc`: TT precheck).
+Every flow script reads the toolchain location from `TOOLS_ROOT` (default `../tools`, the umbrella
+repository). A bare clone can run the classifier self-test, read the evidence and build the
+documents; the simulations and the physical checks need the toolchain.
 
 | Path | Content |
 |---|---|
 | `scripts/gen_netlist.py` | Sizes and the netlist `netlist/tt_um_chua_analog_gf180.spice` (simulation and LVS reference) |
-| `scripts/sim_chua.py` | ngspice runner (`run`, `sweep`, `corners`, `mismatch`; `--op`, `--rstpwl`, `--mm-seed`, `--load`, `--uisrc`, `--code2/--tswitch`, `--kick`, `--no-reset`, `--netlist`) and the behavior classifier |
-| `scripts/evidence_sims.sh`, `scripts/pex_sims.sh`, `scripts/plot_evidence.py` | Evidence runs and plots |
-| `scripts/pex_evidence_1x2.sh`, `scripts/reset_pex_1x2.py` | Evidence runs and reset tests on the extracted netlist of the 1x2 layout |
-| `scripts/corner_pool_1x2.py`, `scripts/corner_pool_ref2x2.py`, `scripts/compare_corners_1x2.py` | Extracted-netlist corners of the 1x2 layout, the 2x2 reference runs, and the comparison table |
-| `scripts/reset_tests.py`, `scripts/mismatch_sims.sh`, `scripts/report_mismatch.py`, `scripts/report_sweep.py` | Reset tests, mismatch runs, sweep and corner tables |
+| `scripts/sim_chua.py` | ngspice runner (`run`, `sweep`, `corners`, `mismatch`, `selftest`; `--op`, `--rstpwl`, `--mm-seed`, `--load`, `--uisrc`, `--code2/--tswitch`, `--kick/--tkick`, `--method`, `--no-reset`, `--netlist`) |
+| `scripts/chua_classify.py` | Behavior classifier (no simulator code), used by `sim_chua.py`, `reset_tests.py` and `reclassify_kept.py` |
+| `sim/fixtures/`, `scripts/make_fixture.py` | Classifier fixtures with their expected classes, and the script that exports a kept run as a fixture |
+| `scripts/evidence_sims.sh`, `scripts/plot_evidence.py` | Evidence runs (`--netlist sch|pex`) and plots |
+| `scripts/pex_sims.sh` | Extracted-netlist runs: evidence, corners, merge equivalence, time-step convergence |
+| `scripts/rerun_20ms.py`, `scripts/reclassify_kept.py` | Run-length rule (20 ms reruns), and classification of kept runs without a new simulation |
+| `scripts/reset_tests.py`, `scripts/mismatch_sims.sh`, `scripts/report_mismatch.py`, `scripts/report_sweep.py`, `scripts/report_convergence.py` | Reset tests, mismatch runs, sweep, corner and convergence tables |
 | `sim/stim/` | `ui_in` stimulus files for the glitch and chatter runs |
 | `scripts/behav_model.py` | Python behavioral model used for the architecture decisions |
 | `scripts/layout/{build_top,lay,blocks}.py`, `build.sh`, `add_hres.py`, `render.py` | Layout generator |
-| `scripts/lvs/run_lvs.sh`, `netgen_strict.tcl`, `devcheck.py`, `fix_pex_ports.py`, `merge_parallel.py` | LVS from the GDS, device check, PEX netlists. Both magic extractions use `ext2spice scale off` |
-| `scripts/pv/run_pv.sh`, `xor.py`, `taps.py`, `conn2.py`, `free_area.py` | XOR, tap distance and tap connectivity checks (taps.py and conn2.py come from the design review), free area inside the core guard ring |
+| `scripts/lvs/run_lvs.sh`, `netgen_strict.tcl`, `devcheck.py`, `fix_pex_ports.py`, `merge_parallel.py` | LVS from the GDS, device check, both negative tests, PEX netlists. Both magic extractions use `ext2spice scale off` |
+| `scripts/pv/run_pv.sh`, `xor.py`, `taps.py`, `conn2.py`, `free_area.py` | XOR, tap distance and tap connectivity checks, free area inside the core guard ring |
 | `gds/`, `lef/`, `mag/` | Layout deliverables |
 | `netlist/tt_um_chua_analog_gf180_pex.spice` | Extracted netlist (magic, C to substrate and coupling C) |
 | `netlist/tt_um_chua_analog_gf180_pex_sim.spice` | The same with identical parallel MOSFETs merged into m = N (used for the post-layout simulations) |
 | `src/project.v` (also copied to `gds/tt_um_chua_analog_gf180.v` for the precheck) | Blackbox |
 | `info.yaml`, `docs/info.md` | TT metadata and datasheet |
 | `reports/` | DRC, LVS, XOR, tap and precheck reports |
-| `sim/` | Sweep, corner, reset and mismatch tables and plots, and `sim/evidence/`. `sim/runs/` holds raw runs (git-ignored) |
+| `sim/evidence/` | Curated tables (JSON and Markdown), plots and nominal waveforms. The working copies in `sim/` and the raw runs in `sim/runs/` are git-ignored |
 
 `.github/workflows/gds.yaml` uses the TT GDS action tag `ttgf26c`. No `ttgf26e` tag existed when
 this design was finished. Change the tag when TT publishes one for the GF26e shuttle.

@@ -1,7 +1,7 @@
 # Metal-only connectivity check (no substrate / well conduction): every p-tap and n-tap island
 # must reach a Metal4 power stripe through contacts/vias/metal.  Poly resistor bodies (under the
 # HRES marker 62/0) are cut out, so the vcm/vbn dividers do not join VDPWR and VGND.
-# Adapted from the design review; usage: conn2.py <gds>
+# usage: conn2.py <gds>
 import klayout.db as kdb, sys, collections
 ly = kdb.Layout(); ly.read(sys.argv[1]); top = ly.top_cell(); dbu = ly.dbu
 def R(l, d=0):

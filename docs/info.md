@@ -41,12 +41,11 @@ double scroll.
    | Codes | Behavior |
    |---|---|
    | 0..64 | fixed point or a periodic single-lobe oscillation |
-   | about 72 | single scroll (chaotic, one lobe) |
-   | 80..200 | double scroll. On some chips, some codes are small periodic windows |
+   | 72..200 | double scroll. Some codes can be small periodic windows, depending on the chip and the temperature |
    | 208..255 | large rail-limited limit cycle |
 
-   These ranges come from simulation in steps of 8 codes. On a real chip they move by 30 codes or
-   more. In simulation with local mismatch, the double scroll was found between codes 96 and 176
+   These ranges come from simulation of the schematic netlist in steps of 8 codes. On a real chip
+   they move by 30 codes or more. In simulation with local mismatch, the double scroll was found between codes 96 and 176
    on every simulated chip, but no single code was chaotic on all of them.
 
 6. If the circuit is on the large, nearly square limit cycle (about 1.5 Vpp on V1), pulse

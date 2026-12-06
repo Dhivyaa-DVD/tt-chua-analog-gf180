@@ -5,28 +5,44 @@
    1.0,
    9.999999776482582
   ],
-  "lobe_switches": 378,
-  "v1_min": -0.21489465236663818,
-  "v1_max": 0.21483361721038818,
-  "v2_min": -0.05276024341583252,
+  "lobe_switches": 377,
+  "v1_min": -0.21489298343658447,
+  "v1_max": 0.21484363079071045,
+  "v2_min": -0.05277228355407715,
   "v2_max": 0.05163979530334473,
   "vl_min": -0.14134037494659424,
-  "vl_max": 0.14174973964691162,
+  "vl_max": 0.14175045490264893,
   "ua0_min": 1.7661547660827637,
-  "ua0_max": 2.193028688430786,
-  "idd_uA": 284.1759976617468,
+  "ua0_max": 2.193025827407837,
+  "idd_uA": 284.1752896927438,
   "cls": "double-scroll",
   "bounded": {
    "first_half_pp": 0.42970848083496094,
-   "second_half_pp": 0.42972826957702637
+   "second_half_pp": 0.4297020435333252
   }
  },
  "sensitivity": {
-  "kick": "1 nA x 100 ns into v1 at 31 us (dV ~ 25 uV on C1 = 4 pF)",
-  "dv_initial": 9.739398956298828e-05,
-  "t_diverge_100mV_ms": 0.13240000407677144,
-  "max_dv_after": 0.4169803857803345,
-  "lobe_switches_kick": 162
+  "kick": "1 nA x 100 ns into v1 at 4 ms, on the attractor (dV ~ 25 uV on C1 = 4 pF)",
+  "code128": {
+   "cls": "double-scroll",
+   "kick_time_ms": 4.0,
+   "max_dv_before_kick_V": 0.0,
+   "dv_after_kick_V": 5.7220458984375e-06,
+   "t_diverge_100mV_after_kick_ms": 0.15309984236955634,
+   "max_dv_after_kick_V": 0.4234905242919922,
+   "corr_v1_1_to_2ms_after_kick": -0.10084918460400578,
+   "window_end_ms": 6.000000052154064
+  },
+  "control_code40": {
+   "cls": "periodic-1",
+   "kick_time_ms": 4.0,
+   "max_dv_before_kick_V": 0.0,
+   "dv_after_kick_V": 1.1920928955078125e-06,
+   "t_diverge_100mV_after_kick_ms": null,
+   "max_dv_after_kick_V": 2.2172927856445312e-05,
+   "corr_v1_1_to_2ms_after_kick": 0.9999999999554339,
+   "window_end_ms": 6.000000052154064
+  }
  },
  "code_change": {
   "ev_sw128_160": {
@@ -50,14 +66,16 @@
   "ev_nom128": {
    "cls": "double-scroll",
    "rail": false,
+   "v1pp": 0.4297252893447876,
    "idd_max_mA": 0.2963660517707467,
-   "idd_end_uA": 284.7026626113802,
-   "vcm_end": 1.979996681213379,
-   "vbn_end": 0.8190557956695557
+   "idd_end_uA": 282.87360328249633,
+   "vcm_end": 1.9799200296401978,
+   "vbn_end": 0.8190525770187378
   },
   "ev_start_slowramp": {
    "cls": "double-scroll",
    "rail": false,
+   "v1pp": 0.4296823740005493,
    "idd_max_mA": 0.2885415160562843,
    "idd_end_uA": 284.8476869985461,
    "vcm_end": 1.9800387620925903,
@@ -66,6 +84,7 @@
   "ev_start_noreset": {
    "cls": "large-cycle",
    "rail": true,
+   "v1pp": 1.4920430183410645,
    "idd_max_mA": 0.32871990697458386,
    "idd_end_uA": 247.43055109865963,
    "vcm_end": 1.979811668395996,
@@ -74,6 +93,7 @@
   "ev_start_noreset_ss_m40": {
    "cls": "large-cycle",
    "rail": true,
+   "v1pp": 1.406708002090454,
    "idd_max_mA": 0.24977358407340944,
    "idd_end_uA": 167.58449783083051,
    "vcm_end": 1.9797312021255493,
@@ -82,6 +102,7 @@
   "ev_start_noreset_ff_85": {
    "cls": "large-cycle",
    "rail": true,
+   "v1pp": 1.5351841449737549,
    "idd_max_mA": 0.4243416478857398,
    "idd_end_uA": 407.88904880173504
   }
@@ -131,26 +152,26 @@
  "pad_load": {
   "ev_nom128": {
    "load": "10 Mohm || 15 pF (10x probe)",
-   "gain_v1": 0.9933163354624529,
-   "gain_v2": 0.9905023100495501,
-   "v1pp_internal": 0.4297283300000003,
-   "v2pp_internal": 0.10439170000000031,
+   "gain_v1": 0.9932980687518324,
+   "gain_v2": 0.9906211632824651,
+   "v1pp_internal": 0.4297252893447876,
+   "v2pp_internal": 0.10440552234649658,
    "cls": "double-scroll"
   },
   "ev_load_1M_100p": {
    "load": "1 Mohm || 100 pF (1x probe)",
-   "gain_v1": 0.9178610526221722,
-   "gain_v2": 0.833016912355906,
-   "v1pp_internal": 0.42972988000000023,
-   "v2pp_internal": 0.10448632999999985,
+   "gain_v1": 0.9178611822761817,
+   "gain_v2": 0.8330167828442162,
+   "v1pp_internal": 0.4297298192977905,
+   "v2pp_internal": 0.10448634624481201,
    "cls": "double-scroll"
   },
   "ev_load_10k": {
    "load": "10 kohm || 15 pF",
-   "gain_v1": 0.006652931013884937,
-   "gain_v2": 0.006435314807128096,
-   "v1pp_internal": 0.42965558999999987,
-   "v2pp_internal": 0.10433833000000003,
+   "gain_v1": 0.006652929757800733,
+   "gain_v2": 0.006435310026118304,
+   "v1pp_internal": 0.42965567111968994,
+   "v2pp_internal": 0.10433840751647949,
    "cls": "double-scroll"
   }
  }

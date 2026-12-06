@@ -4,13 +4,18 @@
 #  2. netgen compares it with netlist/tt_um_chua_analog_gf180.spice, with MOS width as a critical
 #     parallel property (netgen_strict.tcl), so wide fingers cannot stand in for unit devices.
 #  3. devcheck.py counts devices per (model, W, L) on both sides (m expanded).
-#  4. A fresh magic session extracts C (substrate + coupling) for post-layout simulation.
+#  4. Two negative tests show that the checks reject a wrong reference:
+#     test 1, a size error (MREF drawn as 4 x W10/L8 instead of 40 x W1/L8), rejected by devcheck.py;
+#     test 2, two nets swapped (bias of the R1 OTA tail on ua[3], bias of the Db OTA tail on vbr),
+#     reported as a mismatch by netgen.
+#  5. A fresh magic session extracts C (substrate + coupling) for post-layout simulation.
 # Both netlists are written with "ext2spice scale off" (W, L, AD, PD in real units).
 set -e
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
-source "$ROOT/../tools/env.sh"
-PY="$ROOT/../tools/venv-gf180-analog/bin/python"
+TOOLS_ROOT="${TOOLS_ROOT:-$ROOT/../tools}"   # umbrella toolchain (tools/env.sh, venvs, PDK)
+source "$TOOLS_ROOT/env.sh"
+PY="$TOOLS_ROOT/venv-gf180-analog/bin/python"
 GDS="$ROOT/gds/tt_um_chua_analog_gf180.gds"
 B="$ROOT/build/lvs"
 rm -rf "$B"; mkdir -p "$B"
@@ -58,19 +63,33 @@ grep -i "error" "$B/extract.log" | head -10 || true
 (cd "$P" && an bash -c 'magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc pex.tcl' > "$P/pex.log" 2>&1) || true
 an bash -c "netgen -batch lvs \"$B/tt_um_chua_analog_gf180_lvs.spice tt_um_chua_analog_gf180\" \"$ROOT/netlist/tt_um_chua_analog_gf180.spice tt_um_chua_analog_gf180\" $HERE/netgen_strict.tcl $B/lvs_report.txt" > "$B/netgen.log" 2>&1 || true
 "$PY" "$HERE/devcheck.py" "$B/tt_um_chua_analog_gf180_lvs.spice" "$ROOT/netlist/tt_um_chua_analog_gf180.spice" > "$B/devcheck.txt" || true
-# negative test: the reference with MREF drawn as 4 x W10/L8 (wrong MREF geometry) must be rejected
-N="$ROOT/build/lvs_neg"; mkdir -p "$N"
+# negative test 1: the reference with MREF drawn as 4 x W10/L8 (wrong MREF geometry) must be rejected
+N="$ROOT/build/lvs_neg"; rm -rf "$N"; mkdir -p "$N"
 sed 's/^XMREF \(.*\) w=1u l=8u m=40/XMREF \1 w=10u l=8u m=4/' "$ROOT/netlist/tt_um_chua_analog_gf180.spice" > "$N/ref_mref_w10.spice"
 an bash -c "netgen -batch lvs \"$B/tt_um_chua_analog_gf180_lvs.spice tt_um_chua_analog_gf180\" \"$N/ref_mref_w10.spice tt_um_chua_analog_gf180\" $HERE/netgen_strict.tcl $N/strict.txt" > "$N/netgen.log" 2>&1 || true
 "$PY" "$HERE/devcheck.py" "$B/tt_um_chua_analog_gf180_lvs.spice" "$N/ref_mref_w10.spice" > "$N/devcheck.txt" || true
+# negative test 2: the reference with the tail bias nets of two OTAs swapped (XR1 on ua[3], XDB on
+# vbr). Device sizes and counts are unchanged, so devcheck.py passes; netgen must report a mismatch.
+N2="$ROOT/build/lvs_neg2"; rm -rf "$N2"; mkdir -p "$N2"
+sed -e 's/^XR1 v2 v1 v1 vbr /XR1 v2 v1 v1 ua[3] /' -e 's/^XDB v1 vcm v1 ua\[3\] /XDB v1 vcm v1 vbr /' \
+    "$ROOT/netlist/tt_um_chua_analog_gf180.spice" > "$N2/ref_swap_vbr_ua3.spice"
+[ "$(diff "$ROOT/netlist/tt_um_chua_analog_gf180.spice" "$N2/ref_swap_vbr_ua3.spice" | grep -c '^>')" = 2 ] \
+  || echo "negative test 2: the net swap was not applied" >&2
+an bash -c "netgen -batch lvs \"$B/tt_um_chua_analog_gf180_lvs.spice tt_um_chua_analog_gf180\" \"$N2/ref_swap_vbr_ua3.spice tt_um_chua_analog_gf180\" $HERE/netgen_strict.tcl $N2/strict.txt" > "$N2/netgen.log" 2>&1 || true
+"$PY" "$HERE/devcheck.py" "$B/tt_um_chua_analog_gf180_lvs.spice" "$N2/ref_swap_vbr_ua3.spice" > "$N2/devcheck.txt" || true
 {
   echo "LVS source: gds/tt_um_chua_analog_gf180.gds (magic gds read + extract), reference: netlist/tt_um_chua_analog_gf180.spice"
   grep -E "^Final result" "$B/lvs_report.txt" || echo "Final result: (missing)"
   if grep -q "Property errors were found" "$B/lvs_report.txt"; then echo "PROPERTY ERRORS FOUND"; else echo "No property errors (strict W)"; fi
   tail -2 "$B/devcheck.txt"
-  echo "Negative test (reference with MREF = 4 x W10/L8 instead of 40 x W1/L8):"
+  echo "Negative test 1 (size error: reference with MREF = 4 x W10/L8 instead of 40 x W1/L8):"
   echo "  netgen: $(grep -E '^Final result' $N/strict.txt) / $(grep -c 'Property errors were found' $N/strict.txt) property-error report(s)"
   echo "  devcheck: $(tail -1 $N/devcheck.txt)"
+  if grep -q "DEVCHECK FAIL" "$N/devcheck.txt"; then echo "  REJECTED by devcheck.py"; else echo "  NOT REJECTED"; fi
+  echo "Negative test 2 (two nets swapped: XR1 tail bias on ua[3], XDB tail bias on vbr):"
+  echo "  netgen: $(grep -m1 -E '^Netlists do not match|^Circuits match' $N2/strict.txt) / $(grep -E '^Final result' $N2/strict.txt || echo 'Final result: (missing)')"
+  echo "  devcheck: $(tail -1 $N2/devcheck.txt)"
+  if grep -q "^Final result: Circuits match uniquely" "$N2/strict.txt"; then echo "  NOT REJECTED"; else echo "  REJECTED by netgen (netlists do not match)"; fi
 } > "$B/lvs_summary.txt"
 cat "$B/lvs_summary.txt"
 "$PY" "$HERE/fix_pex_ports.py" "$ROOT/netlist/tt_um_chua_analog_gf180_pex.spice"

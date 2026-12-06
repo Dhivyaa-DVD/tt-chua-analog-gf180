@@ -4,13 +4,13 @@ usage: report_sweep.py <summary.json> <out_prefix> [title]
 writes <out_prefix>.md (one code map per corner / temperature / seed, chaotic ranges) and
 <out_prefix>.png (class map).
 
-Classes come from sim_chua.classify():
+Classes come from chua_classify.classify():
   .  fixed point            p  periodic, one lobe        s  single scroll (chaotic, one lobe)
-  x  stopped: V1 moved in the window, but is at rest in its last 10 %
   D  double scroll (chaotic, lobe switching)
-  w  periodic window: the V1 peak sequence repeats at the end of the run and the orbit switches lobes; small
+  w  periodic window: the V1 peak sequence repeats at the end of the run and that orbit switches lobes; small
      (V1 < 0.9 Vpp, no node more than 1 V from vcm)
   L  large rail-limited two-lobe limit cycle (V1 > 0.9 Vpp or a node more than 1 V from vcm)
+  x  stopped: V1 moved in the window but is at rest (< 5 mV) in its last 10 %
   ?  1..3 lobe switches in the window       E  simulation error
 """
 import collections
@@ -23,12 +23,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt          # noqa: E402
 import matplotlib.patches as mp          # noqa: E402
 
-AB = {"fixed-point": ".", "stopped": "x", "single-scroll": "s", "double-scroll": "D", "periodic-window": "w",
-      "large-cycle": "L", "transient/other": "?", "sim-error": "E", "error": "E"}
-ORDER = [".", "x", "p", "s", "D", "w", "L", "?", "E"]
-NAMES = ["fixed point", "stopped", "periodic (one lobe)", "single scroll", "double scroll", "periodic window",
-         "large rail cycle", "other", "sim error"]
-COLORS = ["#dddddd", "#a0a0a0", "#8fb3d9", "#f2c14e", "#d1495b", "#7b4fa0", "#555555", "#ffffff", "#000000"]
+AB = {"fixed-point": ".", "single-scroll": "s", "double-scroll": "D", "periodic-window": "w",
+      "large-cycle": "L", "stopped": "x", "transient/other": "?", "sim-error": "E", "error": "E"}
+ORDER = [".", "p", "s", "D", "w", "L", "x", "?", "E"]
+NAMES = ["fixed point", "periodic (one lobe)", "single scroll", "double scroll", "periodic window",
+         "large rail cycle", "stopped", "other", "sim error"]
+COLORS = ["#dddddd", "#8fb3d9", "#f2c14e", "#d1495b", "#7b4fa0", "#555555", "#2a9d8f", "#ffffff", "#000000"]
 CHAOS = ("s", "D")
 
 
@@ -36,12 +36,14 @@ def ab(c):
     return AB.get(c, "p" if str(c).startswith("periodic-") else "?")
 
 
-def ranges(codes, step):
+def ranges(codes, grid):
+    """Runs of neighboring codes of the sampled grid, e.g. "64..96, 112"."""
+    idx = {c: i for i, c in enumerate(grid)}
     out, start, prev = [], None, None
     for c in codes:
         if start is None:
             start = prev = c
-        elif c == prev + step:
+        elif idx[c] == idx[prev] + 1:
             prev = c
         else:
             out.append((start, prev))
@@ -64,14 +66,17 @@ def main():
                                      -1 if k[3] is None else k[3]))
     codes = sorted({c for k in keys for c in by[k]})
     step = codes[1] - codes[0] if len(codes) > 1 else 1
+    uniform = all(b - a == step for a, b in zip(codes, codes[1:]))
+    grid = f"codes {codes[0]}..{codes[-1]} step {step}" if uniform else "codes " + ", ".join(map(str, codes))
     has_vdd = len({k[2] for k in keys}) > 1
     has_seed = any(k[3] is not None for k in keys)
     hdr = "| corner | T [°C] |" + (" VDD |" if has_vdd else "") + (" seed |" if has_seed else "")
     lines = [f"# {title}", "",
-             "One character per code, codes " + f"{codes[0]}..{codes[-1]} step {step}.", "",
+             f"One character per code, {grid}.", "",
              "Legend: `.` fixed point, `p` periodic (one lobe), `s` single scroll (chaotic), "
              "`D` double scroll (chaotic), `w` periodic window (lobe switching, exactly periodic, small), "
-             "`L` large rail-limited cycle, `?` other, `E` simulation error.", "",
+             "`L` large rail-limited cycle, `x` stopped (at rest in the last 10 % of the window), `?` other, "
+             "`E` simulation error.", "",
              hdr + " code map | chaotic codes (s, D) | n chaotic | code 128 |",
              "|" + "---|" * (hdr.count("|") - 1 + 4)]
     img = np.zeros((len(keys), len(codes)))
@@ -83,15 +88,25 @@ def main():
         chaos_sets.append(set(ch))
         c128 = row.get(128, {}).get("cls", "-")
         cells = f"| {k[0]} | {k[1]:g} |" + (f" {k[2]:g} |" if has_vdd else "") + (f" {k[3]} |" if has_seed else "")
-        lines.append(f"{cells} `{m}` | {ranges(ch, step)} | {len(ch)} | {c128} |")
+        lines.append(f"{cells} `{m}` | {ranges(ch, codes)} | {len(ch)} | {c128} |")
         img[i] = [ORDER.index(ab(row[c]["cls"])) if c in row else ORDER.index("E") for c in codes]
     allc = set.intersection(*chaos_sets) if chaos_sets else set()
     anyc = set.union(*chaos_sets) if chaos_sets else set()
-    lines += ["", f"Codes chaotic in every row: {ranges(sorted(allc), step)} ({len(allc)} codes).",
-              f"Codes chaotic in at least one row: {ranges(sorted(anyc), step)}.",
+    lines += ["", f"Codes chaotic in every row: {ranges(sorted(allc), codes)} ({len(allc)} code{'' if len(allc) == 1 else 's'}).",
+              f"Codes chaotic in at least one row: {ranges(sorted(anyc), codes)}.",
               f"Rows with at least one chaotic code: {sum(1 for s in chaos_sets if s)} of {len(keys)}."]
     cnt = collections.Counter(ab(r["cls"]) for k in keys for r in by[k].values())
     lines.append("Class counts: " + ", ".join(f"`{c}` {cnt[c]}" for c in ORDER if cnt[c]))
+    runs = [r for k in keys for r in by[k].values()]
+    if all(r.get("tstop") for r in runs):
+        rl = collections.Counter(round(r["tstop"] * 1e3, 3) for r in runs)
+        lines.append("Run lengths: " + ", ".join(f"{n} runs of {t:g} ms" for t, n in sorted(rl.items())) + ".")
+        if len(rl) > 1:
+            short = min(rl)
+            lines.append("Longer runs: " + ", ".join(
+                f"{k[0]} {k[1]:g} °C" + (f" {k[2]:g} V" if has_vdd else "") + (f" seed {k[3]}" if has_seed else "") +
+                f" code {c} ({round(r['tstop'] * 1e3, 3):g} ms)"
+                for k in keys for c, r in sorted(by[k].items()) if round(r["tstop"] * 1e3, 3) != short) + ".")
     # per-row statistics of the double-scroll runs
     lines += ["", "Double-scroll runs, per row: spiral rate (V1 maxima per second, one maximum per turn), "
               "V1 and V2 peak-to-peak, and supply current (mean over the classification window).", "",
@@ -124,8 +139,12 @@ def main():
 
     fig, ax = plt.subplots(figsize=(12, 0.4 * len(keys) + 1.6))
     cmap = matplotlib.colors.ListedColormap(COLORS)
+    ext = [codes[0] - step / 2, codes[-1] + step / 2] if uniform else [-0.5, len(codes) - 0.5]
     ax.imshow(img, aspect="auto", cmap=cmap, vmin=-0.5, vmax=len(ORDER) - 0.5, interpolation="nearest",
-              extent=[codes[0] - step / 2, codes[-1] + step / 2, len(keys) - 0.5, -0.5])
+              extent=ext + [len(keys) - 0.5, -0.5])
+    if not uniform:
+        ax.set_xticks(range(len(codes)))
+        ax.set_xticklabels([str(c) for c in codes])
     ax.set_yticks(range(len(keys)))
     ax.set_yticklabels([f"{k[0]} {k[1]:g}C" + (f" {k[2]:g}V" if has_vdd else "") +
                         (f" s{k[3]}" if has_seed else "") for k in keys], fontsize=8)

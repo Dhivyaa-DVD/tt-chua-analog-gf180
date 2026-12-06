@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Evidence plots + numbers from the kept runs (scripts/evidence_sims.sh, scripts/pex_sims.sh).
-usage: plot_evidence.py [prefix=ev]   (ev: schematic netlist; px: full set on the 1x2 extracted netlist)
+"""Evidence plots + numbers from the kept runs of scripts/evidence_sims.sh.
+usage: plot_evidence.py [prefix=ev]   (ev: schematic netlist; px: extracted netlist, evidence_sims.sh --netlist pex)
 writes sim/evidence/*.png, *.csv and evidence_<prefix>.json"""
 import sys, os, json
 import numpy as np
@@ -122,7 +122,7 @@ ax[2].plot((C["tt"][w] - TK) * 1e3, C["vb"][w], lw=0.6, label="control B (kick)"
 ax[2].set_xlabel("t - t_kick [ms]"); ax[2].set_ylabel("V1-vcm [V]"); ax[2].legend(fontsize=8)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, f"{pre}_sensitivity.png"), dpi=110); plt.close(fig)
 
-if pre != "pex":   # full evidence set: schematic ("ev") or the 1x2 extracted netlist ("px")
+if True:   # the same evidence set for both netlists (prefix ev or px)
     # code change during chaos
     ev["code_change"] = {}
     fig, ax = plt.subplots(3, 2, figsize=(13, 10), gridspec_kw=dict(width_ratios=[2.2, 1]))
