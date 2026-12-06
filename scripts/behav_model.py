@@ -69,6 +69,18 @@ def make_rhs(p, g_scale):
     return rhs
 
 
+def jacobian(A, C):
+    """Linearization of C dv/dt = F(v) at an equilibrium, v = (V1, V2, VL) relative to vcm.
+
+    A = dF/dv (3x3 conductance matrix, S) and C (3x3 capacitance matrix, F), both measured on the
+    transistor-level circuit (dc_stages.py equil).  For the ideal gm-C Chua circuit
+        A = [[-G + g, G, 0], [G, -G, gL], [0, -gA, 0]],  C = diag(C1, C2, CL)
+    with g = -Ga (inner) or -Gb (outer segment) and L = CL / (gA gL).
+    Returns J = C^-1 A and its eigenvalues (1/s)."""
+    J = np.linalg.solve(np.asarray(C, float), np.asarray(A, float))
+    return J, np.linalg.eigvals(J)
+
+
 def classify(t, v1, v2):
     """Classify the steady part of a trajectory."""
     n = len(t)

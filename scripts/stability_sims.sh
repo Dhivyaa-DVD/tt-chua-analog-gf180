@@ -1,109 +1,117 @@
 #!/bin/bash
-# Stability evidence for tt_um_chua_analog_gf180 (schematic netlist).  Results go to
-# sim/evidence/stability/<tag>_*.json; scripts/report_stability.py writes the tables.
+# Stability evidence for tt_um_chua_analog_gf180 (schematic netlist with the back-annotated node
+# capacitances, netlist/tt_um_chua_analog_gf180_cpar.spice).  Each stage writes one JSON summary to
+# sim/evidence/stability/<stage>.json; scripts/report_stability.py writes the tables (report.md).
 #
-#   scripts/stability_sims.sh <stage> [netlist] [tag]
+#   scripts/stability_sims.sh <stage> [netlist]        JOBS parallel ngspice runs (default 6)
 #
-# Stages (each one writes its own JSON summary):
-#   corner128   code 128, 15 corners x VDPWR 3.0/3.3/3.6 V, 10 ms
-#   window      codes 64..224 step 8, 15 corners at 3.3 V, 5 ms (window width and common code)
-#   basin       code 128, 14 initial states, at typical 27, ss -40 and ff 85, 5 ms
-#   noreset     power-up without reset, codes 96..160 step 8, 15 corners, 5 ms
-#   excursion   code excursions 128->0->255->128 and a walk through every code, then 128
-#   mismatch    sw_stat_mismatch: 32 seeds typical 27, 16 seeds ss -40, 16 seeds ff 85 at code 128,
-#               10 ms; then a code sweep (96..176 step 16) for every seed that is not chaotic
-#   persist     40 ms at code 128, typical 27; sensitivity: 1 nA kick at 4 ms on the attractor and
-#               on a periodic control run
+# Transient stages (job lists from scripts/stability_jobs.py; gear, largest step 20 ns, every run 20 ms
+# or 20 ms after the last disturbance, rule RL):
+#   corner128   code 128, 15 corners x VDPWR 3.0/3.3/3.6 V                                  (C1, C2)
+#   window      codes 64..224 step 8 and 112..144 step 4, 15 corners at 3.3 V          (C3, C4, C5)
+#   windowx     codes below 64 / above 224 for corners still functional at 64 / 224
+#   edges       bisection of both edges of the lobe-switching range to one code, every corner (C4)
+#   c3          codes 120..136 at 3.0/3.6 V for corners not chaotic at 128                     (C3)
+#   basin       14 initial states x typical 27, ss -40, ff 85                                  (P2)
+#   noreset     power-up without reset, codes 96..160 step 8, 15 corners                       (P2)
+#   excursion   code 128 -> 0 -> 255 -> 128 and a walk through every code, then 20 ms at 128
+#   mismatch    PDK mismatch at code 128: 32 dice typical 27, 16 ss -40, 16 ff 85 at 3.3 V, plus 16
+#               supplementary dice (fs, sf at 27 C, 3.0 and 3.6 V)                             (MM)
+#   mmsweep     codes 96..176 step 4 for every die that is not double scroll at 128      (M1, M2, M3)
+#   persist     40 ms at typical 27 and at the 2 corners and 2 dice nearest a window edge     (P3)
+#   long        100 ms at typical 27 (background run)                                          (P3)
+#   kick        1 nA x 100 ns kick into v1 at 4 ms, at 128 and at a periodic control code
+#   tstep       gear 20 ns, gear 5 ns and trap 20 ns on 8 cases
+#   xcorner     MOS ss/ff x resistor ff/ss x -40/85 C, VH with fast and VL with slow resistors  (RB)
+#   ramp        supply ramps of 1 ms and 10 ms, rst_n tied to the supply, 15 corners           (RB)
+#   biaspin     ua[3] with 10 MOhm, 1 MOhm, +-100 nA, 10 mV 100 kHz tone; 3 corners            (RB)
+#   supply      100 mV step up and down, 50 mV 100 kHz ripple; typical 27 and ss -40           (RB)
+# DC stages (scripts/dc_stages.py, scripts/dac_mc.py):
+#   equil       equilibria and their stability, 15 corners x 3 supplies                        (P1)
+#   equilmm     the same for every mismatch die at code 128                                     (P1)
+#   dcmc        DC Monte Carlo, 1000 dice; gcode: G of the R OTA against the code
 #   dac         DAC monotonicity under mismatch, 64 seeds at typical 27
-# Simulation settings: gear, largest time step 20 ns, reltol 1e-4 (scripts/sim_chua.py defaults).
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TOOLS_ROOT="${TOOLS_ROOT:-$ROOT/../tools}"   # umbrella toolchain (tools/env.sh, venvs, PDK)
 # outside an "an" shell, load the launchers; inside one keep its PDK_ROOT (env.sh would reset it)
-command -v ngspice > /dev/null || source "$ROOT/../tools/env.sh"
-PY="$ROOT/../tools/venv-gf180-analog/bin/python"
+command -v ngspice > /dev/null || source "$TOOLS_ROOT/env.sh"
+PY="$TOOLS_ROOT/venv-gf180-analog/bin/python"
 cd "$ROOT"
 STAGE="$1"
-NL="${2:-$ROOT/netlist/tt_um_chua_analog_gf180.spice}"
-TAG="${3:-new}"
+NL="${2:-$ROOT/netlist/tt_um_chua_analog_gf180_cpar.spice}"
 J="${JOBS:-6}"
 E="$ROOT/sim/evidence/stability"
-mkdir -p "$E"
+R="$ROOT/sim/runs"
+mkdir -p "$E" "$R"
 # inside an "an" shell (ngspice on PATH) call python directly: parallel "an" launches can race
 if command -v ngspice > /dev/null; then AN=""; else AN="an"; fi
 S="$AN $PY scripts/sim_chua.py"
-O="--netlist $NL --jobs $J"
-ICS="0.01,0,0;-0.01,0,0;0.9,0.4,-0.6;-0.9,-0.4,0.6;-0.5,0.3,0.6;0.5,-0.3,-0.6;0.05,-0.45,0.7;-0.05,0.45,-0.7;0.5,0.1,0.2;-0.5,-0.1,-0.2;-0.9,-0.4,-0.5;0.9,0.4,0.5;0.3,0.3,0.9;-0.3,-0.3,-0.9"
+NOPT=""; [ -n "$2" ] && NOPT="--netlist $NL"
+
+run_jobs() {   # run_jobs <stage> <summary.json>: job list from stability_jobs.py, then sim_chua.py jobs
+  local jf="$R/jobs_$1.jsonl"
+  "$PY" scripts/stability_jobs.py "$1" --evidence "$E" $NOPT > "$jf"
+  if [ ! -s "$jf" ]; then echo "[]" > "$2"; return; fi
+  $S jobs --jobfile "$jf" --jobs "$J" --summary "$2"
+}
+
+merge() {      # merge <into.json> <new.json>: append the runs of new.json to into.json
+  "$PY" - "$1" "$2" <<'PYEOF'
+import json, os, sys
+a = json.load(open(sys.argv[1])) if os.path.exists(sys.argv[1]) else []
+a += json.load(open(sys.argv[2]))
+json.dump(a, open(sys.argv[1], "w"), indent=1)
+PYEOF
+}
+
+COND() {       # corner:temp:vdd list for the equil stage
+  for c in typical ff ss fs sf; do for t in -40 27 85; do for v in 3.0 3.3 3.6; do printf "%s:%s:%s," $c $t $v; done; done; done
+}
 
 case "$STAGE" in
-corner128)
-  $S corners $O --codes 128 --vdds 3.0,3.3,3.6 --tstop 10m --tag ${TAG}c128 --summary "$E/${TAG}_corner128.json" ;;
-window)
-  $S corners $O --codes 64:224:8 --tstop 5m --tag ${TAG}win --summary "$E/${TAG}_window.json" ;;
-basin)
-  for ct in "typical 27" "ss -40" "ff 85"; do set -- $ct
-    $S basin $O --codes 128 --corner $1 --temp=$2 --ics "$ICS" --tstop 5m --tag ${TAG}bas \
-       --summary "$E/${TAG}_basin_$1_$2.json"
-  done ;;
-noreset)
-  $S corners $O --codes 96:160:8 --no-reset --tstop 5m --tag ${TAG}nr --summary "$E/${TAG}_noreset.json" ;;
-excursion)
-  W="$(cat sim/stim/walk_0_255_then_128.txt)"
-  for ct in "typical 27" "ss -40" "ff 85"; do set -- $ct
-    $S run $O --corner $1 --temp=$2 --code 128 --codesched "2m:0,4m:255,6m:128" --tstop 11m --tsettle 7e-3 \
-       --tag ${TAG}exc_$1_$2 --summary "$E/${TAG}_exc_0_255_128_$1_$2.json" > /dev/null &
-    $S run $O --corner $1 --temp=$2 --code 128 --codesched "$W" --tstop 17m --tsettle 13e-3 \
-       --tag ${TAG}walk_$1_$2 --summary "$E/${TAG}_walk_$1_$2.json" > /dev/null &
-    sleep 5
-  done
-  wait ;;
-mismatch)
-  $S mismatch $O --corners typical --temps 27 --seeds "$(seq -s, 1 32)" --codes 128 --tstop 10m \
-     --tag ${TAG}mm --summary "$E/${TAG}_mm_typical_27.json"
-  $S mismatch $O --corners ss --temps=-40 --seeds "$(seq -s, 101 116)" --codes 128 --tstop 10m \
-     --tag ${TAG}mm --summary "$E/${TAG}_mm_ss_-40.json"
-  $S mismatch $O --corners ff --temps 85 --seeds "$(seq -s, 201 216)" --codes 128 --tstop 10m \
-     --tag ${TAG}mm --summary "$E/${TAG}_mm_ff_85.json"
-  # window of every seed that is not chaotic at code 128
-  "$PY" - "$E" "$TAG" > "$E/${TAG}_mm_trim_jobs.txt" <<'PYEOF'
-import json, sys
-E, T = sys.argv[1], sys.argv[2]
-for c, t in (("typical", "27"), ("ss", "-40"), ("ff", "85")):
-    bad = sorted({r["seed"] for r in json.load(open(f"{E}/{T}_mm_{c}_{t}.json")) if r["cls"] not in ("double-scroll", "single-scroll")})
-    if bad:
-        print(c, t, ",".join(map(str, bad)))
-PYEOF
-  while read c t seeds; do
-    $S mismatch $O --corners "$c" --temps="$t" --seeds "$seeds" --codes 96:176:16 --tstop 10m --tag ${TAG}mmtrim \
-       --summary "$E/${TAG}_mm_trim_${c}_${t}.json"
-  done < "$E/${TAG}_mm_trim_jobs.txt" ;;
-persist)
-  $S run $O --code 128 --tstop 40m --tsettle 1e-3 --keep --tag ${TAG}persist40 --summary "$E/${TAG}_persist40.json" > /dev/null &
-  sleep 5
-  $S run $O --code 128 --tstop 8m --keep --tag ${TAG}ref8 --summary "$E/${TAG}_kick_ref.json" > /dev/null &
-  sleep 5
-  $S run $O --code 128 --tstop 8m --keep --kick 1e-9 --tkick 4e-3 --tag ${TAG}kick8 --summary "$E/${TAG}_kick.json" > /dev/null &
-  sleep 5
-  $S run $O --code "${PERIODIC_CODE:-200}" --tstop 8m --keep --tag ${TAG}pref8 --summary "$E/${TAG}_pkick_ref.json" > /dev/null &
-  sleep 5
-  $S run $O --code "${PERIODIC_CODE:-200}" --tstop 8m --keep --kick 1e-9 --tkick 4e-3 --tag ${TAG}pkick8 \
-     --summary "$E/${TAG}_pkick.json" > /dev/null &
-  wait
+corner128|window|basin|noreset|excursion|mismatch|mmsweep|persist|long|tstep|xcorner|ramp|biaspin|supply|c3)
+  run_jobs "$STAGE" "$E/$STAGE.json" ;;
+kick)
+  run_jobs kick "$E/kick.json"
   # V1 difference between each kicked run and its reference (same time grid)
-  "$PY" - "$ROOT/sim/runs" "$TAG" "${PERIODIC_CODE:-200}" > "$E/${TAG}_kick_divergence.json" <<'PYEOF'
+  "$PY" - "$R" "$E" > "$E/kick_divergence.json" <<'PYEOF'
 import json, sys, numpy as np
-R, T, P = sys.argv[1:4]
+R, E = sys.argv[1:3]
 out = {}
-for name, ref, kick in (("code 128", "ref8", "kick8"), (f"code {P} (periodic control)", "pref8", "pkick8")):
-    a, b = np.load(f"{R}/{T}{ref}/out.npy"), np.load(f"{R}/{T}{kick}/out.npy")
+for r in json.load(open(f"{E}/kick.json")):
+    if not r["tag"].startswith("stkick_"):
+        continue
+    c = r["code"]
+    a, b = np.load(f"{R}/stkref_c{c:03d}/out.npy"), np.load(f"{R}/stkick_c{c:03d}/out.npy")
     n = min(len(a), len(b)); t = a[:n, 0]
     d = np.abs((a[:n, 1] - a[:n, 4]) - (b[:n, 1] - b[:n, 4]))
-    w = t > 4.1e-3
-    out[name] = dict(max_dv1=float(d[w].max()), end_dv1=float(d[t > t[-1] - 0.5e-3].max()))
+    out[str(c)] = dict(max_dv1_after_kick=float(d[t > 4.1e-3].max()), dv1_last_1ms=float(d[t > t[-1] - 1e-3].max()),
+                       dv1_before_kick=float(d[t < 4e-3].max()))
 print(json.dumps(out, indent=1))
 PYEOF
   ;;
+windowx)
+  run_jobs windowx "$R/windowx.json"; merge "$E/window.json" "$R/windowx.json" ;;
+edges)
+  # bisection rounds until both edges of every corner are known to one code
+  [ -f "$E/edges.json" ] || echo "[]" > "$E/edges.json"
+  for round in 1 2 3 4 5 6; do
+    run_jobs edges "$R/edges_round.json"
+    [ "$(cat "$R/edges_round.json")" = "[]" ] && break
+    merge "$E/edges.json" "$R/edges_round.json"
+  done ;;
+equil)
+  C="$(COND)"; $AN "$PY" scripts/dc_stages.py equil --conds "${C%,}" --netlist "$NL" --jobs "$J" --tmp "$R/dc" \
+     --out "$E/equil.json" ;;
+equilmm)
+  C="$("$PY" -c "import json; print(','.join(f\"{r['corner']}:{r['temp']}:{r['vdd']}:{r['seed']}\" for r in json.load(open('$E/mismatch.json'))))")"
+  $AN "$PY" scripts/dc_stages.py equil --conds "$C" --netlist "$NL" --jobs "$J" --tmp "$R/dc" --out "$E/equil_mismatch.json" ;;
+dcmc)
+  $AN "$PY" scripts/dc_stages.py dcmc --seeds 1:1000 --netlist "$NL" --jobs "$J" --tmp "$R/dc" --out "$E/dcmc.json"
+  $AN "$PY" scripts/dc_stages.py gcode --netlist "$NL" --tmp "$R/dc" --out "$E/gcode.json" ;;
 dac)
-  $AN "$PY" scripts/dac_mc.py --netlist "$NL" --seeds 1:64 --jobs "$J" --out "$E/${TAG}_dac_mc.json" ;;
+  $AN "$PY" scripts/dac_mc.py --netlist "$NL" --seeds 1:64 --jobs "$J" --tmp "$R" --out "$E/dac_mc.json" ;;
 *)
   echo "unknown stage $STAGE"; exit 1 ;;
 esac

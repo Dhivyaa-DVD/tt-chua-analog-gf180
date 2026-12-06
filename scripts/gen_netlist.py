@@ -4,9 +4,14 @@
 The same netlist is used for ngspice simulation and as the LVS reference.
 All sizes live in the CFG table below (also reproduced in README.md).
 
-  gen_netlist.py                         write netlist/tt_um_chua_analog_gf180.spice
-  gen_netlist.py --cfg v.json --out x.sp variant: CFG deep-merged with the JSON file
-  gen_netlist.py --area                  print the area estimate (gate area + MOS-cap area)
+  gen_netlist.py                         write netlist/tt_um_chua_analog_gf180.spice (LVS reference)
+                                         and netlist/tt_um_chua_analog_gf180_cpar.spice (simulation:
+                                         the same circuit plus the lumped node capacitances of CFG
+                                         "parasitics")
+  gen_netlist.py --cfg v.json --out x.sp variant: CFG deep-merged with the JSON file (x.sp is the
+                                         simulation netlist, with the parasitics)
+  gen_netlist.py --area [--json f]       print the area estimate (gate area + MOS-cap area) by block
+  gen_netlist.py --area-of n.spice       the same estimate for another netlist (e.g. the legacy core)
 """
 import argparse
 import copy
@@ -16,6 +21,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "netlist", "tt_um_chua_analog_gf180.spice")
+OUT_SIM = os.path.join(HERE, "..", "netlist", "tt_um_chua_analog_gf180_cpar.spice")
 
 CFG = {
     # Unit NMOS current device (all tails and DAC cells are multiples of it), ~0.25 uA at vbn
@@ -62,6 +68,17 @@ CFG = {
     # V2 limiter: threshold ~ (d/N) x overdrive of the sensing pair (~0.07-0.10 V on V2), removes the
     # relay-tank large cycle and keeps the double scroll (V2 0.09-0.24 Vpp) inside its dead zone.
     "lims": {"2": dict(node="v2", N=10, d=2, pw=2.0, pl=8.0, gain=16)},
+    # Lumped node capacitances of the wiring (fF), back-annotated from the extracted netlist of the
+    # 1x2 layout of the legacy core (netlist/tt_um_chua_analog_gf180_pex.spice of tile-1x2, magic,
+    # C to substrate + coupling, cthresh 0.01 fF).  "gnd": the total C of each net minus its coupling
+    # to the other nets listed here (C to VGND, VDPWR, ua[3] and small nets is lumped to VGND);
+    # "coupling": C between two of these nets.  Only in the simulation netlist (_cpar), not in the
+    # LVS reference.  The new core is 5 % larger, so the values are an estimate for its layout.
+    "parasitics": {
+        "gnd": {"v1": 94.4, "v2": 473.7, "vl": 73.6, "vcm": 78.3, "vbr": 197.3},
+        "coupling": {"v1 v2": 15.5, "v1 vl": 2.8, "v1 vcm": 6.3, "v1 vbr": 2.9,
+                     "v2 vl": 15.5, "v2 vcm": 9.3, "v2 vbr": 3.0, "vl vcm": 9.3},
+    },
 }
 
 
@@ -105,15 +122,21 @@ def limiter(name, p, unit):
     saturating at (N-d) units * gain.  The gain is in the last mirror (MQ1O, MQ2O: m = gain), so the
     rectifier devices carry only the small excess current.  Ports: node ref vbias vdd vss."""
     pm, nm, g = p.get("pm", [2.0, 4.0]), p.get("nm", [1.0, 4.0]), p.get("gain", 1)
+    # pmm: W, L of the PMOS mirror that copies the sensing current I1 (MP0, MP1, MP2, MPB); its
+    # mismatch moves the threshold by N/d times the copy error, so it may be larger than pm
+    pmm = p.get("pmm", pm)
     N, d = p["N"], p["d"]
     return "\n".join([
         f".subckt {name} node ref vbias vdd vss",
         fet("M1", "a", "ref", "t", "vss", "nfet_03v3", p["pw"], p["pl"]),
-        fet("M2", "vdd", "node", "t", "vss", "nfet_03v3", p["pw"], p["pl"]),
+        # balanced pair (bal): M2 drains into a diode-connected PMOS like MP0, so both input devices
+        # see the same drain voltage and the two thresholds are symmetric
+        fet("M2", "b" if p.get("bal") else "vdd", "node", "t", "vss", "nfet_03v3", p["pw"], p["pl"]),
+        *([fet("MPB", "b", "b", "vdd", "vdd", "pfet_03v3", pmm[0], pmm[1])] if p.get("bal") else []),
         fet("MT", "t", "vbias", "vss", "vss", "nfet_03v3", unit["w"], unit["l"], 2 * N),
-        fet("MP0", "a", "a", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
-        fet("MP1", "n1", "a", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
-        fet("MP2", "n2", "a", "vdd", "vdd", "pfet_03v3", pm[0], pm[1]),
+        fet("MP0", "a", "a", "vdd", "vdd", "pfet_03v3", pmm[0], pmm[1]),
+        fet("MP1", "n1", "a", "vdd", "vdd", "pfet_03v3", pmm[0], pmm[1]),
+        fet("MP2", "n2", "a", "vdd", "vdd", "pfet_03v3", pmm[0], pmm[1]),
         fet("MS1", "n1", "vbias", "vss", "vss", "nfet_03v3", unit["w"], unit["l"], N + d),
         fet("MS2", "n2", "vbias", "vss", "vss", "nfet_03v3", unit["w"], unit["l"], N - d),
         # source branch: excess of I1 over (N+d) units -> nmos diode -> nmos/pmos mirrors -> into node
@@ -138,7 +161,7 @@ def res_chain(prefix, a, b, n, sub, ru):
     return lines
 
 
-def build(C):
+def build(C, parasitics=False):
     U = C["unit_n"]
     L = ["* tt_um_chua_analog_gf180 -- gm-C Chua oscillator with 8-bit static current-DAC resistor",
          "* generated by scripts/gen_netlist.py -- do not edit by hand", ""]
@@ -220,6 +243,15 @@ def build(C):
         L.append(f"XB1 v2 ua[1] ua[1] ua[3] {V} {G} ota_buf")
         L.append(f"XB2 vl ua[2] ua[2] ua[3] {V} {G} ota_buf")
 
+    if parasitics and C.get("parasitics"):
+        P = C["parasitics"]
+        L.append("* ---- lumped wiring capacitances (back-annotated, simulation only; not in the LVS reference)")
+        for n, c in P.get("gnd", {}).items():
+            L.append(f"CPAR_{n} {n} {G} {c:g}f")
+        for pair, c in P.get("coupling", {}).items():
+            a_, b_ = pair.split()
+            L.append(f"CPAR_{a_}_{b_} {a_} {b_} {c:g}f")
+
     L.append("* ---- digital outputs tied low through nmos ties (TT rule: outputs driven)")
     for bus in ("uo_out", "uio_out", "uio_oe"):
         for i in range(8):
@@ -266,21 +298,38 @@ def main():
     ap.add_argument("--cfg", default=None, help="JSON file deep-merged into CFG")
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--area", action="store_true")
+    ap.add_argument("--area-of", default=None, help="area estimate of this netlist file instead of CFG")
+    ap.add_argument("--json", default=None, help="with --area/--area-of: also write the groups as JSON")
     a = ap.parse_args()
     C = copy.deepcopy(CFG)
     if a.cfg:
         merge(C, json.load(open(a.cfg)))
     txt = build(C)
-    if a.area:
-        g = area(txt, C["caps"])
+    if a.area or a.area_of:
+        if a.area_of:
+            src = open(a.area_of).read()
+            caps = {ln.split()[0][1:] for ln in src.splitlines() if re.match(r"^XC\w* \S+ \S+ \S+ \S+ nfet", ln)}
+            g = area(src, caps | set(C["caps"]))
+        else:
+            g = area(txt, C["caps"])
         for k, v in sorted(g.items(), key=lambda x: -x[1]):
             print(f"{k:14s} {v:9.1f}")
         print(f"{'total':14s} {sum(g.values()):9.1f} um^2")
+        if a.json:
+            json.dump(dict(groups=g, total=sum(g.values())), open(a.json, "w"), indent=1)
         return
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    if a.cfg or a.out != OUT:
+        # variant: one simulation netlist (with the parasitics) at --out
+        with open(a.out, "w") as f:
+            f.write(build(C, parasitics=True))
+        print("wrote", os.path.normpath(a.out))
+        return
     with open(a.out, "w") as f:
         f.write(txt)
-    print("wrote", os.path.normpath(a.out))
+    with open(OUT_SIM, "w") as f:
+        f.write(build(C, parasitics=True))
+    print("wrote", os.path.normpath(a.out), "and", os.path.normpath(OUT_SIM))
 
 
 if __name__ == "__main__":
