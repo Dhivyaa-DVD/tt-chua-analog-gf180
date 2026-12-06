@@ -35,6 +35,8 @@ if run precheck; then  # Tiny Tapeout precheck (includes KLayout gf180mcu.drc fu
      > "$W/precheck.log" 2>&1 || echo "PRECHECK FAILED (see $W/precheck.log)"
   mkdir -p reports/precheck
   cp "$W"/precheck/reports/* "$W/precheck.log" reports/precheck/
+  # keep the copied reports free of local absolute paths: design paths relative to the design root
+  sed -i -e "s#$ROOT/##g" -e "s#$(cd "$ROOT/.." && pwd)/tools/pdk-precheck#\$PDK_ROOT#g" reports/precheck/*
   tail -25 reports/precheck/results.md
 fi
 if run sims; then      # schematic evidence (typical, 27 C) + typical code sweep, 10 ms runs
@@ -55,9 +57,10 @@ if run mismatch; then  # local mismatch, 8 seeds at tt/27 and 8 at ss/-40
   "$PY" scripts/report_mismatch.py
   cp sim/mismatch*.md sim/mismatch*.png sim/evidence/ 2>/dev/null || true
 fi
-if run pex; then       # post-layout evidence on the extracted netlist + merge equivalence check
+if run pex; then       # post-layout evidence, merge equivalence and time-step convergence (extracted netlist)
   scripts/pex_sims.sh evidence > sim/pex.log 2>&1
   scripts/pex_sims.sh equiv >> sim/pex.log 2>&1
+  scripts/pex_sims.sh conv >> sim/pex.log 2>&1
   "$PY" scripts/plot_evidence.py pex > /dev/null
 fi
 if run corners; then   # extracted netlist: 5 corners x -40/27/85 C, codes 0..248 step 8, 10 ms each

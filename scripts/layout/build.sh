@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 B="$ROOT/build/layout"
 mkdir -p "$B" "$ROOT/gds" "$ROOT/lef" "$ROOT/mag" "$ROOT/netlist"
-cp "$ROOT/../tools/build/tt-chua-gf/tt/tech/gf180mcuD/def/analog/tt_analog_2x2.def" "$B/"
+cp "$ROOT/../tools/build/tt-chua-gf/tt/tech/gf180mcuD/def/analog/tt_analog_1x2.def" "$B/"
 python3 "$HERE/build_top.py" "$B"
 cat > "$B/run.tcl" <<TCL
 source $B/draw.tcl

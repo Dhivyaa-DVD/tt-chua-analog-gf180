@@ -150,6 +150,8 @@ uo_out[4]                                  |uo_out[4]
 uio_oe[0]                                  |uio_oe[0]                                  
 uo_out[2]                                  |uo_out[2]                                  
 uio_out[0]                                 |uio_out[0]                                 
+VGND                                       |VGND                                       
+ua[3]                                      |ua[3]                                      
 ui_in[0]                                   |ui_in[0]                                   
 ui_in[1]                                   |ui_in[1]                                   
 ui_in[2]                                   |ui_in[2]                                   
@@ -161,8 +163,6 @@ ui_in[7]                                   |ui_in[7]
 ua[2]                                      |ua[2]                                      
 ua[1]                                      |ua[1]                                      
 ua[0]                                      |ua[0]                                      
-ua[3]                                      |ua[3]                                      
-VGND                                       |VGND                                       
 clk                                        |clk                                        
 ena                                        |ena                                        
 ua[4]                                      |ua[4]                                      

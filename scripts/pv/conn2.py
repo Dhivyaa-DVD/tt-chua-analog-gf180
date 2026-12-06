@@ -70,11 +70,12 @@ for kind in ("ptap", "ntap"):
     print(kind, "islands:", tot, "by stripe x:", dict(by), "NOT metal-connected to a stripe:", len(bad), bad[:15])
 
 import collections as C
-reg = {"cap array (x362-477,y18-207)":(362,18,477,207), "OTA column + clamps (x500-560,y15-258)":(500,15,560,258),
+reg = {"cap array (x27-188,y70-205)":(27,70,188,205), "OTA column 1 + clamps (x210-253,y70-195)":(210,70,253,195),
+       "OTA column 2 (x284-326,y70-210)":(284,70,326,210),
        "output buffers (x205-330,y9-58)":(205,9,330,58), "digital row inverters/switches (x255-330,y285-310)":(255,285,330,310),
        "tie cells (x28-205,y299-310)":(28,299,205,310), "DAC unit array (x24-318,y235-283)":(24,235,318,283),
        "MND unit array (x140-288,y216-222)":(140,216,288,222), "DAC pmos mirror (x148-210,y290-300)":(148,290,210,300),
-       "MREF unit array (x57-241,y109-118)":(57,109,241,118)}
+       "MREF unit array (x20-168,y14-28)":(20,14,168,28)}
 for name,(x0,y0,x1,y1) in reg.items():
     cnt = C.Counter()
     for i in idx["sd"]:

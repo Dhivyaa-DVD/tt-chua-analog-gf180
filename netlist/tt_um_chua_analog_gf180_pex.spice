@@ -1,1264 +1,1261 @@
 * SPICE3 file created from tt_um_chua_analog_gf180.ext - technology: gf180mcuD
 
-.option scale=5n
-
 .subckt tt_um_chua_analog_gf180 VGND VDPWR ui_in[0] ui_in[1] ui_in[2] ui_in[3] ui_in[4] ui_in[5] ui_in[6] ui_in[7]
 + uo_out[0] uo_out[1] uo_out[2] uo_out[3] uo_out[4] uo_out[5] uo_out[6] uo_out[7] uio_in[0] uio_in[1]
 + uio_in[2] uio_in[3] uio_in[4] uio_in[5] uio_in[6] uio_in[7] uio_out[0] uio_out[1] uio_out[2] uio_out[3]
 + uio_out[4] uio_out[5] uio_out[6] uio_out[7] uio_oe[0] uio_oe[1] uio_oe[2] uio_oe[3] uio_oe[4] uio_oe[5]
 + uio_oe[6] uio_oe[7] ua[0] ua[1] ua[2] ua[3] ua[4] ua[5] ua[6] ua[7]
 + ena clk rst_n
-X0 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X1 VGND vbr a_103168_25162# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X2 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X3 uio_out[0] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X4 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X5 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X6 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X7 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X8 VGND vbr a_103168_31283# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X9 vbr idac VDPWR VDPWR pfet_03v3 ad=70.4n pd=1.776m as=70.4n ps=1.776m w=800 l=800
-X10 VGND ua[3] dsrc4 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X11 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X12 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X13 a_103168_37404# ua[3] VGND VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X14 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=38.0224u ps=0.88174 w=2000 l=2000
-X15 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X16 VDPWR ui_in[7] bn7 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X17 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X18 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X19 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X20 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X21 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X22 VGND vbr vbr VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X23 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X24 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X25 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X26 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X27 a_7200_36000# a_7600_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X28 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X29 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X30 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X31 a_101968_43248# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X32 vcm a_103144_48802# v1 VDPWR pfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=100
-X33 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X34 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X35 idac idac VDPWR VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X36 idac ui_in[0] dsrc0 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=100
-X37 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X38 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X39 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X40 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X41 VGND vbr vbr VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X42 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X43 vl v2 a_103168_18941# VGND nfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=1600
-X44 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X45 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X46 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X47 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=88n pd=2.176m as=52n ps=1.104m w=1000 l=400
-X48 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X49 uo_out[2] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X50 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X51 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X52 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X53 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X54 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X55 VGND ua[3] dsrc3 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X56 VGND vbr a_103168_25162# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X57 rst rst_n VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X58 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X59 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X60 idac ui_in[6] dsrc6 VGND nfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=100
-X61 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X62 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X63 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X64 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X65 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X66 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X67 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X68 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X69 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X70 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X71 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X72 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X73 a_103168_37404# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X74 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X75 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X76 VDPWR a_101480_34366# a_101480_34366# VDPWR pfet_03v3 ad=41.6n pd=0.904m as=70.4n ps=1.776m w=800 l=1600
-X77 uio_oe[0] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X78 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X79 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X80 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X81 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X82 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X83 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X84 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X85 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X86 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X87 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X88 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X89 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X90 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X91 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X92 dsrc3 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X93 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X94 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X95 idac idac VDPWR VDPWR pfet_03v3 ad=41.6n pd=0.904m as=70.4n ps=1.776m w=800 l=800
-X96 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X97 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X98 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X99 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X100 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X101 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X102 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X103 VGND vbr vbr VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X104 uo_out[4] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X105 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X106 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X107 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X108 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X109 bn1 ui_in[1] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X110 VDPWR a_51480_4359# a_51480_4359# VDPWR pfet_03v3 ad=0.208u pd=4.104m as=0.352u ps=8.176m w=4000 l=400
-X111 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X112 VGND ua[3] dsrc3 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X113 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X114 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X115 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X116 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=88n ps=2.176m w=1000 l=400
-X117 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X118 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X119 uio_oe[1] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X120 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X121 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X122 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X123 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X124 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X125 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X126 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X127 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X128 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X129 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X130 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X131 a_103168_25162# v1 a_101480_28245# VGND nfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=1600
-X132 v2 rst vcm VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=100
-X133 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X134 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X135 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X136 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X137 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X138 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X139 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X140 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X141 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X142 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X143 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X144 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X145 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X146 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X147 dsrc1 bn1 VDPWR VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=100
-X148 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X149 v2 vcm a_103168_3980# VGND nfet_03v3 ad=0.1056u pd=2.576m as=62.4n ps=1.304m w=1200 l=1600
-X150 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X151 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X152 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X153 a_8400_36000# VDPWR VGND ppolyf_u_1k r_width=200 r_length=8000
-X154 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X155 VGND vbr a_103168_25162# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X156 v2 a_101480_13303# VDPWR VDPWR pfet_03v3 ad=0.2112u pd=4.976m as=0.1248u ps=2.504m w=2400 l=1600
-X157 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X158 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X159 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X160 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X161 idac ui_in[3] dsrc3 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=100
-X162 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X163 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X164 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X165 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X166 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X167 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X168 VGND vcm VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X169 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X170 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X171 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X172 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X173 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X174 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X175 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X176 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X177 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X178 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X179 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X180 VGND ua[3] dsrc2 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X181 uio_oe[3] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X182 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X183 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X184 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X185 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X186 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X187 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X188 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X189 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X190 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X191 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X192 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X193 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X194 a_6400_36000# a_6000_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X195 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X196 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X197 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X198 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X199 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X200 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X201 dsrc2 bn2 VDPWR VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=100
-X202 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X203 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X204 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X205 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X206 dsrc2 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X207 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X208 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X209 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X210 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X211 idac ui_in[4] dsrc4 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=100
-X212 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X213 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X214 VDPWR rst_n rst VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X215 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X216 v1 vcm a_103168_37404# VGND nfet_03v3 ad=61.6n pd=1.576m as=36.4n ps=0.804m w=700 l=1600
-X217 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X218 VGND vbr a_103168_25162# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X219 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X220 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X221 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X222 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X223 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X224 a_103168_18941# vcm a_101480_22024# VGND nfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=1600
-X225 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X226 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X227 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X228 VGND ua[3] dsrc3 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X229 uio_out[6] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X230 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X231 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X232 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X233 idac idac VDPWR VDPWR pfet_03v3 ad=70.4n pd=1.776m as=41.6n ps=0.904m w=800 l=800
-X234 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X235 VGND ua[3] dsrc2 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X236 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X237 uio_out[5] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X238 dsrc3 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X239 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X240 VGND vcm VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X241 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X242 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X243 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X244 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X245 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X246 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X247 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X248 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X249 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X250 uo_out[5] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X251 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X252 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X253 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X254 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X255 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X256 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X257 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X258 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X259 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X260 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X261 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X262 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X263 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X264 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X265 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X266 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X267 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X268 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X269 VDPWR ui_in[1] bn1 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X270 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X271 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X272 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X273 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X274 uio_out[7] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X275 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X276 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X277 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X278 v1 a_101480_38927# VDPWR VDPWR pfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=1600
-X279 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X280 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X281 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X282 a_9200_36000# vcm VGND ppolyf_u_1k r_width=200 r_length=8000
-X283 bn5 ui_in[5] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X284 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X285 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X286 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X287 uio_oe[6] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X288 VGND ua[3] dsrc3 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X289 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X290 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X291 vcm rst vl VGND nfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=100
-X292 uo_out[0] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X293 VGND ua[3] a_103168_37404# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X294 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X295 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X296 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X297 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X298 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X299 a_51768_4359# v2 a_51480_4359# VGND nfet_03v3 ad=83.2n pd=1.704m as=0.1408u ps=3.376m w=1600 l=200
-X300 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X301 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X302 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X303 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X304 v2 a_101480_28245# VDPWR VDPWR pfet_03v3 ad=70.4n pd=1.776m as=41.6n ps=0.904m w=800 l=1600
-X305 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X306 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X307 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X308 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X309 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X310 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X311 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X312 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X313 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X314 idac ui_in[7] dsrc7 VGND nfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=100
-X315 dsrc3 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X316 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X317 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X318 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X319 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X320 VGND ua[3] dsrc4 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X321 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X322 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X323 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X324 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X325 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X326 VGND vbr a_103168_31283# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X327 a_7200_36000# a_6800_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X328 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X329 dsrc5 bn5 VDPWR VGND nfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=100
-X330 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X331 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X332 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X333 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X334 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X335 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X336 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X337 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X338 a_103168_3980# vl a_101480_13303# VGND nfet_03v3 ad=62.4n pd=1.304m as=0.1056u ps=2.576m w=1200 l=1600
-X339 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X340 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X341 VDPWR idac idac VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X342 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X343 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X344 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X345 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X346 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X347 VDPWR a_101480_13303# a_101480_13303# VDPWR pfet_03v3 ad=0.1248u pd=2.504m as=0.2112u ps=4.976m w=2400 l=1600
-X348 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X349 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X350 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X351 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X352 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X353 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X354 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X355 VDPWR idac idac VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X356 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X357 dsrc0 bn0 VDPWR VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=100
-X358 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X359 ua[0] ua[0] a_60568_4359# VGND nfet_03v3 ad=0.1408u pd=3.376m as=83.2n ps=1.704m w=1600 l=200
-X360 VGND ua[3] a_103168_37404# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X361 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X362 v1 a_101480_43248# VDPWR VDPWR pfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X363 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X364 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X365 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X366 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X367 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X368 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X369 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X370 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X371 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X372 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X373 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X374 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X375 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X376 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X377 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X378 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X379 a_103144_48802# rst VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X380 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X381 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X382 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X383 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X384 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X385 VGND vbr a_103168_31283# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X386 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X387 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X388 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X389 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X390 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X391 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X392 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X393 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X394 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X395 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X396 vl a_101480_22024# VDPWR VDPWR pfet_03v3 ad=70.4n pd=1.776m as=41.6n ps=0.904m w=800 l=1600
-X397 a_103168_37404# v1 a_101480_38927# VGND nfet_03v3 ad=36.4n pd=0.804m as=61.6n ps=1.576m w=700 l=1600
-X398 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X399 uo_out[3] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X400 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X401 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X402 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X403 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X404 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X405 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X406 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X407 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X408 bn0 ui_in[0] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X409 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X410 VDPWR ui_in[2] bn2 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X411 ua[1] a_51480_4359# VDPWR VDPWR pfet_03v3 ad=0.352u pd=8.176m as=0.208u ps=4.104m w=4000 l=400
-X412 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X413 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X414 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X415 VGND vbr vbr VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X416 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X417 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X418 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X419 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X420 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X421 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X422 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X423 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X424 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X425 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X426 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X427 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X428 bn3 ui_in[3] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X429 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X430 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X431 VDPWR ui_in[5] bn5 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X432 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X433 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X434 idac idac VDPWR VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X435 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X436 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X437 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X438 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X439 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X440 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X441 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X442 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X443 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X444 idac idac VDPWR VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X445 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X446 ua[3] a_7600_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X447 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X448 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X449 idac ui_in[1] dsrc1 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=100
-X450 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X451 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X452 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X453 VDPWR a_101480_38927# a_101480_38927# VDPWR pfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=1600
-X454 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X455 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X456 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X457 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X458 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X459 dsrc3 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X460 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X461 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X462 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X463 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X464 a_103168_37404# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X465 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X466 uio_out[3] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X467 dsrc3 bn3 VDPWR VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=100
-X468 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X469 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X470 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X471 VDPWR a_42680_4359# a_42680_4359# VDPWR pfet_03v3 ad=0.208u pd=4.104m as=0.352u ps=8.176m w=4000 l=400
-X472 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X473 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X474 VGND vbr a_103168_31283# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X475 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X476 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X477 VDPWR a_101480_28245# a_101480_28245# VDPWR pfet_03v3 ad=41.6n pd=0.904m as=70.4n ps=1.776m w=800 l=1600
-X478 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X479 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=88n ps=2.176m w=1000 l=400
-X480 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X481 VGND vl VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X482 vcm a_103144_48802# vl VDPWR pfet_03v3 ad=35.2n pd=0.976m as=35.2n ps=0.976m w=400 l=100
-X483 VDPWR a_6000_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X484 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X485 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X486 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X487 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X488 uo_out[6] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X489 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X490 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X491 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X492 VGND ua[3] a_103168_18941# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X493 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X494 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=88n pd=2.176m as=52n ps=1.104m w=1000 l=400
-X495 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X496 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X497 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X498 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X499 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X500 VGND vcm VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X501 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X502 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X503 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X504 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X505 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X506 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X507 VGND ua[3] dsrc4 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X508 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X509 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X510 uio_out[4] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X511 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X512 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X513 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X514 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X515 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X516 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X517 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X518 VDPWR rst a_103144_48802# VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X519 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X520 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X521 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X522 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X523 a_103168_37404# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X524 VGND vbr a_103168_25162# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X525 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X526 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X527 VDPWR a_101480_43248# a_101480_43248# VDPWR pfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X528 bn6 ui_in[6] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X529 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X530 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X531 uio_oe[7] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X532 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X533 ua[2] ua[2] a_42968_4359# VGND nfet_03v3 ad=0.1408u pd=3.376m as=83.2n ps=1.704m w=1600 l=200
-X534 VGND vbr a_103168_31283# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X535 v2 a_103144_48802# vcm VDPWR pfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=100
-X536 uo_out[1] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X537 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X538 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X539 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X540 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X541 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X542 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X543 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X544 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X545 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X546 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X547 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X548 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X549 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X550 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X551 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X552 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X553 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X554 VDPWR ui_in[0] bn0 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X555 VDPWR idac idac VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X556 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X557 v1 v1 a_103168_31283# VGND nfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=1600
-X558 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X559 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X560 dsrc0 ua[3] VGND VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X561 uo_out[7] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X562 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X563 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X564 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X565 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X566 VGND vl VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X567 VDPWR a_60280_4359# a_60280_4359# VDPWR pfet_03v3 ad=0.208u pd=4.104m as=0.352u ps=8.176m w=4000 l=400
-X568 VDPWR a_101480_22024# a_101480_22024# VDPWR pfet_03v3 ad=41.6n pd=0.904m as=70.4n ps=1.776m w=800 l=1600
-X569 bn4 ui_in[4] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X570 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X571 dsrc6 bn6 VDPWR VGND nfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=100
-X572 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=88n ps=2.176m w=1000 l=400
-X573 VGND a_9600_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X574 VGND vbr vbr VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X575 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X576 VGND vcm VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X577 v1 vcm a_101968_43248# VGND nfet_03v3 ad=0.2816u pd=6.576m as=0.1664u ps=3.304m w=3200 l=400
-X578 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X579 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X580 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X581 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X582 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X583 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X584 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X585 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X586 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X587 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X588 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X589 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X590 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X591 ua[0] a_60280_4359# VDPWR VDPWR pfet_03v3 ad=0.352u pd=8.176m as=0.208u ps=4.104m w=4000 l=400
-X592 VDPWR ui_in[3] bn3 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X593 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X594 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X595 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X596 a_101968_43248# v1 a_101480_43248# VGND nfet_03v3 ad=0.1664u pd=3.304m as=0.2816u ps=6.576m w=3200 l=400
-X597 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X598 idac idac VDPWR VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X599 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X600 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X601 uio_oe[4] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X602 VGND vbr a_103168_25162# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X603 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X604 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X605 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X606 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X607 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X608 VGND vbr a_103168_31283# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X609 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X610 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X611 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X612 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X613 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X614 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X615 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X616 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X617 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X618 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X619 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X620 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X621 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X622 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X623 uio_out[1] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X624 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X625 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X626 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X627 dsrc1 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X628 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X629 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X630 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X631 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X632 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X633 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X634 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X635 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X636 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X637 VGND vbr vbr VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X638 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X639 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X640 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X641 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X642 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X643 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X644 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X645 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X646 VGND v1 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X647 VGND ua[3] dsrc1 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X648 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X649 vcm rst v1 VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=100
-X650 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X651 VGND vbr a_103168_25162# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X652 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X653 VGND vcm VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X654 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X655 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X656 VGND ua[3] dsrc6 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X657 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X658 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X659 VGND v2 VGND VGND nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=2000
-X660 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X661 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X662 VGND vbr a_103168_31283# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X663 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X664 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X665 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X666 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X667 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X668 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X669 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X670 a_42968_4359# vl a_42680_4359# VGND nfet_03v3 ad=83.2n pd=1.704m as=0.1408u ps=3.376m w=1600 l=200
-X671 uio_out[2] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X672 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X673 VGND ua[3] a_101968_43248# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X674 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X675 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X676 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X677 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X678 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X679 a_8400_36000# vcm VGND ppolyf_u_1k r_width=200 r_length=8000
-X680 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X681 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X682 bn7 ui_in[7] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X683 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=88n pd=2.176m as=52n ps=1.104m w=1000 l=400
-X684 a_103168_18941# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X685 VGND ua[3] dsrc4 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X686 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X687 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X688 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X689 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X690 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X691 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X692 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X693 VGND vbr vbr VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X694 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X695 uio_oe[5] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X696 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X697 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X698 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X699 VGND ua[3] dsrc5 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X700 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X701 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X702 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X703 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X704 VDPWR idac idac VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X705 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X706 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X707 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X708 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X709 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X710 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X711 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X712 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X713 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X714 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X715 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X716 idac ui_in[2] dsrc2 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=100
-X717 VGND ua[3] a_103168_37404# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X718 a_6400_36000# a_6800_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X719 v1 a_101480_34366# VDPWR VDPWR pfet_03v3 ad=70.4n pd=1.776m as=41.6n ps=0.904m w=800 l=1600
-X720 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X721 dsrc7 bn7 VDPWR VGND nfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=100
-X722 VGND ua[3] dsrc4 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X723 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X724 VGND vbr a_103168_25162# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X725 ua[1] ua[1] a_51768_4359# VGND nfet_03v3 ad=0.1408u pd=3.376m as=83.2n ps=1.704m w=1600 l=200
-X726 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X727 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X728 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X729 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X730 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X731 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X732 bn2 ui_in[2] VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X733 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X734 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X735 dsrc4 bn4 VDPWR VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=100
-X736 VDPWR ui_in[4] bn4 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X737 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X738 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X739 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X740 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X741 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X742 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X743 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X744 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X745 dsrc2 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X746 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X747 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X748 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X749 idac ui_in[5] dsrc5 VGND nfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=100
-X750 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X751 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X752 a_103168_31283# v2 a_101480_34366# VGND nfet_03v3 ad=20.8n pd=0.504m as=35.2n ps=0.976m w=400 l=1600
-X753 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X754 VGND vbr vbr VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X755 uio_oe[2] VDPWR VGND VGND nfet_03v3 ad=8.8n pd=0.376m as=8.8n ps=0.376m w=100 l=56
-X756 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X757 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X758 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X759 VDPWR idac idac VDPWR pfet_03v3 ad=41.6n pd=0.904m as=41.6n ps=0.904m w=800 l=800
-X760 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X761 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X762 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X763 a_60568_4359# v1 a_60280_4359# VGND nfet_03v3 ad=83.2n pd=1.704m as=0.1408u ps=3.376m w=1600 l=200
-X764 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X765 dsrcf VDPWR idac VGND nfet_03v3 ad=35.2n pd=0.976m as=35.2n ps=0.976m w=400 l=100
-X766 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X767 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X768 VGND vbr a_103168_31283# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X769 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X770 VGND vl VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X771 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X772 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X773 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X774 vbr vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X775 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X776 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X777 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X778 VGND v1 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X779 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X780 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X781 dsrc5 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X782 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X783 v2 v2 a_103168_25162# VGND nfet_03v3 ad=35.2n pd=0.976m as=20.8n ps=0.504m w=400 l=1600
-X784 ua[2] a_42680_4359# VDPWR VDPWR pfet_03v3 ad=0.352u pd=8.176m as=0.208u ps=4.104m w=4000 l=400
-X785 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X786 VGND ua[3] dsrc4 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X787 a_103168_25162# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X788 a_103168_31283# vbr VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X789 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X790 VGND ua[3] dsrc5 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X791 ua[3] ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X792 VDPWR ui_in[6] bn6 VDPWR pfet_03v3 ad=17.6n pd=0.576m as=17.6n ps=0.576m w=200 l=56
-X793 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X794 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X795 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X796 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=52n pd=1.104m as=52n ps=1.104m w=1000 l=400
-X797 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X798 a_101968_43248# ua[3] VGND VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X799 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X800 VGND ua[3] dsrcf VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X801 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X802 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X803 VGND ua[3] ua[3] VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X804 dsrc6 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X805 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X806 VGND ua[3] dsrc4 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X807 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=17.6n ps=0.576m w=200 l=1600
-X808 VGND ua[3] dsrc6 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X809 VGND ua[3] a_103168_3980# VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X810 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X811 dsrc4 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X812 VGND ua[3] dsrc4 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X813 VGND ua[3] dsrc7 VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X814 VGND ua[3] dsrcf VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X815 dsrc7 ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X816 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X817 VGND v2 VGND VGND nfet_03v3 ad=0.104u pd=2.104m as=0 ps=0 w=2000 l=2000
-X818 a_9200_36000# a_9600_27878# VGND ppolyf_u_1k r_width=200 r_length=8000
-X819 VGND ua[3] ua[3] VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X820 VGND ua[3] dsrc7 VGND nfet_03v3 ad=17.6n pd=0.576m as=10.4n ps=0.304m w=200 l=1600
-X821 dsrcf ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-X822 a_103168_3980# ua[3] VGND VGND nfet_03v3 ad=10.4n pd=0.304m as=10.4n ps=0.304m w=200 l=1600
-C0 VDPWR a_103168_37404# 0.01956f
-C1 uo_out[6] VDPWR 0.10013f
-C2 uio_in[1] uio_in[0] 0.01021f
-C3 a_103168_25162# v1 0.09044f
-C4 dsrc5 dsrcf 0.09519f
-C5 idac dsrc1 0.27768f
-C6 ui_in[2] bn1 0.13668f
-C7 idac bn5 0.03322f
-C8 uio_out[7] VDPWR 0.09912f
-C9 dsrc3 dsrcf 0.10368f
-C10 uio_out[4] uio_out[3] 0.21801f
-C11 vbr dsrc6 0.17403f
-C12 ua[3] vcm 6.57294f
-C13 ua[0] v1 0.08607f
-C14 dsrc2 VDPWR 0.31928f
-C15 a_60568_4359# a_60280_4359# 0.38915f
-C16 a_101968_43248# vcm 0.50417f
-C17 dsrc4 ua[3] 6.70266f
-C18 a_103168_31283# v2 0.09044f
-C19 a_101480_13303# v2 0.49427f
-C20 a_101480_28245# v2 0.31525f
-C21 ua[2] a_42680_4359# 0.84138f
-C22 bn7 dsrc7 0.03102f
-C23 VDPWR uio_oe[5] 0.09912f
-C24 ui_in[7] dsrc7 0.03102f
-C25 dsrc5 ua[3] 14.2002f
-C26 a_103168_18941# v2 0.09044f
-C27 a_103168_31283# v1 0.09093f
-C28 vbr vcm 18.2096f
-C29 bn7 idac 0.0332f
-C30 ua[3] dsrc3 3.0748f
-C31 bn6 ui_in[7] 0.12298f
-C32 a_101480_28245# v1 0.39121f
-C33 ui_in[7] idac 0.04628f
-C34 ui_in[3] ui_in[4] 0.23202f
-C35 vbr dsrc4 0.05244f
-C36 VDPWR dsrcf 0.14325f
-C37 uio_in[1] uio_in[2] 0.01021f
-C38 a_101480_22024# v2 0.14394f
-C39 uio_out[0] uio_out[1] 0.21801f
-C40 uio_out[6] VDPWR 0.09912f
-C41 a_101480_34366# VDPWR 3.02094f
-C42 ua[3] a_42968_4359# 2.32573f
-C43 vcm a_8400_36000# 0.02509f
-C44 ui_in[3] dsrc3 0.01739f
-C45 dsrc2 dsrc7 0.11177f
-C46 ua[3] vl 1.89747f
-C47 VDPWR bn2 0.66455f
-C48 vbr dsrc5 0.11324f
-C49 uio_out[7] uio_oe[0] 0.21801f
-C50 dsrc2 idac 0.27765f
-C51 vbr dsrc3 0.12671f
-C52 rst rst_n 0.11711f
-C53 rst ua[3] 8.80174f
-C54 VDPWR rst_n 0.18939f
-C55 VDPWR ua[3] 1.0794f
-C56 uo_out[2] VDPWR 0.10013f
-C57 vcm a_101480_43248# 0.1859f
-C58 VDPWR a_7600_27878# 0.10038f
-C59 v1 a_103168_37404# 0.15241f
-C60 uio_oe[4] uio_oe[5] 0.21801f
-C61 a_7600_27878# a_6800_27878# 0.01974f
-C62 uio_out[5] VDPWR 0.09912f
-C63 ua[3] a_51768_4359# 2.32573f
-C64 uio_oe[7] uio_oe[6] 0.21801f
-C65 vbr vl 0.05012f
-C66 uio_out[2] VDPWR 0.09912f
-C67 VDPWR ui_in[3] 0.28346f
-C68 dsrcf dsrc7 22.4305f
-C69 VDPWR ui_in[2] 0.28346f
-C70 bn3 ui_in[4] 0.13668f
-C71 ena clk 0.01021f
-C72 VDPWR a_51480_4359# 2.9265f
-C73 dsrc4 dsrc6 0.10517f
-C74 idac dsrcf 0.35179f
-C75 uio_in[3] uio_in[2] 0.01021f
-C76 vbr VDPWR 0.69876f
-C77 uo_out[3] VDPWR 0.10013f
-C78 uio_out[1] VDPWR 0.09912f
-C79 dsrc3 bn3 0.01743f
-C80 uo_out[5] VDPWR 0.10031f
-C81 a_51768_4359# a_51480_4359# 0.38915f
-C82 uio_out[4] VDPWR 0.09912f
-C83 a_101480_34366# v2 0.39121f
-C84 ui_in[1] ui_in[2] 0.23202f
-C85 idac bn2 0.04302f
-C86 dsrc5 dsrc6 22.1324f
-C87 dsrc2 dsrc1 1.11382f
-C88 a_6000_27878# VDPWR 0.08538f
-C89 ua[3] dsrc7 56.2523f
-C90 rst dsrc0 0.04926f
-C91 dsrc3 dsrc6 0.10517f
-C92 VDPWR dsrc0 0.30198f
-C93 a_6000_27878# a_6800_27878# 0.01974f
-C94 a_101480_43248# vl 0.01407f
-C95 uo_out[1] VDPWR 0.10013f
-C96 bn7 ui_in[7] 0.52613f
-C97 a_103144_48802# vcm 0.18138f
-C98 a_101480_34366# v1 0.31525f
-C99 VDPWR a_6400_36000# 0.02465f
-C100 ua[1] VDPWR 1.58511f
-C101 bn4 dsrc4 0.01739f
-C102 ua[3] a_101480_38927# 0.02006f
-C103 ua[3] v2 1.52594f
-C104 ui_in[6] dsrc6 0.03102f
-C105 VDPWR a_101480_43248# 2.5675f
-C106 VDPWR bn3 0.66455f
-C107 uio_oe[7] VDPWR 0.09933f
-C108 ui_in[3] idac 0.03399f
-C109 dsrc4 ui_in[4] 0.01739f
-C110 ui_in[7] uio_in[0] 0.01042f
-C111 ua[1] a_51768_4359# 0.58041f
-C112 vbr dsrc7 0.29561f
-C113 bn4 ui_in[4] 0.55655f
-C114 ui_in[2] idac 0.03399f
-C115 dsrc5 dsrc4 21.083f
-C116 uio_out[3] VDPWR 0.09912f
-C117 ua[2] ua[3] 1.66415f
-C118 VDPWR a_60280_4359# 2.9265f
-C119 dsrc4 dsrc3 9.21886f
-C120 ui_in[0] rst_n 0.20789f
-C121 VDPWR dsrc6 0.36892f
-C122 vbr idac 0.20477f
-C123 ua[0] ua[3] 0.53535f
-C124 ua[3] v1 3.51504f
-C125 v1 a_101968_43248# 0.86568f
-C126 v2 a_51480_4359# 0.4446f
-C127 VDPWR bn1 0.66455f
-C128 vbr v2 1.88627f
-C129 vcm vl 31.3052f
-C130 uio_out[0] uo_out[7] 0.21801f
-C131 bn0 dsrc0 0.01755f
-C132 dsrc5 dsrc3 0.10753f
-C133 a_103144_48802# vl 0.09596f
-C134 vbr a_103168_25162# 4.67188f
-C135 idac dsrc0 0.27772f
-C136 ua[3] a_42680_4359# 0.02224f
-C137 ua[3] dsrc1 0.42444f
-C138 ua[3] a_7200_36000# 0.04128f
-C139 rst vcm 0.31763f
-C140 ui_in[1] bn1 0.55655f
-C141 VDPWR vcm 1.84543f
-C142 vbr v1 1.9873f
-C143 a_101480_13303# ua[3] 0.14921f
-C144 rst a_103144_48802# 0.86064f
-C145 VDPWR dsrc4 0.52555f
-C146 uio_out[0] VDPWR 0.09912f
-C147 VDPWR a_103144_48802# 1.15134f
-C148 ua[0] a_60568_4359# 0.70327f
-C149 bn4 VDPWR 0.66515f
-C150 v1 a_60568_4359# 0.18459f
-C151 VDPWR uio_oe[6] 0.09912f
-C152 idac bn3 0.04302f
-C153 VDPWR uio_oe[2] 0.09912f
-C154 ua[1] v2 0.08607f
-C155 ua[3] a_103168_18941# 4.67188f
-C156 dsrc7 dsrc6 22.0011f
-C157 VDPWR ui_in[4] 0.28346f
-C158 a_101480_43248# v2 0.01183f
-C159 uio_in[4] uio_in[5] 0.01021f
-C160 ui_in[0] dsrc0 0.01739f
-C161 a_42968_4359# vl 0.18459f
-C162 dsrc5 VDPWR 0.36921f
-C163 bn6 dsrc6 0.03102f
-C164 uio_out[6] uio_out[7] 0.21801f
-C165 idac dsrc6 0.34743f
-C166 uo_out[1] uo_out[0] 0.21801f
-C167 ua[3] a_101480_22024# 0.02682f
-C168 vbr a_103168_31283# 4.67188f
-C169 dsrc2 dsrcf 0.17231f
-C170 a_103168_3980# ua[3] 14.1404f
-C171 VDPWR dsrc3 0.85653f
-C172 vbr a_101480_28245# 0.17943f
-C173 idac bn1 0.04302f
-C174 v1 a_101480_43248# 0.86159f
-C175 ua[3] a_103168_37404# 2.19298f
-C176 dsrc1 dsrc0 0.33997f
-C177 dsrc2 bn2 0.01744f
-C178 uo_out[7] VDPWR 0.10126f
-C179 rst vl 0.13388f
-C180 ui_in[6] VDPWR 0.28348f
-C181 VDPWR vl 1.01888f
-C182 uo_out[3] uo_out[4] 0.21801f
-C183 dsrc4 dsrc7 0.10397f
-C184 bn4 ui_in[5] 0.1165f
-C185 ua[0] a_60280_4359# 0.84138f
-C186 v1 a_60280_4359# 0.4446f
-C187 uo_out[5] uo_out[4] 0.21801f
-C188 uio_in[6] uio_in[5] 0.01021f
-C189 vbr a_101480_22024# 0.13977f
-C190 a_6400_36000# a_7200_36000# 0.01974f
-C191 dsrc2 ua[3] 1.2798f
-C192 uio_oe[1] uio_oe[2] 0.21801f
-C193 ui_in[5] ui_in[4] 0.23222f
-C194 dsrc4 idac 0.27858f
-C195 VDPWR rst 1.20054f
-C196 a_101480_38927# vcm 0.15042f
-C197 bn4 idac 0.04779f
-C198 dsrc5 ui_in[5] 0.03102f
-C199 vcm v2 4.66777f
-C200 dsrc5 dsrc7 0.09578f
-C201 a_103144_48802# v2 0.09576f
-C202 VDPWR a_6800_27878# 0.08001f
-C203 idac ui_in[4] 0.03415f
-C204 dsrc3 dsrc7 0.10397f
-C205 dsrc2 ui_in[2] 0.01739f
-C206 uo_out[5] uo_out[6] 0.21801f
-C207 dsrc5 idac 0.34749f
-C208 dsrc1 bn1 0.01752f
-C209 idac dsrc3 0.28067f
-C210 v1 vcm 7.18237f
-C211 ui_in[1] VDPWR 0.28346f
-C212 ui_in[6] ui_in[5] 0.23202f
-C213 ua[3] dsrcf 76.6077f
-C214 a_103144_48802# v1 0.03102f
-C215 a_101480_34366# ua[3] 0.1526f
-C216 ui_in[6] bn6 0.52613f
-C217 ui_in[6] idac 0.04628f
-C218 uio_oe[2] uio_oe[3] 0.21801f
-C219 uio_out[6] uio_out[5] 0.21801f
-C220 dsrc2 dsrc0 0.021f
-C221 VDPWR ui_in[5] 0.28348f
-C222 VDPWR dsrc7 0.36869f
-C223 dsrc4 dsrc1 0.04921f
-C224 VDPWR uio_oe[1] 0.09912f
-C225 a_101480_13303# vcm 0.10076f
-C226 v2 vl 31.0275f
-C227 bn0 VDPWR 0.66455f
-C228 ua[2] a_42968_4359# 0.5802f
-C229 VDPWR uio_oe[4] 0.09912f
-C230 VDPWR bn6 0.68149f
-C231 vbr dsrcf 0.29593f
-C232 uio_in[7] uo_out[0] 0.01042f
-C233 VDPWR idac 31.32735f
-C234 ui_in[3] bn2 0.13668f
-C235 uio_oe[0] VDPWR 0.09912f
-C236 vbr a_101480_34366# 0.02682f
-C237 ua[3] a_101968_43248# 1.21945f
-C238 ui_in[2] bn2 0.55655f
-C239 ua[2] vl 0.08607f
-C240 a_103168_18941# vcm 0.09044f
-C241 rst v2 0.13506f
-C242 VDPWR a_101480_38927# 2.72074f
-C243 VDPWR v2 2.05756f
-C244 dsrc5 bn5 0.03102f
-C245 v1 vl 1.10062f
-C246 dsrc3 dsrc1 0.14865f
-C247 bn0 ui_in[1] 0.13668f
-C248 a_103168_25162# VDPWR 0.01952f
-C249 rst_n clk 0.01042f
-C250 a_101480_22024# vcm 0.39121f
-C251 dsrc2 dsrc6 0.11264f
-C252 a_103168_3980# vcm 0.25231f
-C253 ua[2] VDPWR 1.58511f
-C254 ui_in[1] idac 0.03399f
-C255 ua[3] a_51480_4359# 0.02224f
-C256 a_51768_4359# v2 0.18459f
-C257 a_42968_4359# a_42680_4359# 0.38915f
-C258 ui_in[0] rst 0.13015f
-C259 rst v1 1.18926f
-C260 VDPWR ui_in[0] 0.28412f
-C261 ua[0] VDPWR 1.67285f
-C262 vbr ua[3] 19.7767f
-C263 VDPWR v1 2.06566f
-C264 VDPWR uo_out[0] 0.09709f
-C265 uo_out[2] uo_out[3] 0.21801f
-C266 vl a_42680_4359# 0.4446f
-C267 vcm a_103168_37404# 0.15115f
-C268 ui_in[3] ui_in[2] 0.23202f
-C269 ua[3] a_60568_4359# 2.09131f
-C270 ui_in[6] bn5 0.12298f
-C271 VDPWR uio_oe[3] 0.09912f
-C272 uio_in[7] uio_in[6] 0.01021f
-C273 idac ui_in[5] 0.04628f
-C274 ua[3] a_8400_36000# 0.02002f
-C275 a_101480_13303# vl 0.59816f
-C276 a_9200_36000# a_8400_36000# 0.01974f
-C277 idac dsrc7 0.34696f
-C278 uio_out[2] uio_out[1] 0.21801f
-C279 uio_oe[0] uio_oe[1] 0.21801f
-C280 uio_out[4] uio_out[5] 0.21801f
-C281 VDPWR a_42680_4359# 2.9265f
-C282 ua[3] dsrc0 0.26093f
-C283 VDPWR dsrc1 0.30147f
-C284 bn0 idac 0.04302f
-C285 ui_in[1] ui_in[0] 0.23202f
-C286 VDPWR bn5 0.68149f
-C287 dsrcf dsrc6 0.08714f
-C288 bn6 idac 0.03322f
-C289 dsrc2 dsrc4 0.11002f
-C290 VDPWR a_103168_31283# 0.02046f
-C291 uo_out[2] uo_out[1] 0.21801f
-C292 a_101480_13303# VDPWR 3.90971f
-C293 VDPWR a_101480_28245# 3.02094f
-C294 vcm a_9600_27878# 0.02305f
-C295 a_6400_36000# ua[3] 0.0213f
-C296 ua[1] ua[3] 1.64747f
-C297 ua[3] a_101480_43248# 0.02014f
-C298 a_101480_22024# vl 0.1713f
-C299 a_103168_3980# vl 0.25224f
-C300 a_101968_43248# a_101480_43248# 0.39631f
-C301 VDPWR a_103168_18941# 0.01871f
-C302 ui_in[1] dsrc1 0.01739f
-C303 ui_in[6] ui_in[7] 0.23202f
-C304 dsrc2 dsrc5 0.115f
-C305 uo_out[4] VDPWR 0.10013f
-C306 bn0 ui_in[0] 0.55655f
-C307 dsrc2 dsrc3 3.62044f
-C308 uio_oe[6] uio_oe[5] 0.21801f
-C309 uo_out[7] uo_out[6] 0.21801f
-C310 ua[3] a_60280_4359# 0.02224f
-C311 ui_in[3] bn3 0.55655f
-C312 ua[1] a_51480_4359# 0.84138f
-C313 ui_in[0] idac 0.03399f
-C314 ua[3] dsrc6 28.2045f
-C315 VDPWR a_101480_22024# 3.02094f
-C316 VDPWR a_103168_3980# 0.01238f
-C317 a_103168_25162# v2 0.09093f
-C318 bn7 VDPWR 0.68492f
-C319 dsrc4 dsrcf 0.10368f
-C320 VDPWR ui_in[7] 0.24968f
-C321 uio_oe[4] uio_oe[3] 0.21801f
-C322 uio_out[3] uio_out[2] 0.21801f
-C323 a_101480_38927# v1 0.58044f
-C324 uio_in[4] uio_in[3] 0.01021f
-C325 v1 v2 28.2486f
-C326 bn5 ui_in[5] 0.52613f
-C327 ua[4] VGND 0.24564f
-C328 ua[5] VGND 0.24564f
-C329 ua[6] VGND 0.24564f
-C330 ua[7] VGND 0.24564f
-C331 VDPWR VGND 0.52406p
-C332 ena VGND 0.06193f
-C333 clk VGND 0.04819f
-C334 uio_in[0] VGND 0.04819f
-C335 uio_in[1] VGND 0.04839f
-C336 uio_in[2] VGND 0.04839f
-C337 uio_in[3] VGND 0.04839f
-C338 uio_in[4] VGND 0.04839f
-C339 uio_in[5] VGND 0.04839f
-C340 uio_in[6] VGND 0.04839f
-C341 uio_in[7] VGND 0.04819f
-C342 ua[0] VGND 6.60814f
-C343 ua[1] VGND 6.41776f
-C344 ua[2] VGND 6.45705f
-C345 ua[3] VGND 1.45768p
-C346 uo_out[0] VGND 1.7587f
-C347 uo_out[1] VGND 1.48808f
-C348 uo_out[2] VGND 1.48808f
-C349 uo_out[3] VGND 1.48739f
-C350 uo_out[4] VGND 1.48808f
-C351 uo_out[5] VGND 1.48808f
-C352 uo_out[6] VGND 1.48739f
-C353 uo_out[7] VGND 1.48808f
-C354 uio_out[0] VGND 1.49033f
-C355 uio_out[1] VGND 1.48963f
-C356 uio_out[2] VGND 1.49033f
-C357 uio_out[3] VGND 1.49033f
-C358 uio_out[4] VGND 1.48963f
-C359 uio_out[5] VGND 1.49033f
-C360 uio_out[6] VGND 1.49033f
-C361 uio_out[7] VGND 1.48963f
-C362 uio_oe[0] VGND 1.49033f
-C363 uio_oe[1] VGND 1.49033f
-C364 uio_oe[2] VGND 1.48963f
-C365 uio_oe[3] VGND 1.49033f
-C366 uio_oe[4] VGND 1.49033f
-C367 uio_oe[5] VGND 1.48963f
-C368 uio_oe[6] VGND 1.49033f
-C369 uio_oe[7] VGND 1.76695f
-C370 rst_n VGND 1.49193f
-C371 ui_in[0] VGND 1.84221f
-C372 ui_in[1] VGND 1.80348f
-C373 ui_in[2] VGND 1.8035f
-C374 ui_in[3] VGND 1.8035f
-C375 ui_in[4] VGND 1.80368f
-C376 ui_in[5] VGND 1.78296f
-C377 ui_in[6] VGND 1.7733f
-C378 ui_in[7] VGND 2.08345f
-C379 a_103168_3980# VGND 25.4255f
-C380 a_101480_13303# VGND 3.29909f
-C381 a_103168_18941# VGND 8.56707f
-C382 a_101480_22024# VGND 2.60242f
-C383 a_103168_25162# VGND 8.56626f
-C384 a_101480_28245# VGND 2.58977f
-C385 a_103168_31283# VGND 8.56531f
-C386 a_101480_34366# VGND 2.58977f
-C387 a_103168_37404# VGND 4.42716f
-C388 a_101480_38927# VGND 2.86239f
-C389 a_101968_43248# VGND 2.75178f
-C390 a_101480_43248# VGND 4.07418f
-C391 a_103144_48802# VGND 2.15859f
-C392 a_60568_4359# VGND 3.40462f
-C393 a_51768_4359# VGND 3.37899f
-C394 a_42968_4359# VGND 3.37899f
-C395 v1 VGND 0.10373p
-C396 v2 VGND 0.4857p
-C397 vl VGND 93.385f
-C398 a_60280_4359# VGND 2.19189f
-C399 a_51480_4359# VGND 2.19189f
-C400 a_42680_4359# VGND 2.19189f
-C401 a_9600_27878# VGND 0.58575f
-C402 a_9200_36000# VGND 0.59732f
-C403 vcm VGND 73.2187f
-C404 a_8400_36000# VGND 0.57734f
-C405 a_7600_27878# VGND 0.56958f
-C406 a_7200_36000# VGND 0.57253f
-C407 a_6800_27878# VGND 0.56958f
-C408 a_6400_36000# VGND 0.57253f
-C409 a_6000_27878# VGND 0.58575f
-C410 dsrc0 VGND 1.81412f
-C411 dsrc1 VGND 1.92544f
-C412 dsrc2 VGND 4.26838f
-C413 dsrc3 VGND 9.01242f
-C414 dsrc4 VGND 20.3462f
-C415 dsrc5 VGND 32.4495f
-C416 dsrc6 VGND 60.8045f
-C417 dsrc7 VGND 0.11883p
-C418 dsrcf VGND 0.12018p
-C419 vbr VGND 0.15269p
-C420 idac VGND 11.1957f
-C421 rst VGND 19.8668f
-C422 bn0 VGND 1.76831f
-C423 bn1 VGND 1.76827f
-C424 bn2 VGND 1.76827f
-C425 bn3 VGND 1.76827f
-C426 bn4 VGND 1.78527f
-C427 bn5 VGND 1.74017f
-C428 bn6 VGND 1.74017f
-C429 bn7 VGND 1.87602f
+X0 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X1 uio_out[0] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X2 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X3 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X4 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X5 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X6 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0.93616n ps=4.32584m w=10u l=10u
+X7 vbr idac VDPWR VDPWR pfet_03v3 ad=1.76p pd=8.88u as=1.76p ps=8.88u w=4u l=4u
+X8 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X9 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X10 a_35600_10400# a_36000_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X11 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X12 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X13 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X14 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X15 VDPWR ui_in[7] bn7 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X16 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X17 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X18 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X19 VGND vbr vbr VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X20 v2 vcm a_44768_14640# VGND nfet_03v3 ad=2.64p pd=12.88u as=1.56p ps=6.52u w=6u l=8u
+X21 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X22 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X23 ua[3] a_36000_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X24 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X25 a_58168_36666# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X26 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X27 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X28 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X29 a_44744_36058# rst VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X30 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X31 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X32 VDPWR a_57680_24364# a_57680_24364# VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=8u
+X33 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X34 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X35 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X36 idac idac VDPWR VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X37 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X38 idac ui_in[0] dsrc0 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X39 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X40 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X41 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X42 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X43 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X44 VGND vbr vbr VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X45 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X46 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X47 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X48 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X49 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=2u
+X50 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X51 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X52 uo_out[2] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X53 a_36800_10400# VDPWR VGND ppolyf_u_1k r_width=1u r_length=40u
+X54 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X55 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X56 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X57 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X58 v1 vcm a_59368_31362# VGND nfet_03v3 ad=1.54p pd=7.88u as=0.91p ps=4.02u w=3.5u l=8u
+X59 VGND ua[3] dsrc3 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X60 rst rst_n VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X61 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X62 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X63 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X64 idac ui_in[6] dsrc6 VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X65 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X66 vcm rst v1 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X67 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X68 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X69 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X70 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X71 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X72 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X73 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X74 VGND vcm VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X75 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X76 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X77 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X78 uio_oe[0] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X79 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X80 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X81 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X82 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X83 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X84 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X85 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X86 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X87 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X88 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X89 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X90 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X91 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X92 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X93 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X94 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X95 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X96 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X97 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X98 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X99 dsrc3 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X100 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X101 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X102 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X103 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X104 idac idac VDPWR VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=4u
+X105 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X106 VGND v2 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X107 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X108 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X109 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X110 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X111 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X112 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X113 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X114 VGND vbr vbr VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X115 uo_out[4] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X116 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X117 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X118 a_44768_14640# vl a_43080_23963# VGND nfet_03v3 ad=1.56p pd=6.52u as=2.64p ps=12.88u w=6u l=8u
+X119 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X120 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X121 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X122 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X123 bn1 ui_in[1] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X124 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X125 VDPWR a_51480_4359# a_51480_4359# VDPWR pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=2u
+X126 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X127 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X128 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X129 VGND ua[3] dsrc3 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X130 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X131 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X132 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=2u
+X133 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X134 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X135 uio_oe[1] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X136 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X137 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X138 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X139 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X140 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X141 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X142 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X143 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X144 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X145 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X146 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X147 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X148 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X149 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X150 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X151 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X152 VGND vl VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X153 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X154 dsrc1 bn1 VDPWR VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X155 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X156 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X157 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X158 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X159 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X160 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X161 idac ui_in[3] dsrc3 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X162 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X163 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X164 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X165 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X166 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X167 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X168 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X169 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X170 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X171 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X172 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X173 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X174 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X175 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X176 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X177 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X178 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X179 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X180 VDPWR a_34400_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X181 VGND ua[3] dsrc2 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X182 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X183 uio_oe[3] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X184 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X185 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X186 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X187 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X188 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X189 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X190 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X191 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X192 VGND ua[3] a_59368_31362# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X193 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X194 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X195 a_34800_10400# a_34400_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X196 dsrc2 bn2 VDPWR VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X197 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X198 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X199 dsrc2 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X200 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X201 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X202 VGND vcm VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X203 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X204 idac ui_in[4] dsrc4 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X205 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X206 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X207 VDPWR rst_n rst VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X208 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X209 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X210 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X211 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X212 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X213 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X214 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X215 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X216 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X217 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X218 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X219 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X220 a_58168_36666# ua[3] VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X221 VGND ua[3] dsrc3 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X222 uio_out[6] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X223 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X224 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X225 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X226 idac idac VDPWR VDPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=4u
+X227 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X228 VGND ua[3] dsrc2 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X229 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X230 uio_out[5] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X231 v2 v2 a_59368_15000# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=8u
+X232 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X233 dsrc3 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X234 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X235 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X236 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X237 VGND v2 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X238 a_59368_31362# v1 a_57680_32885# VGND nfet_03v3 ad=0.91p pd=4.02u as=1.54p ps=7.88u w=3.5u l=8u
+X239 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X240 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X241 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X242 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X243 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X244 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X245 uo_out[5] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X246 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X247 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X248 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X249 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X250 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X251 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X252 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X253 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X254 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X255 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X256 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X257 vcm a_44744_36058# v1 VDPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X258 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X259 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X260 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X261 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X262 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X263 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X264 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X265 VDPWR ui_in[1] bn1 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X266 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X267 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X268 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X269 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X270 v2 rst vcm VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X271 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X272 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X273 uio_out[7] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X274 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X275 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X276 VDPWR rst a_44744_36058# VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X277 VGND vcm VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X278 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X279 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X280 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X281 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X282 bn5 ui_in[5] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X283 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X284 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X285 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X286 uio_oe[6] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X287 VGND ua[3] dsrc3 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X288 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X289 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X290 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X291 uo_out[0] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X292 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X293 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X294 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X295 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X296 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X297 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X298 a_51768_4359# v2 a_51480_4359# VGND nfet_03v3 ad=2.08p pd=8.52u as=3.52p ps=16.88u w=8u l=1u
+X299 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X300 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X301 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X302 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X303 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X304 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X305 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X306 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X307 v1 a_57680_32885# VDPWR VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=8u
+X308 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X309 idac ui_in[7] dsrc7 VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X310 dsrc3 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X311 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X312 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X313 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X314 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X315 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X316 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X317 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X318 dsrc5 bn5 VDPWR VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X319 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X320 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X321 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X322 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X323 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X324 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X325 VDPWR idac idac VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X326 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X327 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X328 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X329 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X330 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X331 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X332 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X333 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X334 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X335 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X336 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X337 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X338 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X339 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X340 VDPWR idac idac VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X341 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X342 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X343 dsrc0 bn0 VDPWR VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X344 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X345 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X346 a_36800_10400# vcm VGND ppolyf_u_1k r_width=1u r_length=40u
+X347 ua[0] ua[0] a_60568_4359# VGND nfet_03v3 ad=3.52p pd=16.88u as=2.08p ps=8.52u w=8u l=1u
+X348 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X349 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X350 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X351 VGND ua[3] a_59368_31362# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X352 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X353 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X354 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X355 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X356 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X357 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X358 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X359 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X360 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X361 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X362 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X363 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X364 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X365 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X366 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X367 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X368 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X369 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X370 a_37600_10400# vcm VGND ppolyf_u_1k r_width=1u r_length=40u
+X371 a_59368_31362# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X372 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X373 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X374 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X375 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X376 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X377 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X378 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X379 v2 a_57680_18083# VDPWR VDPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=8u
+X380 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X381 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X382 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X383 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X384 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X385 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X386 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X387 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X388 uo_out[3] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X389 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X390 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X391 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X392 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X393 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X394 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X395 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X396 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X397 bn0 ui_in[0] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X398 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X399 VDPWR ui_in[2] bn2 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X400 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X401 ua[1] a_51480_4359# VDPWR VDPWR pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=2u
+X402 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X403 VGND vcm VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X404 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X405 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X406 a_59368_15000# v1 a_57680_18083# VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=8u
+X407 vl v2 a_44768_29401# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=8u
+X408 VGND vbr vbr VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X409 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X410 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X411 a_51768_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X412 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X413 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X414 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X415 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X416 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X417 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X418 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X419 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X420 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X421 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X422 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X423 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X424 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X425 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X426 bn3 ui_in[3] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X427 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X428 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X429 VDPWR ui_in[5] bn5 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X430 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X431 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X432 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X433 idac idac VDPWR VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X434 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X435 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X436 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X437 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X438 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X439 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X440 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X441 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X442 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X443 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X444 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X445 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X446 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X447 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X448 idac idac VDPWR VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X449 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X450 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X451 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X452 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X453 idac ui_in[1] dsrc1 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X454 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X455 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X456 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X457 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X458 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X459 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X460 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X461 dsrc3 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X462 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X463 VGND v1 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X464 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X465 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X466 uio_out[3] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X467 dsrc3 bn3 VDPWR VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X468 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X469 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X470 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X471 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X472 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X473 VDPWR a_42680_4359# a_42680_4359# VDPWR pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=2u
+X474 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X475 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X476 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X477 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X478 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=2u
+X479 VGND ua[3] a_59368_31362# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X480 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X481 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X482 VDPWR a_57680_32885# a_57680_32885# VDPWR pfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=8u
+X483 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X484 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X485 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X486 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X487 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X488 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X489 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X490 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X491 uo_out[6] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X492 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X493 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X494 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X495 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X496 a_34800_10400# a_35200_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X497 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=2u
+X498 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X499 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X500 a_44768_29401# vcm a_43080_32484# VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=8u
+X501 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X502 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X503 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X504 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X505 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X506 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X507 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X508 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X509 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X510 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X511 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X512 VGND ua[3] a_51768_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X513 vcm rst vl VGND nfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.5u
+X514 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X515 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X516 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X517 VGND v2 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X518 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X519 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X520 uio_out[4] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X521 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X522 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X523 v1 v1 a_59368_21281# VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=8u
+X524 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X525 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X526 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X527 a_35600_10400# a_35200_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X528 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X529 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X530 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X531 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X532 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X533 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X534 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X535 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X536 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X537 a_59368_31362# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X538 bn6 ui_in[6] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X539 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X540 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X541 uio_oe[7] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X542 ua[2] ua[2] a_42968_4359# VGND nfet_03v3 ad=3.52p pd=16.88u as=2.08p ps=8.52u w=8u l=1u
+X543 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X544 uo_out[1] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X545 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X546 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X547 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X548 VGND vcm VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X549 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X550 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X551 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X552 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X553 VGND v2 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X554 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X555 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X556 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X557 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X558 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X559 VDPWR ui_in[0] bn0 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X560 VDPWR idac idac VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X561 VGND v2 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X562 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X563 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X564 dsrc0 ua[3] VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X565 uo_out[7] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X566 VDPWR a_57680_18083# a_57680_18083# VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=8u
+X567 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X568 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X569 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X570 vl a_43080_32484# VDPWR VDPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=8u
+X571 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X572 VDPWR a_60280_4359# a_60280_4359# VDPWR pfet_03v3 ad=5.2p pd=20.52u as=8.8p ps=40.88u w=20u l=2u
+X573 bn4 ui_in[4] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X574 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X575 a_59368_31362# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X576 v1 vcm a_58168_36666# VGND nfet_03v3 ad=7.04p pd=32.88u as=4.16p ps=16.52u w=16u l=2u
+X577 dsrc6 bn6 VDPWR VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X578 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X579 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=2.2p ps=10.88u w=5u l=2u
+X580 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X581 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X582 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X583 VGND vbr vbr VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X584 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X585 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X586 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X587 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X588 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X589 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X590 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X591 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X592 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X593 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X594 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X595 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X596 ua[0] a_60280_4359# VDPWR VDPWR pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=2u
+X597 a_58168_36666# v1 a_57680_36666# VGND nfet_03v3 ad=4.16p pd=16.52u as=7.04p ps=32.88u w=16u l=2u
+X598 VDPWR ui_in[3] bn3 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X599 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X600 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X601 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X602 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X603 idac idac VDPWR VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X604 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X605 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X606 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X607 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X608 v1 a_57680_36666# VDPWR VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X609 uio_oe[4] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X610 VGND v2 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X611 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X612 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X613 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X614 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X615 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X616 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X617 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X618 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X619 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X620 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X621 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X622 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X623 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X624 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X625 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X626 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X627 uio_out[1] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X628 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X629 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X630 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X631 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X632 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X633 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X634 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X635 dsrc1 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X636 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X637 VGND vl VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X638 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X639 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X640 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X641 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X642 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X643 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X644 VGND vbr vbr VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X645 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X646 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X647 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X648 VGND v2 VGND VGND nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=10u
+X649 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X650 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X651 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X652 v2 a_43080_23963# VDPWR VDPWR pfet_03v3 ad=5.28p pd=24.88u as=3.12p ps=12.52u w=12u l=8u
+X653 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X654 VGND ua[3] dsrc1 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X655 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X656 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X657 VDPWR a_43080_32484# a_43080_32484# VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.76p ps=8.88u w=4u l=8u
+X658 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X659 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X660 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X661 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X662 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X663 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X664 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X665 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X666 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X667 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X668 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X669 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X670 a_42968_4359# vl a_42680_4359# VGND nfet_03v3 ad=2.08p pd=8.52u as=3.52p ps=16.88u w=8u l=1u
+X671 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X672 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X673 VGND ua[3] a_58168_36666# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X674 uio_out[2] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X675 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X676 v1 a_57680_24364# VDPWR VDPWR pfet_03v3 ad=1.76p pd=8.88u as=1.04p ps=4.52u w=4u l=8u
+X677 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X678 a_37600_10400# a_38000_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X679 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X680 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X681 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X682 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X683 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X684 VGND ua[3] a_44768_29401# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X685 bn7 ui_in[7] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X686 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=2.2p pd=10.88u as=1.3p ps=5.52u w=5u l=2u
+X687 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X688 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X689 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X690 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X691 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X692 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X693 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X694 VGND vbr vbr VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X695 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X696 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X697 uio_oe[5] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X698 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X699 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X700 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X701 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X702 VGND ua[3] a_60568_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X703 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X704 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X705 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X706 VDPWR idac idac VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X707 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X708 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X709 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X710 VGND a_38000_2278# VGND ppolyf_u_1k r_width=1u r_length=40u
+X711 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X712 a_59368_21281# v2 a_57680_24364# VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=8u
+X713 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X714 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X715 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X716 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X717 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X718 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X719 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X720 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X721 idac ui_in[2] dsrc2 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=0.5u
+X722 a_59368_15000# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X723 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X724 vcm a_44744_36058# vl VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X725 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X726 dsrc7 bn7 VDPWR VGND nfet_03v3 ad=0.52p pd=2.52u as=0.88p ps=4.88u w=2u l=0.5u
+X727 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X728 ua[1] ua[1] a_51768_4359# VGND nfet_03v3 ad=3.52p pd=16.88u as=2.08p ps=8.52u w=8u l=1u
+X729 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X730 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X731 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X732 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X733 bn2 ui_in[2] VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X734 dsrc4 bn4 VDPWR VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=0.5u
+X735 VDPWR ui_in[4] bn4 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X736 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X737 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X738 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X739 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X740 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X741 a_59368_31362# ua[3] VGND VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X742 dsrc2 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X743 VDPWR a_43080_23963# a_43080_23963# VDPWR pfet_03v3 ad=3.12p pd=12.52u as=5.28p ps=24.88u w=12u l=8u
+X744 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X745 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X746 idac ui_in[5] dsrc5 VGND nfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X747 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X748 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X749 VGND vbr vbr VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X750 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X751 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X752 uio_oe[2] VDPWR VGND VGND nfet_03v3 ad=0.22p pd=1.88u as=0.22p ps=1.88u w=0.5u l=0.28u
+X753 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X754 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X755 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X756 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X757 a_44768_14640# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X758 VDPWR idac idac VDPWR pfet_03v3 ad=1.04p pd=4.52u as=1.04p ps=4.52u w=4u l=4u
+X759 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X760 VGND ua[3] a_44768_14640# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X761 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X762 a_60568_4359# v1 a_60280_4359# VGND nfet_03v3 ad=2.08p pd=8.52u as=3.52p ps=16.88u w=8u l=1u
+X763 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X764 dsrcf VDPWR idac VGND nfet_03v3 ad=0.88p pd=4.88u as=0.88p ps=4.88u w=2u l=0.5u
+X765 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X766 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X767 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X768 a_44768_29401# ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X769 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X770 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X771 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X772 v2 a_44744_36058# vcm VDPWR pfet_03v3 ad=0.88p pd=4.88u as=0.52p ps=2.52u w=2u l=0.5u
+X773 vbr vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X774 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X775 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X776 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X777 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X778 a_60568_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X779 VDPWR a_57680_36666# a_57680_36666# VDPWR pfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X780 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X781 dsrc5 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X782 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X783 ua[2] a_42680_4359# VDPWR VDPWR pfet_03v3 ad=8.8p pd=40.88u as=5.2p ps=20.52u w=20u l=2u
+X784 VGND ua[3] ua[3] VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X785 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X786 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X787 VGND ua[3] a_42968_4359# VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X788 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X789 VGND ua[3] dsrc5 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X790 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X791 VDPWR ui_in[6] bn6 VDPWR pfet_03v3 ad=0.44p pd=2.88u as=0.44p ps=2.88u w=1u l=0.28u
+X792 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X793 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X794 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X795 a_42968_4359# ua[3] VGND VGND nfet_03v3 ad=1.3p pd=5.52u as=1.3p ps=5.52u w=5u l=2u
+X796 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X797 VGND vbr a_59368_15000# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X798 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X799 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X800 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X801 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X802 VGND vbr a_59368_21281# VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X803 dsrc6 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X804 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X805 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X806 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X807 VGND ua[3] dsrc6 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X808 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X809 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X810 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X811 dsrc4 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X812 VGND ua[3] dsrc4 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X813 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X814 VGND ua[3] dsrcf VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X815 a_59368_21281# vbr VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X816 VGND v2 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+X817 dsrc7 ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X818 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X819 VGND ua[3] dsrc7 VGND nfet_03v3 ad=0.44p pd=2.88u as=0.26p ps=1.52u w=1u l=8u
+X820 dsrcf ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.26p ps=1.52u w=1u l=8u
+X821 ua[3] ua[3] VGND VGND nfet_03v3 ad=0.26p pd=1.52u as=0.44p ps=2.88u w=1u l=8u
+X822 VGND v1 VGND VGND nfet_03v3 ad=2.6p pd=10.52u as=0 ps=0 w=10u l=10u
+C0 ui_in[7] bn6 0.12298f
+C1 VDPWR uio_oe[5] 0.09912f
+C2 ui_in[7] idac 0.04628f
+C3 uio_oe[4] uio_oe[5] 0.21801f
+C4 uio_oe[0] uio_out[7] 0.21801f
+C5 dsrc2 dsrc0 0.021f
+C6 a_59368_21281# v2 0.09044f
+C7 ua[1] a_51480_4359# 0.84138f
+C8 dsrc4 dsrc1 0.04921f
+C9 a_43080_32484# vcm 0.40331f
+C10 VDPWR dsrc1 0.30147f
+C11 ua[3] dsrc2 1.2798f
+C12 bn5 VDPWR 0.68149f
+C13 VDPWR v2 2.52228f
+C14 vbr dsrcf 0.29593f
+C15 a_51768_4359# VDPWR 0.04614f
+C16 a_42680_4359# VDPWR 2.9265f
+C17 ui_in[3] bn2 0.13668f
+C18 bn5 ui_in[5] 0.52613f
+C19 dsrc5 bn5 0.03102f
+C20 ua[3] a_43080_32484# 0.02682f
+C21 vl a_44768_14640# 0.25274f
+C22 ua[0] VDPWR 1.67285f
+C23 dsrc3 dsrc1 0.14865f
+C24 vcm a_38000_2278# 0.02305f
+C25 vl rst 0.32857f
+C26 dsrc2 dsrc6 0.11264f
+C27 uo_out[6] VDPWR 0.10013f
+C28 ui_in[2] idac 0.03399f
+C29 ua[1] v2 0.08607f
+C30 vbr a_57680_24364# 0.02682f
+C31 rst a_44744_36058# 0.86064f
+C32 a_35200_2278# a_34400_2278# 0.01974f
+C33 VDPWR a_60280_4359# 2.9265f
+C34 ua[1] a_51768_4359# 0.58041f
+C35 ua[3] dsrcf 76.6077f
+C36 bn7 VDPWR 0.69115f
+C37 clk ena 0.01021f
+C38 vbr a_57680_18083# 0.15988f
+C39 uo_out[4] uo_out[5] 0.21801f
+C40 ui_in[4] ui_in[3] 0.23202f
+C41 a_44768_29401# v2 0.09044f
+C42 a_37600_10400# a_36800_10400# 0.01974f
+C43 bn6 ui_in[6] 0.52613f
+C44 idac ui_in[6] 0.04628f
+C45 uio_out[0] VDPWR 0.09912f
+C46 idac dsrc7 0.34696f
+C47 uio_out[4] uio_out[3] 0.21801f
+C48 vcm a_59368_31362# 0.15115f
+C49 uio_oe[2] uio_oe[3] 0.21801f
+C50 ui_in[0] dsrc0 0.01739f
+C51 uio_out[6] uio_out[7] 0.21801f
+C52 bn0 idac 0.04302f
+C53 rst v2 0.1346f
+C54 ui_in[2] ui_in[1] 0.23202f
+C55 bn6 idac 0.03322f
+C56 uio_oe[1] VDPWR 0.09912f
+C57 dsrcf dsrc6 0.08714f
+C58 dsrc2 dsrc4 0.11002f
+C59 uo_out[4] uo_out[3] 0.21801f
+C60 v1 a_57680_24364# 0.31525f
+C61 dsrc2 VDPWR 0.56658f
+C62 v1 a_57680_18083# 0.39121f
+C63 ua[3] a_59368_31362# 2.19298f
+C64 v1 a_59368_31362# 0.15241f
+C65 rst_n ui_in[0] 0.20789f
+C66 VDPWR a_34400_2278# 0.08538f
+C67 bn7 ui_in[7] 0.52613f
+C68 vbr vcm 1.30796f
+C69 dsrc2 dsrc5 0.115f
+C70 a_43080_32484# VDPWR 3.02738f
+C71 bn0 ui_in[1] 0.13668f
+C72 dsrc2 dsrc3 3.62044f
+C73 vcm a_36800_10400# 0.02509f
+C74 VDPWR uio_oe[7] 0.09933f
+C75 uio_out[1] uio_out[0] 0.21801f
+C76 ui_in[4] bn3 0.13668f
+C77 ui_in[1] idac 0.03399f
+C78 vcm a_43080_23963# 0.10076f
+C79 ui_in[3] bn3 0.55655f
+C80 dsrc4 dsrcf 0.10368f
+C81 ua[3] vbr 4.57889f
+C82 vbr v1 2.36719f
+C83 uio_oe[6] uio_oe[5] 0.21801f
+C84 uio_out[5] uio_out[4] 0.21801f
+C85 VDPWR dsrcf 0.49759f
+C86 uio_in[6] uio_in[5] 0.01021f
+C87 uio_oe[0] VDPWR 0.09912f
+C88 bn5 ui_in[6] 0.12298f
+C89 ua[3] a_36800_10400# 0.02002f
+C90 ua[3] a_43080_23963# 0.17288f
+C91 ua[3] vcm 4.75021f
+C92 uio_in[3] uio_in[2] 0.01021f
+C93 vcm v1 5.77911f
+C94 dsrc5 dsrcf 0.09519f
+C95 idac dsrc1 0.27768f
+C96 ua[2] vl 0.08607f
+C97 vl a_44744_36058# 0.09596f
+C98 VDPWR bn2 0.66455f
+C99 idac bn5 0.03322f
+C100 ua[3] dsrc0 0.26093f
+C101 dsrc3 dsrcf 0.10368f
+C102 vbr dsrc6 0.17403f
+C103 uio_out[6] uio_out[5] 0.21801f
+C104 ua[3] a_34800_10400# 0.0213f
+C105 vcm a_57680_32885# 0.15042f
+C106 VDPWR a_57680_24364# 3.02094f
+C107 ui_in[0] VDPWR 0.28412f
+C108 ua[3] v1 7.87423f
+C109 vcm a_57680_36666# 0.16976f
+C110 uo_out[1] VDPWR 0.10013f
+C111 uo_out[4] VDPWR 0.10013f
+C112 VDPWR a_57680_18083# 3.02094f
+C113 a_59368_31362# VDPWR 0.01553f
+C114 v2 a_59368_15000# 0.09116f
+C115 a_51480_4359# v2 0.4446f
+C116 vl v2 14.0192f
+C117 bn7 dsrc7 0.03102f
+C118 ui_in[4] dsrc4 0.01739f
+C119 ua[3] a_57680_32885# 0.15983f
+C120 a_51480_4359# a_51768_4359# 0.38915f
+C121 v1 a_57680_32885# 0.58044f
+C122 ui_in[1] dsrc1 0.01739f
+C123 uio_out[7] VDPWR 0.09912f
+C124 uio_out[4] VDPWR 0.09912f
+C125 bn4 ui_in[4] 0.55655f
+C126 dsrc2 ui_in[2] 0.01739f
+C127 ui_in[4] VDPWR 0.28346f
+C128 vl a_42680_4359# 0.4446f
+C129 v1 a_57680_36666# 0.85568f
+C130 a_44744_36058# v2 0.09576f
+C131 ua[3] a_57680_36666# 0.02014f
+C132 ui_in[3] VDPWR 0.28346f
+C133 bn7 idac 0.0332f
+C134 vbr a_59368_21281# 4.67188f
+C135 ua[2] a_42680_4359# 0.84138f
+C136 ua[3] dsrc6 28.2045f
+C137 ui_in[4] ui_in[5] 0.23222f
+C138 vbr dsrc4 0.05244f
+C139 uio_in[3] uio_in[4] 0.01021f
+C140 vl a_42968_4359# 0.18459f
+C141 uio_out[2] uio_out[3] 0.21801f
+C142 vbr VDPWR 1.19056f
+C143 uo_out[5] VDPWR 0.10031f
+C144 uio_out[3] VDPWR 0.09912f
+C145 ua[2] a_42968_4359# 0.5802f
+C146 uo_out[7] VDPWR 0.10126f
+C147 uio_out[6] VDPWR 0.09912f
+C148 dsrc2 dsrc7 0.11177f
+C149 ui_in[3] dsrc3 0.01739f
+C150 VDPWR a_43080_23963# 3.90971f
+C151 vbr dsrc5 0.11324f
+C152 vcm VDPWR 1.76195f
+C153 uio_oe[1] uio_oe[2] 0.21801f
+C154 a_51768_4359# v2 0.18459f
+C155 dsrc2 idac 0.27765f
+C156 vbr dsrc3 0.12671f
+C157 VDPWR dsrc0 0.30198f
+C158 rst ui_in[0] 0.13015f
+C159 v1 a_59368_21281# 0.09093f
+C160 VDPWR a_34800_10400# 0.02465f
+C161 uo_out[3] VDPWR 0.10013f
+C162 ua[3] dsrc4 6.70266f
+C163 v1 VDPWR 2.34696f
+C164 ua[3] VDPWR 9.35745f
+C165 ui_in[2] bn2 0.55655f
+C166 a_42680_4359# a_42968_4359# 0.38915f
+C167 uio_oe[6] uio_oe[7] 0.21801f
+C168 VDPWR bn3 0.66455f
+C169 rst_n VDPWR 0.18939f
+C170 dsrcf dsrc7 22.4305f
+C171 VDPWR a_57680_32885# 2.72074f
+C172 ua[3] dsrc5 14.2002f
+C173 uio_in[0] uio_in[1] 0.01021f
+C174 uio_out[5] VDPWR 0.09912f
+C175 VDPWR a_57680_36666# 2.55204f
+C176 dsrc4 dsrc6 0.10517f
+C177 VDPWR a_35200_2278# 0.08001f
+C178 idac dsrcf 0.35179f
+C179 ua[3] dsrc3 3.0748f
+C180 vbr rst 3.8272f
+C181 VDPWR dsrc6 0.54148f
+C182 uio_in[5] uio_in[4] 0.01021f
+C183 a_44768_29401# vcm 0.09044f
+C184 vl a_43080_32484# 0.1815f
+C185 ua[1] ua[3] 1.64747f
+C186 ua[0] a_60280_4359# 0.84138f
+C187 dsrc3 bn3 0.01743f
+C188 ua[0] a_60568_4359# 0.70327f
+C189 VDPWR bn1 0.66455f
+C190 vcm a_44768_14640# 0.25328f
+C191 a_35600_10400# a_34800_10400# 0.01974f
+C192 vcm rst 0.45459f
+C193 ui_in[2] ui_in[3] 0.23202f
+C194 idac bn2 0.04302f
+C195 dsrc5 dsrc6 22.1324f
+C196 dsrc2 dsrc1 1.11382f
+C197 ua[3] a_35600_10400# 0.04128f
+C198 rst dsrc0 0.04926f
+C199 ua[3] a_44768_29401# 4.67188f
+C200 a_60568_4359# a_60280_4359# 0.38915f
+C201 dsrc3 dsrc6 0.10517f
+C202 bn0 ui_in[0] 0.55655f
+C203 ua[3] a_44768_14640# 14.1407f
+C204 vcm a_58168_36666# 0.50417f
+C205 a_36000_2278# a_35200_2278# 0.01974f
+C206 idac ui_in[0] 0.03399f
+C207 VDPWR a_59368_21281# 0.01908f
+C208 v1 rst 0.80051f
+C209 ua[3] rst 0.07177f
+C210 a_43080_32484# v2 0.15273f
+C211 bn4 dsrc4 0.01739f
+C212 dsrc4 VDPWR 0.56455f
+C213 uio_out[2] VDPWR 0.09912f
+C214 rst_n rst 0.11711f
+C215 bn4 VDPWR 0.66515f
+C216 rst_n clk 0.01042f
+C217 VDPWR uio_oe[4] 0.09912f
+C218 ua[3] a_58168_36666# 1.21945f
+C219 v1 a_58168_36666# 0.86568f
+C220 ui_in[4] idac 0.03415f
+C221 vbr dsrc7 0.29561f
+C222 bn4 ui_in[5] 0.1165f
+C223 ui_in[3] idac 0.03399f
+C224 VDPWR ui_in[5] 0.28348f
+C225 dsrc5 dsrc4 21.083f
+C226 uo_out[0] uo_out[1] 0.21801f
+C227 dsrc5 VDPWR 0.47499f
+C228 a_58168_36666# a_57680_32885# 0.01227f
+C229 dsrc4 dsrc3 9.21886f
+C230 ui_in[1] ui_in[0] 0.23202f
+C231 vbr idac 0.20477f
+C232 uo_out[2] uo_out[1] 0.21801f
+C233 a_58168_36666# a_57680_36666# 0.39631f
+C234 dsrc3 VDPWR 0.89553f
+C235 dsrc5 ui_in[5] 0.03102f
+C236 ua[1] VDPWR 1.58605f
+C237 VDPWR a_36000_2278# 0.10038f
+C238 uio_out[2] uio_out[1] 0.21801f
+C239 bn0 dsrc0 0.01755f
+C240 dsrc5 dsrc3 0.10753f
+C241 vbr a_59368_15000# 4.67188f
+C242 uio_out[1] VDPWR 0.09912f
+C243 idac dsrc0 0.27772f
+C244 ui_in[7] VDPWR 0.25127f
+C245 ua[3] dsrc7 56.2523f
+C246 v2 a_57680_24364# 0.39121f
+C247 vl vbr 0.60292f
+C248 a_44768_29401# VDPWR 0.02032f
+C249 ui_in[2] bn1 0.13668f
+C250 v2 a_57680_18083# 0.31525f
+C251 a_44768_14640# VDPWR 0.01238f
+C252 uo_out[0] uio_in[7] 0.01042f
+C253 rst VDPWR 1.19873f
+C254 vl a_43080_23963# 0.59816f
+C255 vl vcm 11.2381f
+C256 idac bn3 0.04302f
+C257 ui_in[6] dsrc6 0.03102f
+C258 vcm a_44744_36058# 0.18138f
+C259 dsrc7 dsrc6 22.0011f
+C260 uio_in[6] uio_in[7] 0.01021f
+C261 v1 a_59368_15000# 0.09057f
+C262 ua[3] a_51480_4359# 0.02224f
+C263 bn6 dsrc6 0.03102f
+C264 uio_oe[0] uio_oe[1] 0.21801f
+C265 vbr v2 1.89368f
+C266 ua[3] vl 1.6817f
+C267 vl v1 0.91603f
+C268 idac dsrc6 0.34743f
+C269 uo_out[3] uo_out[2] 0.21801f
+C270 dsrc2 dsrcf 0.17231f
+C271 ui_in[2] VDPWR 0.28346f
+C272 idac bn1 0.04302f
+C273 ua[3] ua[2] 1.66415f
+C274 v1 a_44744_36058# 0.03102f
+C275 v2 a_43080_23963# 0.49427f
+C276 vcm v2 6.24152f
+C277 dsrc1 dsrc0 0.33997f
+C278 dsrc2 bn2 0.01744f
+C279 uio_in[0] ui_in[7] 0.01042f
+C280 uo_out[5] uo_out[6] 0.21801f
+C281 dsrc4 dsrc7 0.10397f
+C282 VDPWR ui_in[6] 0.28348f
+C283 uo_out[7] uo_out[6] 0.21801f
+C284 ua[3] dsrc1 0.42444f
+C285 VDPWR dsrc7 0.67481f
+C286 VDPWR uio_oe[3] 0.09912f
+C287 ua[3] v2 1.67331f
+C288 v1 v2 16.8633f
+C289 uio_oe[3] uio_oe[4] 0.21801f
+C290 bn0 VDPWR 0.66455f
+C291 ui_in[1] bn1 0.55655f
+C292 ui_in[6] ui_in[5] 0.23202f
+C293 dsrc4 idac 0.27858f
+C294 uio_oe[6] VDPWR 0.09912f
+C295 ua[3] a_51768_4359# 2.32573f
+C296 ua[3] a_42680_4359# 0.02224f
+C297 bn6 VDPWR 0.68149f
+C298 bn4 idac 0.04779f
+C299 idac VDPWR 31.40136f
+C300 uio_oe[2] VDPWR 0.09912f
+C301 dsrc5 dsrc7 0.09578f
+C302 uio_in[2] uio_in[1] 0.01021f
+C303 ua[3] ua[0] 0.53535f
+C304 idac ui_in[5] 0.04628f
+C305 ua[0] v1 0.08607f
+C306 ua[3] a_42968_4359# 2.32573f
+C307 dsrc3 dsrc7 0.10397f
+C308 uo_out[7] uio_out[0] 0.21801f
+C309 dsrc5 idac 0.34749f
+C310 dsrc1 bn1 0.01752f
+C311 VDPWR a_59368_15000# 0.01643f
+C312 a_51480_4359# VDPWR 3.49269f
+C313 idac dsrc3 0.28067f
+C314 uo_out[0] VDPWR 0.09709f
+C315 vl VDPWR 1.16996f
+C316 ua[3] a_60280_4359# 0.02224f
+C317 v1 a_60280_4359# 0.4446f
+C318 ua[3] a_60568_4359# 2.09131f
+C319 a_60568_4359# v1 0.18459f
+C320 ui_in[7] ui_in[6] 0.23202f
+C321 ui_in[7] dsrc7 0.03102f
+C322 ui_in[1] VDPWR 0.28346f
+C323 ua[2] VDPWR 1.58511f
+C324 a_44744_36058# VDPWR 1.15094f
+C325 uo_out[2] VDPWR 0.10013f
+C326 ua[4] VGND 0.24564f
+C327 ua[5] VGND 0.24564f
+C328 ua[6] VGND 0.24564f
+C329 ua[7] VGND 0.24564f
+C330 ena VGND 0.05643f
+C331 clk VGND 0.04819f
+C332 uio_in[0] VGND 0.04819f
+C333 uio_in[1] VGND 0.04839f
+C334 uio_in[2] VGND 0.04839f
+C335 uio_in[3] VGND 0.04839f
+C336 uio_in[4] VGND 0.04839f
+C337 uio_in[5] VGND 0.04839f
+C338 uio_in[6] VGND 0.04839f
+C339 uio_in[7] VGND 0.04819f
+C340 ua[0] VGND 6.60814f
+C341 ua[1] VGND 6.76052f
+C342 ua[2] VGND 6.45705f
+C343 ua[3] VGND 1.45463p
+C344 uo_out[0] VGND 1.7587f
+C345 uo_out[1] VGND 1.48808f
+C346 uo_out[2] VGND 1.48808f
+C347 uo_out[3] VGND 1.48739f
+C348 uo_out[4] VGND 1.48808f
+C349 uo_out[5] VGND 1.48808f
+C350 uo_out[6] VGND 1.48739f
+C351 uo_out[7] VGND 1.48808f
+C352 uio_out[0] VGND 1.49033f
+C353 uio_out[1] VGND 1.48963f
+C354 uio_out[2] VGND 1.49033f
+C355 uio_out[3] VGND 1.49033f
+C356 uio_out[4] VGND 1.48963f
+C357 uio_out[5] VGND 1.49033f
+C358 uio_out[6] VGND 1.49033f
+C359 uio_out[7] VGND 1.48963f
+C360 uio_oe[0] VGND 1.49033f
+C361 uio_oe[1] VGND 1.49033f
+C362 uio_oe[2] VGND 1.48963f
+C363 uio_oe[3] VGND 1.49033f
+C364 uio_oe[4] VGND 1.49033f
+C365 uio_oe[5] VGND 1.48963f
+C366 uio_oe[6] VGND 1.49033f
+C367 uio_oe[7] VGND 1.76695f
+C368 VDPWR VGND 0.48414p
+C369 rst_n VGND 1.49193f
+C370 ui_in[0] VGND 1.84221f
+C371 ui_in[1] VGND 1.80348f
+C372 ui_in[2] VGND 1.8035f
+C373 ui_in[3] VGND 1.8035f
+C374 ui_in[4] VGND 1.80368f
+C375 ui_in[5] VGND 1.78296f
+C376 ui_in[6] VGND 1.7733f
+C377 ui_in[7] VGND 2.116f
+C378 a_60568_4359# VGND 3.40462f
+C379 a_51768_4359# VGND 4.05915f
+C380 a_42968_4359# VGND 3.37899f
+C381 a_60280_4359# VGND 2.19189f
+C382 a_51480_4359# VGND 2.98472f
+C383 a_42680_4359# VGND 2.19189f
+C384 a_38000_2278# VGND 0.58575f
+C385 a_37600_10400# VGND 0.59732f
+C386 a_36800_10400# VGND 0.57734f
+C387 a_36000_2278# VGND 0.56958f
+C388 a_35600_10400# VGND 0.57253f
+C389 a_35200_2278# VGND 0.56958f
+C390 a_34800_10400# VGND 0.57253f
+C391 a_34400_2278# VGND 0.58575f
+C392 a_59368_15000# VGND 8.57191f
+C393 a_57680_18083# VGND 2.60918f
+C394 a_59368_21281# VGND 8.56676f
+C395 a_44768_14640# VGND 25.4244f
+C396 a_57680_24364# VGND 2.75547f
+C397 a_43080_23963# VGND 3.27547f
+C398 a_44768_29401# VGND 8.56531f
+C399 a_59368_31362# VGND 4.43435f
+C400 a_43080_32484# VGND 2.73403f
+C401 a_57680_32885# VGND 2.70775f
+C402 v2 VGND 0.46896p
+C403 a_58168_36666# VGND 2.74849f
+C404 vl VGND 71.4108f
+C405 a_44744_36058# VGND 2.1582f
+C406 v1 VGND 89.2215f
+C407 vcm VGND 63.3175f
+C408 a_57680_36666# VGND 4.10998f
+C409 dsrc0 VGND 1.81412f
+C410 dsrc1 VGND 1.92544f
+C411 dsrc2 VGND 4.38402f
+C412 dsrc3 VGND 9.04774f
+C413 dsrc4 VGND 20.3815f
+C414 dsrc5 VGND 32.5442f
+C415 dsrc6 VGND 60.9585f
+C416 dsrc7 VGND 0.11912p
+C417 dsrcf VGND 0.12105p
+C418 vbr VGND 0.15595p
+C419 idac VGND 11.2814f
+C420 rst VGND 20.5115f
+C421 bn0 VGND 1.76831f
+C422 bn1 VGND 1.76827f
+C423 bn2 VGND 1.76827f
+C424 bn3 VGND 1.76827f
+C425 bn4 VGND 1.78527f
+C426 bn5 VGND 1.74017f
+C427 bn6 VGND 1.74017f
+C428 bn7 VGND 1.92715f
 .ends
