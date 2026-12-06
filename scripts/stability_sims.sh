@@ -46,9 +46,9 @@ noreset)
 excursion)
   W="$(cat sim/stim/walk_0_255_then_128.txt)"
   for ct in "typical 27" "ss -40" "ff 85"; do set -- $ct
-    $S run $O --corner $1 --temp=$2 --code 128 --codesched "2m:0,4m:255,6m:128" --tstop 11m --tsettle 7m \
+    $S run $O --corner $1 --temp=$2 --code 128 --codesched "2m:0,4m:255,6m:128" --tstop 11m --tsettle 7e-3 \
        --tag ${TAG}exc_$1_$2 --summary "$E/${TAG}_exc_0_255_128_$1_$2.json"
-    $S run $O --corner $1 --temp=$2 --code 128 --codesched "$W" --tstop 17m --tsettle 13m \
+    $S run $O --corner $1 --temp=$2 --code 128 --codesched "$W" --tstop 17m --tsettle 13e-3 \
        --tag ${TAG}walk_$1_$2 --summary "$E/${TAG}_walk_$1_$2.json"
   done ;;
 mismatch)
@@ -72,12 +72,26 @@ PYEOF
        --summary "$E/${TAG}_mm_trim_${c}_${t}.json"
   done < "$E/${TAG}_mm_trim_jobs.txt" ;;
 persist)
-  $S run $O --code 128 --tstop 40m --tsettle 1m --keep --tag ${TAG}persist40 --summary "$E/${TAG}_persist40.json"
+  $S run $O --code 128 --tstop 40m --tsettle 1e-3 --keep --tag ${TAG}persist40 --summary "$E/${TAG}_persist40.json"
   $S run $O --code 128 --tstop 8m --keep --tag ${TAG}ref8 --summary "$E/${TAG}_kick_ref.json"
   $S run $O --code 128 --tstop 8m --keep --kick 1e-9 --tkick 4e-3 --tag ${TAG}kick8 --summary "$E/${TAG}_kick.json"
   $S run $O --code "${PERIODIC_CODE:-200}" --tstop 8m --keep --tag ${TAG}pref8 --summary "$E/${TAG}_pkick_ref.json"
   $S run $O --code "${PERIODIC_CODE:-200}" --tstop 8m --keep --kick 1e-9 --tkick 4e-3 --tag ${TAG}pkick8 \
-     --summary "$E/${TAG}_pkick.json" ;;
+     --summary "$E/${TAG}_pkick.json"
+  # V1 difference between each kicked run and its reference (same time grid)
+  "$PY" - "$ROOT/sim/runs" "$TAG" "${PERIODIC_CODE:-200}" > "$E/${TAG}_kick_divergence.json" <<'PYEOF'
+import json, sys, numpy as np
+R, T, P = sys.argv[1:4]
+out = {}
+for name, ref, kick in (("code 128", "ref8", "kick8"), (f"code {P} (periodic control)", "pref8", "pkick8")):
+    a, b = np.load(f"{R}/{T}{ref}/out.npy"), np.load(f"{R}/{T}{kick}/out.npy")
+    n = min(len(a), len(b)); t = a[:n, 0]
+    d = np.abs((a[:n, 1] - a[:n, 4]) - (b[:n, 1] - b[:n, 4]))
+    w = t > 4.1e-3
+    out[name] = dict(max_dv1=float(d[w].max()), end_dv1=float(d[t > t[-1] - 0.5e-3].max()))
+print(json.dumps(out, indent=1))
+PYEOF
+  ;;
 dac)
   an "$PY" scripts/dac_mc.py --netlist "$NL" --seeds 1:64 --jobs "$J" --out "$E/${TAG}_dac_mc.json" ;;
 *)
