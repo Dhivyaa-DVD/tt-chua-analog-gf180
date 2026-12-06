@@ -33,19 +33,19 @@ double scroll.
 1. Connect `ua[0]` (V1) and `ua[1]` (V2) to an oscilloscope in X-Y mode. Use 10× probes.
 2. Set `ui_in` to 128 (0x80).
 3. Hold `rst_n` low for at least 20 µs, then release it.
-4. Look for the double scroll: two spirals, with V1 about ±0.2 V around 1.98 V. The spiral
-   frequency is about 170 kHz at room temperature (130–220 kHz over process and temperature).
+4. Look for the double scroll: two spirals, with V1 about ±0.2 V around 1.98 V. In simulation,
+   V1 makes about 150 000 spiral turns per second at 27 °C (120 000 to 215 000 over process and
+   temperature).
 5. If you see a single spiral, a small closed loop, or a large square loop, change the code by 8
-   and do steps 3 and 4 again. Typical behaviour against code at 27 °C:
+   and do steps 3 and 4 again. Typical behavior against code at 27 °C:
 
-   | Codes | Behaviour |
+   | Codes | Behavior |
    |---|---|
    | 0..64 | fixed point or a periodic single-lobe oscillation |
-   | about 72 | single scroll (chaotic, one lobe) |
-   | 80..200 | double scroll. On some chips, some codes are small periodic windows |
+   | 72..200 | double scroll. Some codes can be small periodic windows, depending on the chip and the temperature |
    | 208..255 | large rail-limited limit cycle |
 
-   These ranges come from simulation in steps of 8 codes. On a real chip they move by 30 codes or
+   These ranges come from simulation of the schematic netlist in steps of 8 codes. On a real chip they move by 30 codes or
    more. In simulation with local mismatch, the double scroll was found between codes 96 and 176
    on every simulated chip, but no single code was chaotic on all of them.
 

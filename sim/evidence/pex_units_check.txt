@@ -1,0 +1,13 @@
+Operating point, typical 27 °C, VDPWR 3.3 V, code 128, rst_n low
+Command: an python scripts/sim_chua.py run --op --code 128 --netlist <netlist>
+
+netlist                                                                               IDD [uA]   vbn [V]   vcm [V]
+schematic netlist (netlist/tt_um_chua_analog_gf180.spice)                               284.18   0.81906   1.97979
+extracted, real units (netlist/tt_um_chua_analog_gf180_pex.spice)                       284.18   0.81906   1.97979
+extracted, real units, merged (netlist/tt_um_chua_analog_gf180_pex_sim.spice)           284.18   0.81906   1.97979
+extracted, old .option scale=5n output (before ext2spice scale off)                     293.89   0.82260   1.97959
+extracted, old .option scale=5n output, merged                                          293.88   0.82260   1.97964
+
+With .option scale=5n, ngspice scaled the instance W/L but not the ppolyf_u_1k subcircuit
+parameters r_width=200 r_length=8000, so the resistor model lost its end correction (-3.4 %),
+and the MOS AD/PD values were wrong. scripts/lvs/run_lvs.sh now runs 'ext2spice scale off'.

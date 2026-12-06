@@ -1,6 +1,6 @@
 full: sim/runs/eqp_pex  merged: sim/runs/eqp_pex_sim
-V1-vcm: max |full - merged| over the run = 4.79 mV (signal 300 mVpp)
-V2-vcm: max |full - merged| over the run = 2.25 mV (signal 212 mVpp)
-VL-vcm: max |full - merged| over the run = 3.89 mV (signal 366 mVpp)
-eqp_pex {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.29996384, 'v2pp': 0.2117774499999998, 'fspec_hz': 175491.2254387238, 'idd': 0.00028760590586050696, 'vbn': 0.822631264, 'vcm': 1.98015427}
-eqp_pex_sim {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.30002050999999996, 'v2pp': 0.2117747299999999, 'fspec_hz': 175491.2254387238, 'idd': 0.0002876061580860957, 'vbn': 0.822631336, 'vcm': 1.98016774}
+V1-vcm: max |full - merged| over the run = 0.00 mV (signal 294 mVpp)
+V2-vcm: max |full - merged| over the run = 0.00 mV (signal 207 mVpp)
+VL-vcm: max |full - merged| over the run = 0.00 mV (signal 359 mVpp)
+eqp_pex {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.2937753700000001, 'v2pp': 0.20745139000000012, 'fspec_hz': 173991.30043497402, 'idd': 0.0002780756153721314, 'vbn': 0.819033671, 'vcm': 1.97994006}
+eqp_pex_sim {'cls': 'periodic-1', 'period': 1, 'v1pp': 0.2937753700000001, 'v2pp': 0.20745139000000012, 'fspec_hz': 173991.30043497402, 'idd': 0.0002780756153706315, 'vbn': 0.819033671, 'vcm': 1.97994006}

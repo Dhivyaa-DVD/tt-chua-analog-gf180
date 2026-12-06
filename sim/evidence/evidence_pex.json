@@ -5,27 +5,43 @@
    1.0,
    9.999999776482582
   ],
-  "lobe_switches": 376,
-  "v1_min": -0.2211538553237915,
-  "v1_max": 0.2206895351409912,
-  "v2_min": -0.05541813373565674,
-  "v2_max": 0.05446183681488037,
-  "vl_min": -0.14583110809326172,
-  "vl_max": 0.14687585830688477,
-  "ua0_min": 1.7598934173583984,
-  "ua0_max": 2.198615074157715,
-  "idd_uA": 293.8919356839749,
+  "lobe_switches": 388,
+  "v1_min": -0.21508729457855225,
+  "v1_max": 0.21524178981781006,
+  "v2_min": -0.05371201038360596,
+  "v2_max": 0.052472591400146484,
+  "vl_min": -0.14182090759277344,
+  "vl_max": 0.14221835136413574,
+  "ua0_min": 1.7660562992095947,
+  "ua0_max": 2.1933271884918213,
+  "idd_uA": 284.18034579037965,
   "cls": "double-scroll",
   "bounded": {
-   "first_half_pp": 0.4418388605117798,
-   "second_half_pp": 0.44177258014678955
+   "first_half_pp": 0.43032681941986084,
+   "second_half_pp": 0.4302910566329956
   }
  },
  "sensitivity": {
-  "kick": "1 nA x 100 ns into v1 at 32 us (dV ~ 25 uV on C1 = 4 pF)",
-  "dv_initial": 0.0001552104949951172,
-  "t_diverge_100mV_ms": 0.07870000263210386,
-  "max_dv_after": 0.42954111099243164,
-  "lobe_switches_kick": 172
+  "kick": "1 nA x 100 ns into v1 at 4 ms, on the attractor (dV ~ 25 uV on C1 = 4 pF)",
+  "code128": {
+   "cls": "double-scroll",
+   "kick_time_ms": 4.0,
+   "max_dv_before_kick_V": 0.0,
+   "dv_after_kick_V": 5.447864532470703e-05,
+   "t_diverge_100mV_after_kick_ms": 0.07319981604814521,
+   "max_dv_after_kick_V": 0.4278748035430908,
+   "corr_v1_1_to_2ms_after_kick": 0.03378918407645066,
+   "window_end_ms": 6.000000052154064
+  },
+  "control_code40": {
+   "cls": "periodic-1",
+   "kick_time_ms": 4.0,
+   "max_dv_before_kick_V": 0.0,
+   "dv_after_kick_V": 5.245208740234375e-06,
+   "t_diverge_100mV_after_kick_ms": null,
+   "max_dv_after_kick_V": 5.3048133850097656e-05,
+   "corr_v1_1_to_2ms_after_kick": 0.9999999988837026,
+   "window_end_ms": 6.000000052154064
+  }
  }
 }
