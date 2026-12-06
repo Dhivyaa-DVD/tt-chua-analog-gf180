@@ -1,0 +1,25 @@
+die 346.64 x 325.36 um = 112783 um2
+core ring interior 60496 um2 (53.6 % of the die)
+free inside the core, no device or metal1-3 within 1 um: 27348 um2 (24.2 % of the die)
+  of which in pockets at least 10 um wide (usable): 22022 um2 (19.5 % of the die)
+free of devices only (metal1-3 may cross), pockets >= 10 um: 33086 um2 (29.3 % of the die)
+usable free pockets (> 200 um2):
+   13282 um2  bbox x 15.2-184.3, y 111.1-226.4
+    3989 um2  bbox x 180.7-273.8, y 178.1-226.4
+    2419 um2  bbox x 276.2-333.0, y 183.8-226.4
+     789 um2  bbox x 194.7-211.8, y 70.2-116.4
+     576 um2  bbox x 194.7-214.0, y 127.5-159.0
+     422 um2  bbox x 235.3-264.8, y 127.5-141.8
+     358 um2  bbox x 299.8-323.3, y 160.4-175.7
+block bounding boxes (x0, y0, x1, y1, um):
+  digital_row      1.10  301.40  343.90  325.36     8213 um2
+  dac              4.10  231.70  343.90  318.30    29427 um2
+  bias             1.10    0.80  166.52   24.00     3838 um2
+  buffers        193.30    0.00  343.90   60.60     9126 um2
+  cap_array       15.44   31.40  191.70  162.97    23191 um2
+  gyrator        189.30   71.30  268.20  173.81     8088 um2
+  reset_clamps   179.30  175.11  260.50  190.21     1226 um2
+  r_pair         270.80   71.30  331.70  130.61     3612 um2
+  chua_diode     270.80  132.51  331.70  182.82     3064 um2
+  core_routing     8.37    0.00  324.70  304.50    96322 um2
+  core_ring        7.50   25.40  334.60  228.00    66270 um2

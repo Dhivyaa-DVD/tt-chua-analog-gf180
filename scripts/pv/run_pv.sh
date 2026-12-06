@@ -18,3 +18,6 @@ TCL
 tail -1 "$ROOT/reports/xor_gds_vs_mag.txt"
 head -4 "$ROOT/reports/taps.txt"
 sed -n 2,3p "$ROOT/reports/supply_connectivity.txt"
+"$KP" "$ROOT/scripts/pv/free_area.py" "$ROOT/gds/tt_um_chua_analog_gf180.gds" "$ROOT/build/layout/blocks.json" > "$ROOT/reports/free_area.txt"
+cp "$ROOT/build/layout/blocks.json" "$ROOT/reports/floorplan_blocks.json"
+sed -n 3,5p "$ROOT/reports/free_area.txt"

@@ -63,7 +63,7 @@ def make_tb(a, workdir):
          f".include {mm_netlist(a, workdir)}",
          *([f".param sw_stat_mismatch=1", f".options seed={a.mm_seed}"] if a.mm_seed is not None else []),
          f".temp {a.temp}",
-         f".options method=gear reltol=1e-4 abstol=1e-13 vntol=1e-7 savecurrents=0",
+         f".options method={a.method} reltol=1e-4 abstol=1e-13 vntol=1e-7 savecurrents=0",
          ]
     if a.netlist != DEF_NETLIST:
         # extracted netlists can contain metal islands connected only through coupling caps
@@ -118,16 +118,23 @@ def make_tb(a, workdir):
         for i in range(8):
             L.append(f"RL_{bus}{i} {bus}[{i}] 0 1Meg")
     L.append("XDUT " + " ".join(PORTS) + " tt_um_chua_analog_gf180")
-    if a.kick:
-        # tiny perturbation current into v1 right after reset release (sensitivity test)
+    if a.kick or a.tkick is not None:
+        # tiny perturbation current into v1 (sensitivity test): at --tkick, or right after reset release.
+        # With --tkick and --kick 0 the source is present with zero amplitude, so the reference run has
+        # the same time-step breakpoints as the kicked run.
         edge = "1n" if a.netlist == DEF_NETLIST else "20n"   # softer edges for the extracted netlist
-        tk = trst + 1e-6 if a.netlist == DEF_NETLIST else trst + a.rst_edge + 1e-6
+        if a.tkick is not None:
+            tk = a.tkick
+        else:
+            tk = trst + 1e-6 if a.netlist == DEF_NETLIST else trst + a.rst_edge + 1e-6
         L.append(f"IKICK 0 XDUT.v1 PULSE(0 {a.kick} {tk} {edge} {edge} 100n 1)")
     L.append(".control")
     L.append("set num_threads=1")
     if a.op:
         L.append("op")
-        L.append(f"wrdata {workdir}/op.txt v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(xdut.rst) v(xdut.rstb) v(ua[3]) i(VDD)")
+        # the extracted netlist has no net named rstb (magic names it after a device terminal)
+        rstb = "v(xdut.rstb)" if a.netlist == DEF_NETLIST else "v(xdut.rst)"
+        L.append(f"wrdata {workdir}/op.txt v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(xdut.rst) {rstb} v(ua[3]) i(VDD)")
         if a.netlist == DEF_NETLIST:
             # OTA transconductances at the origin: gm of the input transistor M1 of each 5T OTA
             gms = []
@@ -160,7 +167,9 @@ def make_tb(a, workdir):
 
 
 # Classes (short codes used by report_sweep.py):
-#   fixed-point      .  V1 peak-to-peak < 5 mV
+#   fixed-point      .  V1 peak-to-peak < 5 mV over the whole window
+#   stopped          x  V1 moves by 5 mV or more in the window, but by less than 5 mV in the last
+#                       10 % of it: the trajectory has come to rest (tested before periodicity)
 #   periodic-N       p  one lobe, the V1 peak sequence repeats with period N
 #   single-scroll    s  one lobe, aperiodic (chaotic)
 #   double-scroll    D  lobe switching, aperiodic (chaotic)
@@ -209,6 +218,14 @@ def classify(t, v1, v2, vl, t0):
     res["rail"] = bool(max(abs(v1).max(), abs(v2).max(), abs(vl).max()) > 1.0)
     if amp < 5e-3:
         res.update(cls="fixed-point", switches=0, period=None)
+        return res
+    # tail of the window: a trajectory at rest has a constant peak sequence, which the periodicity
+    # test would accept as period 1, so test for it first
+    tail = t >= t[-1] - 0.1 * (t[-1] - t[0])
+    res["v1pp_tail"] = float(np.ptp(v1[tail]))
+    res["v1_tail_mean"] = float(v1[tail].mean())
+    if res["v1pp_tail"] < 5e-3:
+        res.update(cls="stopped", switches=None, period=None)
         return res
     # lobe switching: hysteretic sign of v1, threshold 25 % of the peak excursion
     th = 0.25 * max(abs(v1.max()), abs(v1.min()))
@@ -259,7 +276,8 @@ def run_one(a, tag):
     p = subprocess.run(["ngspice", "-b", os.path.join(wd, "tb.sp")], capture_output=True, text=True)
     with open(os.path.join(wd, "ngspice.log"), "w") as f:
         f.write(p.stdout + p.stderr)
-    base = dict(tag=tag, code=a.code, corner=a.corner, temp=a.temp, vdd=a.vdd, seed=a.mm_seed)
+    base = dict(tag=tag, code=a.code, corner=a.corner, temp=a.temp, vdd=a.vdd, seed=a.mm_seed,
+                method=a.method, tmax=a.tmax)
     if a.op:
         try:
             d = np.loadtxt(os.path.join(wd, "op.txt"))
@@ -269,7 +287,8 @@ def run_one(a, tag):
         # wrdata writes (index, value) pairs
         v = d[1::2]
         r = dict(base, dv1=float(v[0] - v[3]), dv2=float(v[1] - v[3]), dvl=float(v[2] - v[3]), vcm=float(v[3]),
-                 rst=float(v[4]), rstb=float(v[5]), vbn=float(v[6]), idd=float(-v[7]))
+                 rst=float(v[4]), rstb=float(v[5]) if a.netlist == DEF_NETLIST else None,
+                 vbn=float(v[6]), idd=float(-v[7]))
         gp = os.path.join(wd, "gm.txt")
         if os.path.exists(gp):
             g = np.loadtxt(gp).reshape(-1)[1::2]
@@ -322,7 +341,7 @@ def main():
     ap.add_argument("--trst", type=float, default=30e-6)
     ap.add_argument("--tstop", default="3m")
     ap.add_argument("--tprint", default="100n", help="output step (linearized)")
-    ap.add_argument("--tmax", default="20n", help="maximum internal time step")
+    ap.add_argument("--tmax", default="20n", help="maximum internal time step (see sim/evidence/timestep_convergence.md)")
     ap.add_argument("--rstpwl", default=None, help="PWL body for rst_n (overrides --trst/--no-reset)")
     ap.add_argument("--mm-seed", type=int, default=None, help="enable PDK mismatch with this seed")
     ap.add_argument("--seeds", default=None, help="mode mismatch: comma list of seeds")
@@ -331,7 +350,9 @@ def main():
     ap.add_argument("--vdds", default="3.3", help="mode corners: comma list of supplies")
     ap.add_argument("--op", action="store_true", help="operating point only (with rst_n held low)")
     ap.add_argument("--tsettle", type=float, default=None)
-    ap.add_argument("--kick", type=float, default=0.0)
+    ap.add_argument("--kick", type=float, default=0.0, help="kick current into v1 [A], 100 ns long")
+    ap.add_argument("--tkick", type=float, default=None, help="kick start time [s] (default: 1 us after reset)")
+    ap.add_argument("--method", default="gear", choices=["gear", "trap"], help="ngspice integration method")
     ap.add_argument("--no-reset", action="store_true")
     ap.add_argument("--rst-edge", type=float, default=1e-8, help="rst_n rise time [s]")
     ap.add_argument("--tag", default=None)

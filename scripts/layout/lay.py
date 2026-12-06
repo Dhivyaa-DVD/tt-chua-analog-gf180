@@ -228,3 +228,19 @@ def hires(L, x0, y0, w, length):
     L.r("metal1", x0 + 0.01, cb0 - 0.035, x0 + w - 0.01, cb0 + CO + 0.035)
     L.r("metal1", x0 + 0.01, ct0 - 0.035, x0 + w - 0.01, ct0 + CO + 0.035)
     return (x0 + w / 2, cb0 + CO / 2), (x0 + w / 2, ct0 + CO / 2)
+
+
+def hires_h(L, x0, y0, w, length):
+    """Horizontal ppolyf_u_1k resistor (hires() rotated by 90 degrees); body from x0 to x0+length,
+    width w in y; returns (left_term, right_term) as (x, y) centres of the metal1 contact heads."""
+    head = 0.61
+    L.r("nhighres", x0, y0, x0 + length, y0 + w)
+    L.r("poly", x0 - head, y0, x0, y0 + w)
+    L.r("poly", x0 + length, y0, x0 + length + head, y0 + w)
+    cl0 = x0 - 0.315 - CO
+    cr0 = x0 + length + 0.315
+    L.r("pc", cl0, y0 + 0.065, cl0 + CO, y0 + w - 0.065)
+    L.r("pc", cr0, y0 + 0.065, cr0 + CO, y0 + w - 0.065)
+    L.r("metal1", cl0 - 0.035, y0 + 0.01, cl0 + CO + 0.035, y0 + w - 0.01)
+    L.r("metal1", cr0 - 0.035, y0 + 0.01, cr0 + CO + 0.035, y0 + w - 0.01)
+    return (cl0 + CO / 2, y0 + w / 2), (cr0 + CO / 2, y0 + w / 2)

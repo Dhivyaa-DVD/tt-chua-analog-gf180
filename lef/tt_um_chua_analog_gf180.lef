@@ -469,6 +469,10 @@ MACRO tt_um_chua_analog_gf180
     END
     PORT
       LAYER Metal4 ;
+        RECT 326.600 5.000 328.600 320.360 ;
+    END
+    PORT
+      LAYER Metal4 ;
         RECT 338.000 5.000 340.000 320.360 ;
     END
   END VDPWR
@@ -485,6 +489,10 @@ MACRO tt_um_chua_analog_gf180
     END
     PORT
       LAYER Metal4 ;
+        RECT 329.800 5.000 331.800 320.360 ;
+    END
+    PORT
+      LAYER Metal4 ;
         RECT 342.000 5.000 344.000 320.360 ;
     END
   END VGND
@@ -492,11 +500,11 @@ MACRO tt_um_chua_analog_gf180
       LAYER Nwell ;
         RECT 148.270 6.200 332.600 307.800 ;
       LAYER Metal1 ;
-        RECT 20.010 6.830 333.990 307.665 ;
+        RECT 7.510 3.010 334.590 307.665 ;
       LAYER Metal2 ;
-        RECT 1.100 4.800 343.900 307.665 ;
+        RECT 1.100 0.800 343.900 307.665 ;
       LAYER Metal3 ;
-        RECT 1.300 2.800 343.700 318.500 ;
+        RECT 1.300 0.800 343.700 318.500 ;
       LAYER Metal4 ;
         RECT 33.210 324.060 39.590 325.360 ;
         RECT 40.490 324.060 46.870 325.360 ;
@@ -542,7 +550,7 @@ MACRO tt_um_chua_analog_gf180
         RECT 32.460 320.660 328.820 324.060 ;
         RECT 32.460 4.700 254.700 320.660 ;
         RECT 257.300 4.700 258.300 320.660 ;
-        RECT 260.900 4.700 328.820 320.660 ;
+        RECT 260.900 4.700 326.300 320.660 ;
         RECT 32.460 1.300 328.820 4.700 ;
         RECT 32.460 1.000 63.440 1.300 ;
         RECT 67.040 1.000 107.120 1.300 ;

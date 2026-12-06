@@ -120,7 +120,7 @@ Number of nets: 82                         |Number of nets: 82
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
 Netlists match uniquely with property errors.
-nfet_03v3:35 vs. nfet_03v3:MREF:
+nfet_03v3:20 vs. nfet_03v3:MREF:
  w circuit1: 1e-06   circuit2: 1e-05   (delta=164%, cutoff=1%)
  M circuit1: 40   circuit2: 4   (delta=36, cutoff=0)
 
