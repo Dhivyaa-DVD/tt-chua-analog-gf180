@@ -63,7 +63,9 @@ def make_tb(a, workdir):
          f".include {mm_netlist(a, workdir)}",
          *([f".param sw_stat_mismatch=1", f".options seed={a.mm_seed}"] if a.mm_seed is not None else []),
          f".temp {a.temp}",
-         f".options method={a.method} reltol=1e-4 abstol=1e-13 vntol=1e-7 savecurrents=0",
+         # no "savecurrents" option: ngspice reads "savecurrents=0" as "savecurrents" and then stores
+         # every device current (more than 1000 vectors, several GB in a 20 ms extracted run)
+         f".options method={a.method} reltol=1e-4 abstol=1e-13 vntol=1e-7",
          ]
     if a.netlist != DEF_NETLIST:
         # extracted netlists can contain metal islands connected only through coupling caps
@@ -143,9 +145,12 @@ def make_tb(a, workdir):
                 gms.append(f"gm_{x}")
             L.append(f"wrdata {workdir}/gm.txt " + " ".join(gms))
     else:
+        nodes = "v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(ua[0]) v(ua[1]) v(ua[2]) v(ua[3]) v(xdut.vbr) i(VDD) v(pad0) v(pad1) v(pad2)"
+        # store only the written vectors: a 20 ms run of the extracted netlist that keeps every node
+        # needs more than 1 GB of memory
+        L.append(f"save {nodes}")
         L.append(f"tran {a.tprint} {tstop} 0 {a.tmax}")
         L.append("linearize")
-        nodes = "v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(ua[0]) v(ua[1]) v(ua[2]) v(ua[3]) v(xdut.vbr) i(VDD) v(pad0) v(pad1) v(pad2)"
         L.append("set wr_singlescale")
         L.append("set wr_vecnames")
         L.append(f"wrdata {workdir}/out.txt {nodes}")
@@ -170,14 +175,16 @@ def make_tb(a, workdir):
 #   fixed-point      .  V1 peak-to-peak < 5 mV over the whole window
 #   stopped          x  V1 moves by 5 mV or more in the window, but by less than 5 mV in the last
 #                       10 % of it: the trajectory has come to rest (tested before periodicity)
-#   periodic-N       p  one lobe, the V1 peak sequence repeats with period N
-#   single-scroll    s  one lobe, aperiodic (chaotic)
+#   periodic-N       p  the V1 peak sequence repeats with period N at the end of the run (tested on the last
+#                       third of the maxima, so a late collapse counts), and that orbit stays in one lobe
+#   single-scroll    s  no lobe switch (V1 never passes from above +40 mV to below -40 mV), aperiodic
 #   double-scroll    D  lobe switching, aperiodic (chaotic)
-#   periodic-window  w  lobe switching, but the peak sequence repeats exactly (small periodic orbit)
+#   periodic-window  w  the peak sequence repeats (as for p), and the periodic orbit switches lobes
 #   large-cycle      L  rail-limited two-lobe limit cycle (V1 > 0.9 Vpp or any node > 1 V from vcm)
 #   transient/other  ?  1..3 lobe switches in the window
 CHAOTIC = ("single-scroll", "double-scroll")
 PMAX = 120          # longest period (in V1 maxima) that is tested
+LOBE_TH = 0.04      # lobe-switch hysteresis: V1 must pass +-40 mV around vcm
 
 
 def peaks(tu, vu):
@@ -191,16 +198,35 @@ def peaks(tu, vu):
 
 
 def find_period(pk, amp):
-    """Smallest P <= PMAX such that the second half of the peak sequence repeats with period P
-    to within max(1 % of the V1 amplitude, 1 mV).  None if aperiodic."""
-    q = pk[len(pk) // 2:]
+    """Smallest P <= PMAX such that the end of the peak sequence repeats with period P to within
+    max(1 % of the V1 amplitude, 1 mV).  The tested part is the last third of the maxima (at least
+    max(3 P, 40) of them), so it always reaches the end of the run: a trajectory that collapses onto
+    a periodic orbit late in the window counts as periodic.  Returns (P, i0), where i0 is the index
+    of the first maximum from which the sequence repeats with period P up to the last maximum, or
+    (None, None) if the end of the run is aperiodic."""
     tol = max(0.01 * amp, 1e-3)
+    n3 = len(pk) // 3
     for P in range(1, PMAX + 1):
-        if len(q) < max(3 * P, 40):
+        n = max(n3, 3 * P, 40)
+        if n > len(pk):
             break
+        q = pk[-n:]
         if np.max(np.abs(q[P:] - q[:-P])) < tol:
-            return P
-    return None
+            bad = np.nonzero(np.abs(pk[P:] - pk[:-P]) >= tol)[0]
+            return P, (int(bad[-1]) + 1 if len(bad) else 0)
+    return None, None
+
+
+def lobe_switches(v1):
+    """Number of changes of the hysteretic sign of v1 (threshold LOBE_TH)."""
+    state, switches = 0, 0
+    for x in v1[:: max(1, len(v1) // 200000)]:
+        sg = 1 if x > LOBE_TH else (-1 if x < -LOBE_TH else 0)
+        if sg != 0:
+            if state != 0 and sg != state:
+                switches += 1
+            state = sg
+    return switches
 
 
 def classify(t, v1, v2, vl, t0):
@@ -227,33 +253,32 @@ def classify(t, v1, v2, vl, t0):
     if res["v1pp_tail"] < 5e-3:
         res.update(cls="stopped", switches=None, period=None)
         return res
-    # lobe switching: hysteretic sign of v1, threshold 25 % of the peak excursion
-    th = 0.25 * max(abs(v1.max()), abs(v1.min()))
-    state, switches = 0, 0
-    for x in v1[:: max(1, len(v1) // 200000)]:
-        sg = 1 if x > th else (-1 if x < -th else 0)
-        if sg != 0:
-            if state != 0 and sg != state:
-                switches += 1
-            state = sg
+    # lobe switching: hysteretic sign of v1, fixed threshold of +-40 mV around vcm.  (A threshold
+    # relative to the peak excursion counted the small inner swings of a one-lobe orbit as switches.)
+    switches = lobe_switches(v1)
     res["switches"] = switches
     tu = np.linspace(t[0], t[-1], min(len(t), 400000))
     vu = np.interp(tu, t, v1)
     pk, tp = peaks(tu, vu)
     res["npeaks"] = int(len(pk))
-    per = find_period(pk, amp) if len(pk) >= 40 else None
+    per, i0 = find_period(pk, amp) if len(pk) >= 40 else (None, None)
     res["period"] = per
     if per:
-        n = len(pk) // 2
-        k = (len(pk) - n - 1) // per
+        # time from which the orbit repeats up to the end of the run, and the lobe switches on it
+        res["periodic_from_s"] = float(tp[i0])
+        res["switches_periodic"] = lobe_switches(v1[t >= tp[i0]])
+        k = (len(pk) - i0 - 1) // per
         if k >= 1:
-            res["f_orbit_hz"] = float(k / (tp[n + k * per] - tp[n]))
+            res["f_orbit_hz"] = float(k / (tp[i0 + k * per] - tp[i0]))
     if amp > 0.9 or res["rail"]:
         res["cls"] = "large-cycle"
+    elif per and len(pk) > 3:
+        # periodic at the end of the run: one lobe or both, judged on the periodic part only
+        res["cls"] = "periodic-window" if res["switches_periodic"] > 0 else "periodic-%d" % per
     elif switches >= 4:
-        res["cls"] = "periodic-window" if per else "double-scroll"
+        res["cls"] = "double-scroll"
     elif switches == 0 and len(pk) > 3:
-        res["cls"] = ("periodic-%d" % per) if per else "single-scroll"
+        res["cls"] = "single-scroll"
     else:
         res["cls"] = "transient/other"
     # dominant spectral line of v1 (spiral frequency)
@@ -341,7 +366,7 @@ def main():
     ap.add_argument("--trst", type=float, default=30e-6)
     ap.add_argument("--tstop", default="3m")
     ap.add_argument("--tprint", default="100n", help="output step (linearized)")
-    ap.add_argument("--tmax", default="20n", help="maximum internal time step (see sim/evidence/timestep_convergence.md)")
+    ap.add_argument("--tmax", default="20n", help="maximum internal time step (20n for the extracted netlist; see README, Corners on the extracted netlist)")
     ap.add_argument("--rstpwl", default=None, help="PWL body for rst_n (overrides --trst/--no-reset)")
     ap.add_argument("--mm-seed", type=int, default=None, help="enable PDK mismatch with this seed")
     ap.add_argument("--seeds", default=None, help="mode mismatch: comma list of seeds")

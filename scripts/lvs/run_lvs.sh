@@ -5,6 +5,7 @@
 #     parallel property (netgen_strict.tcl), so wide fingers cannot stand in for unit devices.
 #  3. devcheck.py counts devices per (model, W, L) on both sides (m expanded).
 #  4. A fresh magic session extracts C (substrate + coupling) for post-layout simulation.
+# Both netlists are written with "ext2spice scale off" (W, L, AD, PD in real units).
 set -e
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -23,6 +24,7 @@ extract do local
 extract path .
 extract all
 ext2spice lvs
+ext2spice scale off
 ext2spice -o $B/tt_um_chua_analog_gf180_lvs.spice
 quit -noprompt
 TCL

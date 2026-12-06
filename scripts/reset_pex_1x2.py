@@ -8,8 +8,10 @@ pulse:  start without reset (rst_n follows the supply): code 128 is then on the 
         the end of the pulse, against the settled vcm (hold result at the same corner, temperature and
         supply), and the class after release (3.0..4.5 ms).  Conditions: the worst reset corners of
         the schematic tests (ss -40 C 3.0 V, ss 85 C 3.0 V, sf -40 C 3.0 V) and typical 27 C 3.3 V.
+reclass: re-classify the kept pulse runs (sim/runs/pxrp_*/out.npy) with the current classifier of
+        sim_chua.py and update the pulse JSON (no new simulation).
 report: sim/evidence/reset_pex_1x2.md
-usage: reset_pex_1x2.py hold|pulse|report   (run through the `an` wrapper; JOBS parallel runs)"""
+usage: reset_pex_1x2.py hold|pulse|reclass|report   (run through the `an` wrapper; JOBS parallel runs)"""
 import concurrent.futures as cf
 import json
 import os
@@ -79,6 +81,26 @@ def pulse():
     json.dump(res, open(PULSE, "w"), indent=1)
 
 
+def classes(c, t, v, w):
+    """Classes before the pulse (1..2 ms) and after the release (3.0..4.5 ms) from the kept waveform."""
+    d = np.load(os.path.join(RUNS, tag_of(c, t, v, w), "out.npy")).astype(float)
+    tt, vcm = d[:, 0], d[:, 4]
+    x = [d[:, k] - vcm for k in (1, 2, 3)]
+    m = tt < TP
+    before = sc.classify(tt[m], *(y[m] for y in x), 1.0e-3)
+    after = sc.classify(tt, *x, 3.0e-3)
+    return before, after
+
+
+def reclass():
+    p = json.load(open(PULSE))
+    for r in p:
+        before, after = classes(r["corner"], r["temp"], r["vdd"], r["width_us"] * 1e-6)
+        r.update(cls_before=before["cls"], cls_after=after["cls"], v1pp_after=after.get("v1pp"),
+                 switches_after=after.get("switches"), v1min_after=after.get("v1min"), v1max_after=after.get("v1max"))
+    json.dump(p, open(PULSE, "w"), indent=1)
+
+
 def report():
     L = ["# Reset tests, 1x2 layout, extracted netlist", "",
          "Extracted netlist `netlist/tt_um_chua_analog_gf180_pex_sim.spice` (magic, `ext2spice scale off`), "
@@ -100,7 +122,8 @@ def report():
         L += ["## Pulse: start on the large cycle (no reset at power-up), `rst_n` low at 2 ms for W", "",
               "Each cell: largest |V − vcm| at the end of the pulse, against the settled vcm (hold result at the "
               "same corner, temperature and supply), / class after release (`L` large cycle, `D` double scroll, "
-              "`w` periodic window, `p` periodic, `x` stopped).", "",
+              "`w` periodic window, `p` periodic, `s` single scroll, `x` stopped; class over 3.0–4.5 ms, lobe "
+              "switches counted with a fixed ±40 mV hysteresis around vcm).", "",
               "| corner | T [°C] | VDD [V] | before | " + " | ".join(f"{w*1e6:g} µs" for w in WIDTHS) + " |",
               "|---|---|---|---|" + "---|" * len(WIDTHS)]
         rows = {}
@@ -113,9 +136,15 @@ def report():
         r20 = [r for r in p if r["width_us"] == 20]
         L += ["", f"At 20 µs: largest residual {max(r['residual_mV'] for r in r20):.2f} mV; every run leaves the "
               f"large cycle: {all(r['cls_after'] != 'large-cycle' for r in r20)}."]
+        ss = [r for r in p if r["cls_after"] == "single-scroll"]
+        if ss:
+            L += ["", "Single scroll after the release (V1 stays on one side of vcm over 3.0–4.5 ms):", ""]
+            for r in ss:
+                L.append(f"- {r['corner']} {r['temp']:g} °C, {r['vdd']:g} V, {r['width_us']:g} µs: V1 "
+                         f"{r['v1min_after']*1e3:+.0f} to {r['v1max_after']*1e3:+.0f} mV around vcm")
     open(os.path.join(EV, "reset_pex_1x2.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 
 
 if __name__ == "__main__":
-    {"hold": hold, "pulse": pulse, "report": report}[sys.argv[1]]()
+    {"hold": hold, "pulse": pulse, "reclass": reclass, "report": report}[sys.argv[1]]()

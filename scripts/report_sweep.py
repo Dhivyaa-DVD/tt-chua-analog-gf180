@@ -6,8 +6,9 @@ writes <out_prefix>.md (one code map per corner / temperature / seed, chaotic ra
 
 Classes come from sim_chua.classify():
   .  fixed point            p  periodic, one lobe        s  single scroll (chaotic, one lobe)
+  x  stopped: V1 moved in the window, but is at rest in its last 10 %
   D  double scroll (chaotic, lobe switching)
-  w  periodic window: lobe switching, but the V1 peak sequence repeats exactly; small
+  w  periodic window: the V1 peak sequence repeats at the end of the run and the orbit switches lobes; small
      (V1 < 0.9 Vpp, no node more than 1 V from vcm)
   L  large rail-limited two-lobe limit cycle (V1 > 0.9 Vpp or a node more than 1 V from vcm)
   ?  1..3 lobe switches in the window       E  simulation error
@@ -22,12 +23,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt          # noqa: E402
 import matplotlib.patches as mp          # noqa: E402
 
-AB = {"fixed-point": ".", "single-scroll": "s", "double-scroll": "D", "periodic-window": "w",
+AB = {"fixed-point": ".", "stopped": "x", "single-scroll": "s", "double-scroll": "D", "periodic-window": "w",
       "large-cycle": "L", "transient/other": "?", "sim-error": "E", "error": "E"}
-ORDER = [".", "p", "s", "D", "w", "L", "?", "E"]
-NAMES = ["fixed point", "periodic (one lobe)", "single scroll", "double scroll", "periodic window",
+ORDER = [".", "x", "p", "s", "D", "w", "L", "?", "E"]
+NAMES = ["fixed point", "stopped", "periodic (one lobe)", "single scroll", "double scroll", "periodic window",
          "large rail cycle", "other", "sim error"]
-COLORS = ["#dddddd", "#8fb3d9", "#f2c14e", "#d1495b", "#7b4fa0", "#555555", "#ffffff", "#000000"]
+COLORS = ["#dddddd", "#a0a0a0", "#8fb3d9", "#f2c14e", "#d1495b", "#7b4fa0", "#555555", "#ffffff", "#000000"]
 CHAOS = ("s", "D")
 
 
@@ -53,7 +54,7 @@ def ranges(codes, step):
 def main():
     d = json.load(open(sys.argv[1]))
     out = sys.argv[2]
-    title = sys.argv[3] if len(sys.argv) > 3 else "behaviour vs DAC code"
+    title = sys.argv[3] if len(sys.argv) > 3 else "behavior vs DAC code"
     by = collections.defaultdict(dict)
     for r in d:
         key = (r.get("corner", "typical"), r.get("temp", 27), r.get("vdd", 3.3), r.get("seed"))

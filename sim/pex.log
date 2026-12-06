@@ -1,4 +1,0 @@
-{"v1pp": 0.4418, "v2pp": 0.1099, "vlpp": 0.2927, "rail": false, "switches": 279, "period": null, "cls": "double-scroll", "fspiral_hz": 154201.542, "tag": "pex_nom128", "vcm": 1.98, "idd": 0.0003}
-{"v1pp": 0.4418, "v2pp": 0.1098, "vlpp": 0.2926, "rail": false, "switches": 143, "period": null, "cls": "double-scroll", "fspiral_hz": 157801.578, "tag": "pex_nom128_kick", "vcm": 1.9802, "idd": 0.0003}
-{"v1pp": 0.3, "v2pp": 0.2118, "vlpp": 0.3665, "rail": false, "switches": 0, "period": 1, "cls": "periodic-1", "fspiral_hz": 175517.5518, "tag": "eqp_pex_sim", "vcm": 1.9802, "idd": 0.0003}
-{"v1pp": 0.3, "v2pp": 0.2118, "vlpp": 0.3665, "rail": false, "switches": 0, "period": 1, "cls": "periodic-1", "fspiral_hz": 175517.5518, "tag": "eqp_pex", "vcm": 1.9802, "idd": 0.0003}

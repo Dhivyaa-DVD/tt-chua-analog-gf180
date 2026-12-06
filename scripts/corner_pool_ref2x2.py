@@ -2,11 +2,12 @@
 """2x2 reference runs for the 1x2 corner comparison: the 2x2 extracted netlist (commit 20b6483 GDS,
 re-extracted with "ext2spice scale off", merged; build/ref2x2/pex_sim.spice), the same settings as
 scripts/corner_pool_1x2.py (gear, largest time step 20 ns, 10 ms, 1 us rst_n edge).
-Runs only the (corner, temperature, code) points that the corrected 2x2 corner set in
-../analog-chua-gf180/sim/runs/pexcor_* does not have yet. Output: build/ref2x2/runs/pexcor_<k>_T<t>_c<ccc>.
+Runs the (corner, temperature, code) points that build/ref2x2/runs does not have yet, with the
+waveforms kept. Output: build/ref2x2/runs/pexcor_<k>_T<t>_c<ccc>. Then
+  scripts/compare_corners_1x2.py ref build/ref2x2/runs sim/evidence/corners_pex_2x2_ref.json
+writes the committed 2x2 reference table that the comparison reads.
 Shares the ngspice budget with corner_pool_1x2.py: at most 6 runs together.
 usage: corner_pool_ref2x2.py      (from the design root)"""
-import glob
 import os
 import subprocess
 import threading
@@ -15,7 +16,6 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 PY = os.path.join(ROOT, "..", "tools", "venv-gf180-analog", "bin", "python")
-MAIN = os.path.join(ROOT, "..", "analog-chua-gf180", "sim", "runs")
 CODES = [int(c) for c in os.environ.get("CODES", "112,128,144,152,176").split(",")]
 lock = threading.Lock()
 running = [0]
@@ -41,8 +41,7 @@ for c in CODES:
     for k in ("typical", "ff", "ss", "fs", "sf"):
         for t in (-40, 27, 85):
             tag = f"pexcor_{k}_T{t}_c{c:03d}"
-            if os.path.exists(os.path.join(MAIN, tag, "result.json")) or \
-               os.path.exists(os.path.join("build", "ref2x2", "runs", tag, "result.json")):
+            if os.path.exists(os.path.join("build", "ref2x2", "runs", tag, "out.npy")):
                 continue
             while True:
                 with lock:

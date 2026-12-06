@@ -75,7 +75,7 @@ CORE_RING = [(7.5, 26.0), (200.0, 26.0), (200.0, 62.0), (334.0, 62.0), (334.0, 2
 # stripe sets: left (L), analog column 1 + caps (A), analog column 2 (A2), digital / buffers (D)
 STRIPES = [("VDPWR", 1.0, "L"), ("VGND", 4.0, "L"), ("VDPWR", 255.0, "A"), ("VGND", 258.6, "A"),
            ("VDPWR", 326.6, "A2"), ("VGND", 329.8, "A2"), ("VDPWR", 338.0, "D"), ("VGND", 342.0, "D")]
-SX = {(n, s): x + 1.0 for n, x, s in STRIPES}   # stripe centre per (net, set)
+SX = {(n, s): x + 1.0 for n, x, s in STRIPES}   # stripe center per (net, set)
 
 # metal3 trunk channels of the core
 XCG = 177.0                                       # cap ground trunk
@@ -429,7 +429,7 @@ def cap_array(x1, y0):
 
 # ============================================================================ OTA stacks
 def ota_stack(x0, y0, otas, chan_l, chan_r, pset, pside, avoid_left=()):
-    """5T OTAs stacked upwards from (x0, y0).  Left branches (inp, vbias) go to channel chan_l,
+    """5T OTAs stacked upward from (x0, y0).  Left branches (inp, vbias) go to channel chan_l,
     right branches (inn, out) to chan_r; power rails go to stripe set pset on side pside."""
     yo = y0
     out = []

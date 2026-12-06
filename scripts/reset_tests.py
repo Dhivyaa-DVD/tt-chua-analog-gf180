@@ -5,7 +5,7 @@ hold:  operating point with rst_n held low, 5 process corners x -40/27/85 C x 3.
        Reports V1, V2, VL minus vcm.
 pulse: the circuit starts without reset (rst_n follows the supply), which puts it on the large
        rail-limited cycle at code 128.  At 2 ms rst_n is pulsed low for W.  Reports the largest
-       |V1|, |V2|, |VL| - vcm at the end of the pulse and the behaviour after release
+       |V1|, |V2|, |VL| - vcm at the end of the pulse and the behavior after release
        (classified over 3.0..4.5 ms).  The residual rings while the clamps settle, so it is not
        monotonic in W.  The minimum width is the smallest W from which every longer pulse leaves
        the large cycle; a second column gives the smallest W from which every residual < 10 mV.

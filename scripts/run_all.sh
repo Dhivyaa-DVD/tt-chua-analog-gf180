@@ -1,6 +1,11 @@
 #!/bin/bash
 # Full flow for tt_um_chua_analog_gf180 (open-source tools only, via tools/env.sh launchers).
-#   scripts/run_all.sh [all|netlist|layout|lvs|pv|precheck|sims|reset|mismatch|pex|corners]
+#   scripts/run_all.sh [all|netlist|layout|lvs|pv|precheck|sims|reset|mismatch|pex|reset1x2|corners]
+# The extracted-netlist steps (pex, reset1x2, corners) use the 1x2 evidence scripts:
+#   pex       scripts/pex_evidence_1x2.sh, merge equivalence, plots (sim/evidence/px_*)
+#   reset1x2  scripts/reset_pex_1x2.py hold, pulse, reclass, report (sim/evidence/reset_pex_1x2.*)
+#   corners   scripts/corner_pool_1x2.py (75 runs, 10 ms), the 20 ms runs of the two cells that collapse
+#             late, and scripts/compare_corners_1x2.py against sim/evidence/corners_pex_2x2_ref.json
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$ROOT/../tools/env.sh"
@@ -57,14 +62,22 @@ if run mismatch; then  # local mismatch, 8 seeds at tt/27 and 8 at ss/-40
   "$PY" scripts/report_mismatch.py
   cp sim/mismatch*.md sim/mismatch*.png sim/evidence/ 2>/dev/null || true
 fi
-if run pex; then       # post-layout evidence, merge equivalence and time-step convergence (extracted netlist)
+if run pex; then       # post-layout evidence of the 1x2 layout and merge equivalence (extracted netlist)
   scripts/pex_sims.sh evidence > sim/pex.log 2>&1
   scripts/pex_sims.sh equiv >> sim/pex.log 2>&1
-  scripts/pex_sims.sh conv >> sim/pex.log 2>&1
-  "$PY" scripts/plot_evidence.py pex > /dev/null
+  "$PY" scripts/plot_evidence.py px > /dev/null
 fi
-if run corners; then   # extracted netlist: 5 corners x -40/27/85 C, codes 0..248 step 8, 10 ms each
-  scripts/pex_sims.sh corners
-  "$PY" scripts/report_sweep.py sim/corners_pex.json sim/corners_pex "Extracted netlist, 15 corners, 10 ms runs"
-  cp sim/corners_pex.md sim/corners_pex.png sim/evidence/
+if run reset1x2; then  # reset hold (45 conditions) and pulse width on the extracted 1x2 netlist
+  for m in hold pulse reclass report; do an "$PY" scripts/reset_pex_1x2.py $m > /dev/null; done
+fi
+if run corners; then   # extracted 1x2 netlist: 5 corners x -40/27/85 C x 5 codes, 10 ms (20 ms where extended)
+  "$PY" scripts/corner_pool_1x2.py > build/corner_pool.log 2>&1
+  for p in "ss -40" "typical 85"; do
+    set -- $p
+    an "$PY" scripts/sim_chua.py run --netlist netlist/tt_um_chua_analog_gf180_pex_sim.spice --rst-edge 1e-6 \
+       --method gear --tmax 20n --corner $1 --temp=$2 --code 176 --tstop 20m --keep --outdir build/cor1x2_20ms \
+       --tag pexcor_$1_T$2_c176_20ms > /dev/null
+  done
+  "$PY" scripts/compare_corners_1x2.py cmp build/cor1x2 build/cor1x2_20ms sim/evidence/corners_pex_2x2_ref.json \
+     sim/evidence/corners_pex_1x2_vs_2x2.md sim/evidence/corners_pex_1x2.json > /dev/null
 fi

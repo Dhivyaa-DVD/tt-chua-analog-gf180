@@ -12,7 +12,7 @@ print(f"full: {sys.argv[1]}  merged: {sys.argv[2]}")
 for i, nm in ((1, "V1"), (2, "V2"), (3, "VL")):
     d = np.abs((a[:n, i] - a[:n, 4]) - (b[:n, i] - b[:n, 4]))
     pp = np.ptp(a[n // 2:n, i] - a[n // 2:n, 4])
-    print(f"{nm}-vcm: max |full - merged| over the run = {d.max()*1e3:.2f} mV (signal {pp*1e3:.0f} mVpp)")
+    print(f"{nm}-vcm: max |full - merged| over the run = {d.max()*1e3:.4f} mV (signal {pp*1e3:.0f} mVpp)")
 for d in sys.argv[1:3]:
     r = json.load(open(os.path.join(d, "result.json")))
     print(os.path.basename(d), {k: r.get(k) for k in ("cls", "period", "v1pp", "v2pp", "fspec_hz", "idd", "vbn", "vcm")})

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Evidence plots + numbers from the kept runs (scripts/evidence_sims.sh, scripts/pex_sims.sh).
-usage: plot_evidence.py [prefix=ev]   (pex: post-layout nominal + sensitivity; px: full set on the 1x2 extracted netlist)
+usage: plot_evidence.py [prefix=ev]   (ev: schematic netlist; px: full set on the 1x2 extracted netlist)
 writes sim/evidence/*.png, *.csv and evidence_<prefix>.json"""
 import sys, os, json
 import numpy as np
@@ -100,7 +100,8 @@ def sens(tag_a, tag_b):
 
 S = sens(f"{pre}_nom128", f"{pre}_nom128_kick")
 C = sens(f"{pre}_ctl040", f"{pre}_ctl040_kick")
-ev["sensitivity"] = dict(kick="1 nA x 100 ns into v1 at %.0f ms, on the attractor (dV ~ 25 uV on C1 = 4 pF)" % (TK * 1e3),
+ev["sensitivity"] = dict(kick="1 nA x 100 ns into v1 at %.0f ms, on the attractor (0.1 fC: 25 uV on C1 = 4 pF; "
+                              "dv_after_kick_V is the measured median |dV1| 2-20 us after the kick)" % (TK * 1e3),
                          code128=S["res"], control_code40=C["res"])
 fig, ax = plt.subplots(3, 1, figsize=(12, 9))
 w = (S["tt"] > TK - 0.1e-3) & (S["tt"] < TK + 1e-3)
