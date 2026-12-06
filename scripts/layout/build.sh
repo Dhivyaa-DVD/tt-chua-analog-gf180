@@ -1,13 +1,14 @@
 #!/bin/bash
 # Build the layout: python -> draw.tcl -> magic (.mag/.gds/.lef) -> magic DRC -> extraction.
-# Usage: scripts/layout/build.sh   (from anywhere; needs `source tools/env.sh` for `an`)
+# Usage: scripts/layout/build.sh   (from anywhere; TOOLS_ROOT selects the toolchain, default ../tools)
 set -e
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/tools/env.sh"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
+TOOLS_ROOT="${TOOLS_ROOT:-$ROOT/../tools}"   # umbrella toolchain (tools/env.sh, venvs, PDK)
+source "$TOOLS_ROOT/env.sh"
 B="$ROOT/build/layout"
 mkdir -p "$B" "$ROOT/gds" "$ROOT/lef" "$ROOT/mag" "$ROOT/netlist"
-cp "$ROOT/../tools/build/tt-chua-gf/tt/tech/gf180mcuD/def/analog/tt_analog_2x2.def" "$B/"
+cp "$TOOLS_ROOT/build/tt-chua-gf/tt/tech/gf180mcuD/def/analog/tt_analog_2x2.def" "$B/"
 python3 "$HERE/build_top.py" "$B"
 cat > "$B/run.tcl" <<TCL
 source $B/draw.tcl
@@ -32,6 +33,6 @@ quit -noprompt
 TCL
 cd "$B"
 an bash -c 'magic -dnull -noconsole -rcfile $PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc run.tcl' > "$B/magic_build.log" 2>&1 || true
-"$ROOT/../tools/venv-gf180-analog/bin/python" "$HERE/add_hres.py" "$ROOT/gds/tt_um_chua_analog_gf180.gds"
+"$TOOLS_ROOT/venv-gf180-analog/bin/python" "$HERE/add_hres.py" "$ROOT/gds/tt_um_chua_analog_gf180.gds"
 grep -E "DRCCOUNT|rror" "$B/magic_build.log" | head -20
 cat "$B/magic_drc.txt" | head -40

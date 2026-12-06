@@ -5,6 +5,7 @@ Examples
   sim_chua.py run --code 128 --corner typical --temp 27 --tstop 3m --tag nominal
   sim_chua.py sweep --codes 0:255:16 --corner typical --temp 27 --jobs 16
   sim_chua.py corners --codes 0:255:8 --jobs 30
+  sim_chua.py selftest      classifier self-test on the fixtures in sim/fixtures/ (no simulator needed)
 
 The DUT netlist is netlist/tt_um_chua_analog_gf180.spice (pre-layout) unless --netlist is given
 (e.g. the extracted post-layout netlist).  Must be run through the `an` wrapper or with PDK_ROOT set
@@ -20,6 +21,8 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from chua_classify import classify  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 DEF_NETLIST = os.path.join(ROOT, "netlist", "tt_um_chua_analog_gf180.spice")
 PDK_ROOT = os.environ.get("PDK_ROOT", "")
@@ -63,7 +66,9 @@ def make_tb(a, workdir):
          f".include {mm_netlist(a, workdir)}",
          *([f".param sw_stat_mismatch=1", f".options seed={a.mm_seed}"] if a.mm_seed is not None else []),
          f".temp {a.temp}",
-         f".options method=gear reltol=1e-4 abstol=1e-13 vntol=1e-7 savecurrents=0",
+         # no "savecurrents" option: ngspice reads "savecurrents=0" as "savecurrents" and then stores
+         # every device current (more than 1000 vectors, several GB in a 20 ms extracted run)
+         f".options method={a.method} reltol=1e-4 abstol=1e-13 vntol=1e-7",
          ]
     if a.netlist != DEF_NETLIST:
         # extracted netlists can contain metal islands connected only through coupling caps
@@ -118,16 +123,23 @@ def make_tb(a, workdir):
         for i in range(8):
             L.append(f"RL_{bus}{i} {bus}[{i}] 0 1Meg")
     L.append("XDUT " + " ".join(PORTS) + " tt_um_chua_analog_gf180")
-    if a.kick:
-        # tiny perturbation current into v1 right after reset release (sensitivity test)
+    if a.kick or a.tkick is not None:
+        # tiny perturbation current into v1 (sensitivity test): at --tkick, or right after reset release.
+        # With --tkick and --kick 0 the source is present with zero amplitude, so the reference run has
+        # the same time-step breakpoints as the kicked run.
         edge = "1n" if a.netlist == DEF_NETLIST else "20n"   # softer edges for the extracted netlist
-        tk = trst + 1e-6 if a.netlist == DEF_NETLIST else trst + a.rst_edge + 1e-6
+        if a.tkick is not None:
+            tk = a.tkick
+        else:
+            tk = trst + 1e-6 if a.netlist == DEF_NETLIST else trst + a.rst_edge + 1e-6
         L.append(f"IKICK 0 XDUT.v1 PULSE(0 {a.kick} {tk} {edge} {edge} 100n 1)")
     L.append(".control")
     L.append("set num_threads=1")
     if a.op:
         L.append("op")
-        L.append(f"wrdata {workdir}/op.txt v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(xdut.rst) v(xdut.rstb) v(ua[3]) i(VDD)")
+        # the extracted netlist has no net named rstb (magic names it after a device terminal)
+        rstb = "v(xdut.rstb)" if a.netlist == DEF_NETLIST else "v(xdut.rst)"
+        L.append(f"wrdata {workdir}/op.txt v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(xdut.rst) {rstb} v(ua[3]) i(VDD)")
         if a.netlist == DEF_NETLIST:
             # OTA transconductances at the origin: gm of the input transistor M1 of each 5T OTA
             gms = []
@@ -136,9 +148,12 @@ def make_tb(a, workdir):
                 gms.append(f"gm_{x}")
             L.append(f"wrdata {workdir}/gm.txt " + " ".join(gms))
     else:
+        nodes = "v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(ua[0]) v(ua[1]) v(ua[2]) v(ua[3]) v(xdut.vbr) i(VDD) v(pad0) v(pad1) v(pad2)"
+        # store only the written vectors: a 20 ms run of the extracted netlist that keeps every node
+        # needs more than 1 GB of memory
+        L.append(f"save {nodes}")
         L.append(f"tran {a.tprint} {tstop} 0 {a.tmax}")
         L.append("linearize")
-        nodes = "v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) v(ua[0]) v(ua[1]) v(ua[2]) v(ua[3]) v(xdut.vbr) i(VDD) v(pad0) v(pad1) v(pad2)"
         L.append("set wr_singlescale")
         L.append("set wr_vecnames")
         L.append(f"wrdata {workdir}/out.txt {nodes}")
@@ -159,97 +174,6 @@ def make_tb(a, workdir):
     return "\n".join(out) + "\n"
 
 
-# Classes (short codes used by report_sweep.py):
-#   fixed-point      .  V1 peak-to-peak < 5 mV
-#   periodic-N       p  one lobe, the V1 peak sequence repeats with period N
-#   single-scroll    s  one lobe, aperiodic (chaotic)
-#   double-scroll    D  lobe switching, aperiodic (chaotic)
-#   periodic-window  w  lobe switching, but the peak sequence repeats exactly (small periodic orbit)
-#   large-cycle      L  rail-limited two-lobe limit cycle (V1 > 0.9 Vpp or any node > 1 V from vcm)
-#   transient/other  ?  1..3 lobe switches in the window
-CHAOTIC = ("single-scroll", "double-scroll")
-PMAX = 120          # longest period (in V1 maxima) that is tested
-
-
-def peaks(tu, vu):
-    """Local maxima of v1 on a uniform grid, refined by parabolic interpolation."""
-    i = np.where((vu[1:-1] > vu[:-2]) & (vu[1:-1] >= vu[2:]))[0] + 1
-    y0, y1, y2 = vu[i - 1], vu[i], vu[i + 1]
-    den = y0 - 2 * y1 + y2
-    with np.errstate(divide="ignore", invalid="ignore"):
-        d = np.where(den != 0, 0.5 * (y0 - y2) / den, 0.0)
-    return y1 - 0.25 * (y0 - y2) * d, tu[i]
-
-
-def find_period(pk, amp):
-    """Smallest P <= PMAX such that the second half of the peak sequence repeats with period P
-    to within max(1 % of the V1 amplitude, 1 mV).  None if aperiodic."""
-    q = pk[len(pk) // 2:]
-    tol = max(0.01 * amp, 1e-3)
-    for P in range(1, PMAX + 1):
-        if len(q) < max(3 * P, 40):
-            break
-        if np.max(np.abs(q[P:] - q[:-P])) < tol:
-            return P
-    return None
-
-
-def classify(t, v1, v2, vl, t0):
-    """Classify the trajectory after t0 (signals relative to vcm)."""
-    m = t >= t0
-    t, v1, v2, vl = t[m], v1[m], v2[m], vl[m]
-    if len(t) < 100:
-        return dict(cls="error")
-    res = {}
-    amp = float(np.ptp(v1))
-    res["v1pp"] = amp
-    res["v2pp"] = float(np.ptp(v2))
-    res["vlpp"] = float(np.ptp(vl))
-    res["v1min"], res["v1max"] = float(v1.min()), float(v1.max())
-    res["rail"] = bool(max(abs(v1).max(), abs(v2).max(), abs(vl).max()) > 1.0)
-    if amp < 5e-3:
-        res.update(cls="fixed-point", switches=0, period=None)
-        return res
-    # lobe switching: hysteretic sign of v1, threshold 25 % of the peak excursion
-    th = 0.25 * max(abs(v1.max()), abs(v1.min()))
-    state, switches = 0, 0
-    for x in v1[:: max(1, len(v1) // 200000)]:
-        sg = 1 if x > th else (-1 if x < -th else 0)
-        if sg != 0:
-            if state != 0 and sg != state:
-                switches += 1
-            state = sg
-    res["switches"] = switches
-    tu = np.linspace(t[0], t[-1], min(len(t), 400000))
-    vu = np.interp(tu, t, v1)
-    pk, tp = peaks(tu, vu)
-    res["npeaks"] = int(len(pk))
-    per = find_period(pk, amp) if len(pk) >= 40 else None
-    res["period"] = per
-    if per:
-        n = len(pk) // 2
-        k = (len(pk) - n - 1) // per
-        if k >= 1:
-            res["f_orbit_hz"] = float(k / (tp[n + k * per] - tp[n]))
-    if amp > 0.9 or res["rail"]:
-        res["cls"] = "large-cycle"
-    elif switches >= 4:
-        res["cls"] = "periodic-window" if per else "double-scroll"
-    elif switches == 0 and len(pk) > 3:
-        res["cls"] = ("periodic-%d" % per) if per else "single-scroll"
-    else:
-        res["cls"] = "transient/other"
-    # dominant spectral line of v1 (spiral frequency)
-    sp = np.abs(np.fft.rfft((vu - vu.mean()) * np.hanning(len(vu))))
-    fr = np.fft.rfftfreq(len(vu), tu[1] - tu[0])
-    res["fpeak_hz"] = float(fr[1 + np.argmax(sp[1:])])
-    hf = fr > 50e3
-    res["fspec_hz"] = float(fr[hf][np.argmax(sp[hf])]) if hf.any() else None   # spiral line
-    # mean spiral frequency: V1 maxima per second
-    res["fspiral_hz"] = float(len(pk) / (t[-1] - t[0]))
-    return res
-
-
 def run_one(a, tag):
     wd = os.path.join(a.outdir, tag)
     os.makedirs(wd, exist_ok=True)
@@ -259,7 +183,8 @@ def run_one(a, tag):
     p = subprocess.run(["ngspice", "-b", os.path.join(wd, "tb.sp")], capture_output=True, text=True)
     with open(os.path.join(wd, "ngspice.log"), "w") as f:
         f.write(p.stdout + p.stderr)
-    base = dict(tag=tag, code=a.code, corner=a.corner, temp=a.temp, vdd=a.vdd, seed=a.mm_seed)
+    base = dict(tag=tag, code=a.code, corner=a.corner, temp=a.temp, vdd=a.vdd, seed=a.mm_seed,
+                method=a.method, tmax=a.tmax)
     if a.op:
         try:
             d = np.loadtxt(os.path.join(wd, "op.txt"))
@@ -269,7 +194,8 @@ def run_one(a, tag):
         # wrdata writes (index, value) pairs
         v = d[1::2]
         r = dict(base, dv1=float(v[0] - v[3]), dv2=float(v[1] - v[3]), dvl=float(v[2] - v[3]), vcm=float(v[3]),
-                 rst=float(v[4]), rstb=float(v[5]), vbn=float(v[6]), idd=float(-v[7]))
+                 rst=float(v[4]), rstb=float(v[5]) if a.netlist == DEF_NETLIST else None,
+                 vbn=float(v[6]), idd=float(-v[7]))
         gp = os.path.join(wd, "gm.txt")
         if os.path.exists(gp):
             g = np.loadtxt(gp).reshape(-1)[1::2]
@@ -286,8 +212,11 @@ def run_one(a, tag):
     v1, v2, vl = d[:, 1] - vcm, d[:, 2] - vcm, d[:, 3] - vcm
     t0 = a.tsettle if a.tsettle else spice_time(a.tstop) / 3
     r = classify(t, v1, v2, vl, t0)
+    if t[-1] < 0.98 * spice_time(a.tstop):
+        # the transient ended early: the class of a truncated run is not valid
+        r["cls"] = "sim-error"
     w = t >= t0
-    r.update(base, vcm=float(vcm[-1]), vbr=float(d[-1, 9]), vbn=float(d[-1, 8]),
+    r.update(base, t0=t0, tstop=spice_time(a.tstop), t_end=float(t[-1]), vcm=float(vcm[-1]), vbr=float(d[-1, 9]), vbn=float(d[-1, 8]),
              idd=float(-d[w, 10].mean()), iddmax=float(-d[:, 10].min()),
              pad0pp=float(np.ptp(d[w, 11])), pad1pp=float(np.ptp(d[w, 12])),
              ua0pp=float(np.ptp(d[w, 5])), ua1pp=float(np.ptp(d[w, 6])))
@@ -306,9 +235,33 @@ def parse_codes(s):
     return [int(x) for x in s.split(",")]
 
 
+def selftest():
+    """Classify every fixture in sim/fixtures/ and compare with sim/fixtures/expected.json."""
+    fx = os.path.join(ROOT, "sim", "fixtures")
+    exp = json.load(open(os.path.join(fx, "expected.json")))
+    ok = 0
+    for name, e in exp["fixtures"].items():
+        z = np.load(os.path.join(fx, name + ".npz"))
+        v1, v2, vl = (z[k].astype(float) * float(z["lsb"]) for k in ("v1", "v2", "vl"))
+        t = float(z["t_start"]) + float(z["dt"]) * np.arange(len(v1))
+        r = classify(t, v1, v2, vl, t[0])
+        good = r["cls"] == e["cls"] and ("rail" not in e or r["rail"] == e["rail"])
+        if "first_half_cls" in e:
+            h = len(t) // 2
+            r1 = classify(t[:h], v1[:h], v2[:h], vl[:h], t[0])
+            good = good and r1["cls"] == e["first_half_cls"]
+        ok += good
+        print(f"{'PASS' if good else 'FAIL'}  {name:18s} expected {e['cls']:16s} got {r['cls']:16s} "
+              f"rail={r['rail']} switches={r.get('switches')} period={r.get('period')}")
+    print(f"selftest: {ok} of {len(exp['fixtures'])} fixtures classified as expected")
+    return 0 if ok == len(exp["fixtures"]) else 1
+
+
 def main():
+    if sys.argv[1:2] == ["selftest"]:
+        sys.exit(selftest())
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["run", "sweep", "corners", "mismatch"])
+    ap.add_argument("mode", choices=["run", "sweep", "corners", "mismatch", "selftest"])
     ap.add_argument("--code", type=int, default=128)
     ap.add_argument("--code2", type=int, default=None)
     ap.add_argument("--tswitch", type=float, default=None)
@@ -322,7 +275,7 @@ def main():
     ap.add_argument("--trst", type=float, default=30e-6)
     ap.add_argument("--tstop", default="3m")
     ap.add_argument("--tprint", default="100n", help="output step (linearized)")
-    ap.add_argument("--tmax", default="20n", help="maximum internal time step")
+    ap.add_argument("--tmax", default="20n", help="maximum internal time step (see sim/evidence/timestep_convergence.md)")
     ap.add_argument("--rstpwl", default=None, help="PWL body for rst_n (overrides --trst/--no-reset)")
     ap.add_argument("--mm-seed", type=int, default=None, help="enable PDK mismatch with this seed")
     ap.add_argument("--seeds", default=None, help="mode mismatch: comma list of seeds")
@@ -331,7 +284,9 @@ def main():
     ap.add_argument("--vdds", default="3.3", help="mode corners: comma list of supplies")
     ap.add_argument("--op", action="store_true", help="operating point only (with rst_n held low)")
     ap.add_argument("--tsettle", type=float, default=None)
-    ap.add_argument("--kick", type=float, default=0.0)
+    ap.add_argument("--kick", type=float, default=0.0, help="kick current into v1 [A], 100 ns long")
+    ap.add_argument("--tkick", type=float, default=None, help="kick start time [s] (default: 1 us after reset)")
+    ap.add_argument("--method", default="gear", choices=["gear", "trap"], help="ngspice integration method")
     ap.add_argument("--no-reset", action="store_true")
     ap.add_argument("--rst-edge", type=float, default=1e-8, help="rst_n rise time [s]")
     ap.add_argument("--tag", default=None)

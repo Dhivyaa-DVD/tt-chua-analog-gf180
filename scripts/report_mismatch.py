@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize the mismatch runs (scripts/mismatch_sims.sh) into sim/mismatch.md (+ code maps)."""
+"""Summarize the mismatch runs (scripts/mismatch_sims.sh) into sim/mismatch.md (+ code maps); run_all.sh copies them to sim/evidence/."""
 import glob
 import json
 import os
@@ -17,13 +17,13 @@ for f in ("mm_tt27.json", "mm_ssm40.json"):
 json.dump(stage1, open(os.path.join(S, "mm_stage1.json"), "w"), indent=1)
 rep = os.path.join(ROOT, "scripts", "report_sweep.py")
 subprocess.run([sys.executable, rep, os.path.join(S, "mm_stage1.json"), os.path.join(S, "mismatch_stage1"),
-                "Mismatch: codes 128, 152, 176, schematic netlist, 10 ms runs"], check=True)
+                "Mismatch: codes 128, 152, 176, schematic netlist, 10 ms runs, 20 ms for every run that is not in a terminal class after 10 ms"], check=True)
 trim = []
 for p in sorted(glob.glob(os.path.join(S, "mm_trim_*.json"))):
     trim += json.load(open(p))
 L = ["# Local mismatch (PDK sw_stat_mismatch = 1)", "",
      "Schematic netlist; every m = N device is one instance with par = N, so its mismatch is that of "
-     "N independent unit devices.  10 ms runs, classified over 3.3..10 ms.", ""]
+     "N independent unit devices.  10 ms runs, classified over 3.3..10 ms.  Every run that is not in a terminal class after 10 ms (fixed point, stopped, large cycle, one-lobe periodic) was run again for 20 ms (classified over 6.7..20 ms), and the 20 ms result is used.", ""]
 for corner, temp in (("typical", 27), ("ss", -40)):
     rs = [r for r in stage1 if r["corner"] == corner and r["temp"] == temp]
     if not rs:
@@ -47,10 +47,10 @@ for corner, temp in (("typical", 27), ("ss", -40)):
             L.append(f"  - Seed {sd}: chaotic codes found in the trim sweep 96..240 step 16 and the three "
                      f"codes: {', '.join(map(str, sorted(set(ch)))) or 'none'}.")
     L.append("")
-L.append("Code maps: `sim/mismatch_stage1.md`" + (", `sim/mismatch_trim.md`." if trim else "."))
+L.append("Code maps: `sim/evidence/mismatch_stage1.md`" + (", `sim/evidence/mismatch_trim.md`." if trim else "."))
 if trim:
     json.dump(trim, open(os.path.join(S, "mm_trim.json"), "w"), indent=1)
     subprocess.run([sys.executable, rep, os.path.join(S, "mm_trim.json"), os.path.join(S, "mismatch_trim"),
-                    "Mismatch trim sweep, codes 96..240 step 16, 10 ms runs"], check=True)
+                    "Mismatch trim sweep, codes 96..240 step 16, 10 ms runs, 20 ms for every run that is not in a terminal class after 10 ms"], check=True)
 open(os.path.join(S, "mismatch.md"), "w").write("\n".join(L) + "\n")
 print("\n".join(L))

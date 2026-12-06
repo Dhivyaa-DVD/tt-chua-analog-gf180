@@ -47,7 +47,7 @@ class Lay:
         tgt.append((layer, (x0, y0, x1, y1)))
 
     def hw(self, layer, x0, x1, y, w):
-        """horizontal wire centred on y"""
+        """horizontal wire centered on y"""
         self.r(layer, min(x0, x1) - 0, y - w / 2, max(x0, x1), y + w / 2)
 
     def vw(self, layer, x, y0, y1, w):
@@ -56,7 +56,7 @@ class Lay:
     def label(self, text, layer, x0, y0, x1, y1, port=None):
         self.labels.append((text, layer, (sn(x0), sn(y0), sn(x1), sn(y1)), port))
 
-    # -- vias (centred at x,y)
+    # -- vias (centered at x,y)
     def via1(self, x, y):
         h = PAD / 2
         self.r("metal1", x - h, y - h, x + h, y + h)
@@ -130,7 +130,7 @@ CUT_LAYERS = {"ndc", "pdc", "psc", "nsc", "pc", "via1", "via2", "via3"}
 
 # ---------------------------------------------------------------------------------------------
 class Dev:
-    """Result of a MOS placement: column x centres with their net tag, gate strips, bbox."""
+    """Result of a MOS placement: column x centers with their net tag, gate strips, bbox."""
 
     def __init__(self):
         self.cols = []      # (x, tag)
@@ -215,7 +215,7 @@ def tap(L, kind, x0, y0, x1, y1):
 
 def hires(L, x0, y0, w, length):
     """Vertical ppolyf_u_1k resistor; body from y0 to y0+length; returns (bottom_term, top_term)
-    as (x, y) centres of the metal1 contact heads."""
+    as (x, y) centers of the metal1 contact heads."""
     head = 0.61
     L.r("nhighres", x0, y0, x0 + w, y0 + length)
     L.r("poly", x0, y0 - head, x0 + w, y0)

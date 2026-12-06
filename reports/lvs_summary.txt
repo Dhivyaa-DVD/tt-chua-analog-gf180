@@ -1,8 +1,13 @@
-LVS source: /home/brianm/projects/embedded/chua-tapeout/analog-chua-gf180/gds/tt_um_chua_analog_gf180.gds (magic gds read + extract), reference: netlist/tt_um_chua_analog_gf180.spice
+LVS source: gds/tt_um_chua_analog_gf180.gds (magic gds read + extract), reference: netlist/tt_um_chua_analog_gf180.spice
 Final result: Circuits match uniquely.
 No property errors (strict W)
 total devices: layout 823, netlist 823
 DEVCHECK PASS: identical device sizes and counts
-Negative test (reference with MREF = 4 x W10/L8 instead of 40 x W1/L8):
+Negative test 1 (size error: reference with MREF = 4 x W10/L8 instead of 40 x W1/L8):
   netgen: Final result: Circuits match uniquely. / 1 property-error report(s)
   devcheck: DEVCHECK FAIL
+  REJECTED by devcheck.py
+Negative test 2 (two nets swapped: XR1 tail bias on ua[3], XDB tail bias on vbr):
+  netgen: Netlists do not match. / Final result: Top level cell failed pin matching.
+  devcheck: DEVCHECK PASS: identical device sizes and counts
+  REJECTED by netgen (netlists do not match)

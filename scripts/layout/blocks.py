@@ -37,7 +37,7 @@ def ota(L, x0, y0, p, xl=None, xr=None):
     x = xr (right: inn, out).  Returns ys of the branches, rails and bbox."""
     P = {}
     tl = p.get("tl", 8.0)
-    yg = y0 + 0.2                      # GND rail centre
+    yg = y0 + 0.2                      # GND rail center
     yA = y0 + 2.2
     units = p.get("units")
     if units:
@@ -220,7 +220,7 @@ def tie(L, xc, y0):
 
 def switch_pair(L, xc, y0, w):
     """Current-steering pair for one DAC bit, 2 fingers L=0.5: columns [VDD, dsrc, idac];
-    gate0 (dump, bn) at left, gate1 (steer, ui_in) centred at x = xc.
+    gate0 (dump, bn) at left, gate1 (steer, ui_in) centered at x = xc.
     Column levels (metal2): idac at y0-0.8, VDD at y0-1.6, dsrc pad at y0-2.4."""
     x0 = xc - 1.71
     d = mos(L, "n", x0, y0, w, 0.5, 2, ["V", "D", "I"], gate_groups=[[0], [1]], col_ext=2.6)
@@ -284,7 +284,7 @@ def unit_array(L, x0, y0, rows):
       metal2 drain strip per net at y-0.8 (spanning that net's columns),
       metal2 gate line at gy (via1 on the gate strip of every segment), full row.
     p-tap columns (psd, contact, metal1) between all slots, over the full array height.
-    Returns dict(rows=[dict(y, gnd_y, gate_y, d={net: [xa, xb]}, x1)], taps=[x centres], x1,
+    Returns dict(rows=[dict(y, gnd_y, gate_y, d={net: [xa, xb]}, x1)], taps=[x centers], x1,
                  ybot, ytop)."""
     sp = ua_slot_pitch()
     nslot = max(len(r) for r in rows)

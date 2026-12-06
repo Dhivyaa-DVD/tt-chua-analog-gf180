@@ -4,12 +4,13 @@ usage: report_sweep.py <summary.json> <out_prefix> [title]
 writes <out_prefix>.md (one code map per corner / temperature / seed, chaotic ranges) and
 <out_prefix>.png (class map).
 
-Classes come from sim_chua.classify():
+Classes come from chua_classify.classify():
   .  fixed point            p  periodic, one lobe        s  single scroll (chaotic, one lobe)
   D  double scroll (chaotic, lobe switching)
   w  periodic window: lobe switching, but the V1 peak sequence repeats exactly; small
      (V1 < 0.9 Vpp, no node more than 1 V from vcm)
   L  large rail-limited two-lobe limit cycle (V1 > 0.9 Vpp or a node more than 1 V from vcm)
+  x  stopped: V1 moved in the window but is at rest (< 5 mV) in its last 10 %
   ?  1..3 lobe switches in the window       E  simulation error
 """
 import collections
@@ -23,11 +24,11 @@ import matplotlib.pyplot as plt          # noqa: E402
 import matplotlib.patches as mp          # noqa: E402
 
 AB = {"fixed-point": ".", "single-scroll": "s", "double-scroll": "D", "periodic-window": "w",
-      "large-cycle": "L", "transient/other": "?", "sim-error": "E", "error": "E"}
-ORDER = [".", "p", "s", "D", "w", "L", "?", "E"]
+      "large-cycle": "L", "stopped": "x", "transient/other": "?", "sim-error": "E", "error": "E"}
+ORDER = [".", "p", "s", "D", "w", "L", "x", "?", "E"]
 NAMES = ["fixed point", "periodic (one lobe)", "single scroll", "double scroll", "periodic window",
-         "large rail cycle", "other", "sim error"]
-COLORS = ["#dddddd", "#8fb3d9", "#f2c14e", "#d1495b", "#7b4fa0", "#555555", "#ffffff", "#000000"]
+         "large rail cycle", "stopped", "other", "sim error"]
+COLORS = ["#dddddd", "#8fb3d9", "#f2c14e", "#d1495b", "#7b4fa0", "#555555", "#2a9d8f", "#ffffff", "#000000"]
 CHAOS = ("s", "D")
 
 
@@ -53,7 +54,7 @@ def ranges(codes, step):
 def main():
     d = json.load(open(sys.argv[1]))
     out = sys.argv[2]
-    title = sys.argv[3] if len(sys.argv) > 3 else "behaviour vs DAC code"
+    title = sys.argv[3] if len(sys.argv) > 3 else "behavior vs DAC code"
     by = collections.defaultdict(dict)
     for r in d:
         key = (r.get("corner", "typical"), r.get("temp", 27), r.get("vdd", 3.3), r.get("seed"))
@@ -70,7 +71,8 @@ def main():
              "One character per code, codes " + f"{codes[0]}..{codes[-1]} step {step}.", "",
              "Legend: `.` fixed point, `p` periodic (one lobe), `s` single scroll (chaotic), "
              "`D` double scroll (chaotic), `w` periodic window (lobe switching, exactly periodic, small), "
-             "`L` large rail-limited cycle, `?` other, `E` simulation error.", "",
+             "`L` large rail-limited cycle, `x` stopped (at rest in the last 10 % of the window), `?` other, "
+             "`E` simulation error.", "",
              hdr + " code map | chaotic codes (s, D) | n chaotic | code 128 |",
              "|" + "---|" * (hdr.count("|") - 1 + 4)]
     img = np.zeros((len(keys), len(codes)))
@@ -86,7 +88,7 @@ def main():
         img[i] = [ORDER.index(ab(row[c]["cls"])) if c in row else ORDER.index("E") for c in codes]
     allc = set.intersection(*chaos_sets) if chaos_sets else set()
     anyc = set.union(*chaos_sets) if chaos_sets else set()
-    lines += ["", f"Codes chaotic in every row: {ranges(sorted(allc), step)} ({len(allc)} codes).",
+    lines += ["", f"Codes chaotic in every row: {ranges(sorted(allc), step)} ({len(allc)} code{'' if len(allc) == 1 else 's'}).",
               f"Codes chaotic in at least one row: {ranges(sorted(anyc), step)}.",
               f"Rows with at least one chaotic code: {sum(1 for s in chaos_sets if s)} of {len(keys)}."]
     cnt = collections.Counter(ab(r["cls"]) for k in keys for r in by[k].values())

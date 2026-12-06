@@ -2,7 +2,7 @@
 <report-database>
  <description/>
  <original-file/>
- <generator>drc: script='/home/brianm/projects/embedded/chua-tapeout/tools/pdk-precheck/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc'</generator>
+ <generator>drc: script='$PDK_ROOT/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc'</generator>
  <top-cell>tt_um_chua_analog_gf180</top-cell>
  <tags>
  </tags>

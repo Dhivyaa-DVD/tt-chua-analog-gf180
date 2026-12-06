@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Chua chaotic oscillator, analog gm-C, 8-bit static DAC-tuned R (GF180)"
-  author:       "Chua tapeout team"
+  author:       "Chaos Chip: Theresa O'Connor, Anvita Nagarkar, Dhivyaa Devarajan, Simarit Seera, Brian McDermott"
   discord:      ""
   description:  "Transistor-level Chua double-scroll oscillator (OTA-C) with an asynchronous 8-bit current DAC setting the coupling resistor"
   language:     "Analog"
@@ -47,7 +47,7 @@ pinout:
   uio[6]: ""
   uio[7]: ""
 
-  ua[0]: "V1 (buffered, centred at ~1.98 V)"
+  ua[0]: "V1 (buffered, centered at ~1.98 V)"
   ua[1]: "V2 (buffered)"
   ua[2]: "VL inductor-current proxy (buffered)"
   ua[3]: "bias node vbn (observe, or trim: sink/source a few uA to scale all currents)"

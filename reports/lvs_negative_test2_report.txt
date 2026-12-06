@@ -1,0 +1,196 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Circuit 1 cell ppolyf_u_1k and Circuit 2 cell ppolyf_u_1k are black boxes.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u_1k is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u_1k                     |Circuit 2: ppolyf_u_1k                     
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u_1k and ppolyf_u_1k are equivalent.
+Flattening unmatched subcell ota_r in circuit tt_um_chua_analog_gf180 (1)(2 instances)
+Flattening unmatched subcell ota_gb in circuit tt_um_chua_analog_gf180 (1)(1 instance)
+Flattening unmatched subcell ota_da in circuit tt_um_chua_analog_gf180 (1)(1 instance)
+Flattening unmatched subcell ota_ga in circuit tt_um_chua_analog_gf180 (1)(1 instance)
+Flattening unmatched subcell ota_gl in circuit tt_um_chua_analog_gf180 (1)(1 instance)
+Flattening unmatched subcell ota_buf in circuit tt_um_chua_analog_gf180 (1)(3 instances)
+
+Cell tt_um_chua_analog_gf180 (0) disconnected node: clk
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ena
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[4]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[5]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[6]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[7]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[0]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[1]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[2]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[3]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[4]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[5]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[6]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[7]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[0]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[1]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[2]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[3]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[4]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[5]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[6]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[7]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[4]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[5]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[6]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[7]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ena
+Cell tt_um_chua_analog_gf180 (1) disconnected node: clk
+Class tt_um_chua_analog_gf180 (0):  Merged 683 parallel devices.
+Class tt_um_chua_analog_gf180 (0):  Merged 8 series devices.
+Class tt_um_chua_analog_gf180 (1):  Merged 8 series devices.
+Cell tt_um_chua_analog_gf180 (0) disconnected node: clk
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ena
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[4]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[5]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[6]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[7]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[0]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[1]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[2]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[3]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[4]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[5]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[6]
+Cell tt_um_chua_analog_gf180 (0) disconnected node: uio_in[7]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[0]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[1]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[2]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[3]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[4]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[5]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[6]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: uio_in[7]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[4]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[5]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[6]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[7]
+Cell tt_um_chua_analog_gf180 (1) disconnected node: ena
+Cell tt_um_chua_analog_gf180 (1) disconnected node: clk
+Subcircuit summary:
+Circuit 1: tt_um_chua_analog_gf180         |Circuit 2: tt_um_chua_analog_gf180         
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (769->96)                        |nfet_03v3 (769->96)                        
+pfet_03v3 (43->33)                         |pfet_03v3 (43->33)                         
+ppolyf_u_1k (11->3)                        |ppolyf_u_1k (11->3)                        
+Number of devices: 132                     |Number of devices: 132                     
+Number of nets: 82                         |Number of nets: 82                         
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: tt_um_chua_analog_gf180         |Circuit 2: tt_um_chua_analog_gf180         
+
+---------------------------------------------------------------------------------------
+Net: a_101968_43248#                       |Net: ota_da:DA/tail                        
+  nfet_03v3/(1|3) = 3                      |  nfet_03v3/(1|3) = 3                      
+                                           |                                           
+Net: a_103168_37404#                       |Net: ota_gb:DB/tail                        
+  nfet_03v3/(1|3) = 3                      |  nfet_03v3/(1|3) = 3                      
+                                           |                                           
+Net: a_103168_31283#                       |Net: ota_r:R1/tail                         
+  nfet_03v3/(1|3) = 3                      |  nfet_03v3/(1|3) = 3                      
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: tt_um_chua_analog_gf180         |Circuit 2: tt_um_chua_analog_gf180         
+-------------------------------------------|-------------------------------------------
+rst_n                                      |rst_n                                      
+VDPWR                                      |VDPWR                                      
+uio_oe[2]                                  |uio_oe[7] **Mismatch**                     
+uio_oe[5]                                  |uio_oe[6] **Mismatch**                     
+uio_out[2]                                 |uio_oe[5] **Mismatch**                     
+uio_out[1]                                 |uio_oe[4] **Mismatch**                     
+uio_oe[4]                                  |uio_oe[3] **Mismatch**                     
+uo_out[7]                                  |uio_oe[2] **Mismatch**                     
+uo_out[1]                                  |uio_oe[1] **Mismatch**                     
+uio_oe[7]                                  |uio_oe[0] **Mismatch**                     
+uio_out[4]                                 |uio_out[7] **Mismatch**                    
+uo_out[6]                                  |uio_out[6] **Mismatch**                    
+uio_out[3]                                 |uio_out[5] **Mismatch**                    
+uo_out[3]                                  |uio_out[4] **Mismatch**                    
+uo_out[0]                                  |uio_out[3] **Mismatch**                    
+uio_oe[6]                                  |uio_out[2] **Mismatch**                    
+uio_out[7]                                 |uio_out[1] **Mismatch**                    
+uo_out[5]                                  |uio_out[0] **Mismatch**                    
+uio_out[5]                                 |uo_out[7] **Mismatch**                     
+uio_out[6]                                 |uo_out[6] **Mismatch**                     
+uio_oe[3]                                  |uo_out[5] **Mismatch**                     
+uio_oe[1]                                  |uo_out[4] **Mismatch**                     
+uo_out[4]                                  |uo_out[3] **Mismatch**                     
+uio_oe[0]                                  |uo_out[2] **Mismatch**                     
+uo_out[2]                                  |uo_out[1] **Mismatch**                     
+uio_out[0]                                 |uo_out[0] **Mismatch**                     
+ui_in[2]                                   |ui_in[7] **Mismatch**                      
+ui_in[5]                                   |ui_in[6] **Mismatch**                      
+ui_in[4]                                   |ui_in[5] **Mismatch**                      
+ui_in[3]                                   |ui_in[4] **Mismatch**                      
+ui_in[1]                                   |ui_in[3] **Mismatch**                      
+ui_in[6]                                   |ui_in[2] **Mismatch**                      
+ui_in[0]                                   |ui_in[1] **Mismatch**                      
+ui_in[7]                                   |ui_in[0] **Mismatch**                      
+ua[2]                                      |ua[2]                                      
+ua[1]                                      |ua[1]                                      
+ua[0]                                      |ua[0]                                      
+ua[3]                                      |ua[3]                                      
+VGND                                       |VGND                                       
+clk                                        |clk                                        
+ena                                        |ena                                        
+ua[4]                                      |ua[4]                                      
+ua[5]                                      |ua[5]                                      
+ua[6]                                      |ua[6]                                      
+ua[7]                                      |ua[7]                                      
+uio_in[0]                                  |uio_in[0]                                  
+uio_in[1]                                  |uio_in[1]                                  
+uio_in[2]                                  |uio_in[2]                                  
+uio_in[3]                                  |uio_in[3]                                  
+uio_in[4]                                  |uio_in[4]                                  
+uio_in[5]                                  |uio_in[5]                                  
+uio_in[6]                                  |uio_in[6]                                  
+uio_in[7]                                  |uio_in[7]                                  
+---------------------------------------------------------------------------------------
+Cell pin lists for tt_um_chua_analog_gf180 and tt_um_chua_analog_gf180 altered to match.
+Device classes tt_um_chua_analog_gf180 and tt_um_chua_analog_gf180 are equivalent.
+
+Final result: Top level cell failed pin matching.

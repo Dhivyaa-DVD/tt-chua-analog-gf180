@@ -72,30 +72,53 @@ np.savetxt(os.path.join(OUT, f"{pre}_nominal_128.csv"),
            np.column_stack([t[k], nom["v1"][k], nom["v2"][k], nom["vl"][k], nom["ua0"][k], nom["ua1"][k], nom["ua2"][k]]),
            delimiter=",", header="t,v1-vcm,v2-vcm,vl-vcm,ua0,ua1,ua2", fmt="%.6e")
 
-# sensitivity
-kk = load(f"{pre}_nom128_kick")
-n = min(len(t), len(kk["t"]))
-tt = t[:n]
-dv = np.abs(nom["v1"][:n] - np.interp(tt, kk["t"], kk["v1"]))
-tk = 30e-6 + (1e-6 if pre == "ev" else 2e-6)
-idx = np.where((tt > tk) & (dv > 0.1))[0]
-tdiv = float(tt[idx[0]]) if len(idx) else None
-early = (tt > tk + 2e-6) & (tt < tk + 20e-6)
-ev["sensitivity"] = dict(kick="1 nA x 100 ns into v1 at %.0f us (dV ~ 25 uV on C1 = 4 pF)" % (tk * 1e6),
-                         dv_initial=float(np.median(dv[early])) if early.any() else None,
-                         t_diverge_100mV_ms=tdiv * 1e3 if tdiv else None,
-                         max_dv_after=float(dv[tt > 2e-3].max()),
-                         lobe_switches_kick=lobe_switches(kk["t"], kk["v1"], t0)[0])
-fig, ax = plt.subplots(2, 1, figsize=(12, 7), sharex=True)
-ax[0].plot(tt * 1e3, nom["v1"][:n], lw=0.5, label="run A (no kick)")
-ax[0].plot(kk["t"] * 1e3, kk["v1"], lw=0.5, label="run B (1 nA x 100 ns kick)", alpha=0.8)
+# sensitivity to initial conditions: run A has a zero-amplitude kick source and run B a 1 nA x 100 ns
+# kick into v1 at TK, on the attractor.  Both runs have the same time-step breakpoints, so they are
+# identical before TK.  A periodic control code gets the same kick and must not diverge.
+TK = 4e-3
+
+
+def sens(tag_a, tag_b):
+    A, B = load(tag_a), load(tag_b)
+    n = min(len(A["t"]), len(B["t"]))
+    tt = A["t"][:n]
+    va, vb = A["v1"][:n], np.interp(tt, B["t"], B["v1"])
+    dv = np.abs(va - vb)
+    idx = np.where((tt > TK) & (dv > 0.1))[0]
+    tdiv = float(tt[idx[0]] - TK) if len(idx) else None
+    early = (tt > TK + 2e-6) & (tt < TK + 20e-6)
+    late = (tt >= TK + 1e-3) & (tt <= TK + 2e-3)
+    return dict(tt=tt, va=va, vb=vb, dv=dv, tdiv=tdiv, res=dict(
+        cls=A["res"]["cls"], kick_time_ms=TK * 1e3,
+        max_dv_before_kick_V=float(dv[tt < TK].max()),
+        dv_after_kick_V=float(np.median(dv[early])),
+        t_diverge_100mV_after_kick_ms=tdiv * 1e3 if tdiv else None,
+        max_dv_after_kick_V=float(dv[tt > TK].max()),
+        corr_v1_1_to_2ms_after_kick=float(np.corrcoef(va[late], vb[late])[0, 1]),
+        window_end_ms=float(tt[-1] * 1e3)))
+
+
+S = sens(f"{pre}_nom128", f"{pre}_nom128_kick")
+C = sens(f"{pre}_ctl040", f"{pre}_ctl040_kick")
+ev["sensitivity"] = dict(kick="1 nA x 100 ns into v1 at %.0f ms, on the attractor (dV ~ 25 uV on C1 = 4 pF)" % (TK * 1e3),
+                         code128=S["res"], control_code40=C["res"])
+fig, ax = plt.subplots(3, 1, figsize=(12, 9))
+w = (S["tt"] > TK - 0.1e-3) & (S["tt"] < TK + 1e-3)
+ax[0].plot((S["tt"][w] - TK) * 1e3, S["va"][w], lw=0.6, label="run A (no kick)")
+ax[0].plot((S["tt"][w] - TK) * 1e3, S["vb"][w], lw=0.6, label="run B (1 nA x 100 ns kick)", alpha=0.8)
 ax[0].set_ylabel("V1-vcm [V]"); ax[0].legend(fontsize=8)
-ax[0].set_title("sensitivity to initial conditions")
-ax[1].semilogy(tt * 1e3, np.maximum(dv, 1e-9), lw=0.5)
+ax[0].set_title(f"code 128 ({S['res']['cls']}): kick at {TK*1e3:.0f} ms on the attractor")
+for d, lab in ((S, "code 128"), (C, f"control code 40 ({C['res']['cls']})")):
+    m = d["tt"] > TK - 0.1e-3
+    ax[1].semilogy((d["tt"][m] - TK) * 1e3, np.maximum(d["dv"][m], 1e-9), lw=0.5, label=lab)
 ax[1].axhline(0.1, color="r", lw=0.5)
-ax[1].set_xlabel("t [ms]"); ax[1].set_ylabel("|V1A - V1B| [V]")
-if tdiv:
-    ax[1].axvline(tdiv * 1e3, color="r", lw=0.5)
+if S["tdiv"]:
+    ax[1].axvline(S["tdiv"] * 1e3, color="r", lw=0.5)
+ax[1].set_xlabel("t - t_kick [ms]"); ax[1].set_ylabel("|V1A - V1B| [V]"); ax[1].legend(fontsize=8)
+w = (C["tt"] > TK - 0.1e-3) & (C["tt"] < TK + 0.2e-3)
+ax[2].plot((C["tt"][w] - TK) * 1e3, C["va"][w], lw=0.6, label="control A")
+ax[2].plot((C["tt"][w] - TK) * 1e3, C["vb"][w], lw=0.6, label="control B (kick)", alpha=0.8)
+ax[2].set_xlabel("t - t_kick [ms]"); ax[2].set_ylabel("V1-vcm [V]"); ax[2].legend(fontsize=8)
 fig.tight_layout(); fig.savefig(os.path.join(OUT, f"{pre}_sensitivity.png"), dpi=110); plt.close(fig)
 
 if pre == "ev":
@@ -139,12 +162,12 @@ if pre == "ev":
         a_.plot(r["t"] * 1e3, r["ua3"], lw=0.8, label="vbn (ua[3])")
         a_.plot(r["t"] * 1e3, r["idd"] * 1e3, lw=0.8, label="IDD [mA]")
         a_.set_title(f"{tag}: {r['res']['cls']}"); a_.legend(fontsize=7); a_.set_xlabel("t [ms]")
-        ev["startup"][tag] = dict(cls=r["res"]["cls"], rail=bool(r["res"].get("rail")),
+        ev["startup"][tag] = dict(cls=r["res"]["cls"], rail=bool(r["res"].get("rail")), v1pp=r["res"]["v1pp"],
                                   idd_max_mA=float(r["idd"].max() * 1e3), idd_end_uA=float(r["idd"][-1] * 1e6),
                                   vcm_end=float(r["vcm"][-1]), vbn_end=float(r["ua3"][-1]))
     for tag in ["ev_start_noreset_ff_85"]:
         r = load(tag)
-        ev["startup"][tag] = dict(cls=r["res"]["cls"], rail=bool(r["res"].get("rail")),
+        ev["startup"][tag] = dict(cls=r["res"]["cls"], rail=bool(r["res"].get("rail")), v1pp=r["res"]["v1pp"],
                                   idd_max_mA=float(r["idd"].max() * 1e3), idd_end_uA=float(r["idd"][-1] * 1e6))
     fig.tight_layout(); fig.savefig(os.path.join(OUT, "ev_startup.png"), dpi=110); plt.close(fig)
 

@@ -14,3 +14,11 @@ scripts/__pycache__/
 gds/*.v
 *.ext
 __pycache__/
+# working copies of the simulation summaries: the curated copies are in sim/evidence/
+/sim/*.json
+/sim/*.md
+/sim/*.png
+/sim/*.log
+/sim/*.txt
+# run logs
+*.log

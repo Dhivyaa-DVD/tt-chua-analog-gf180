@@ -3,8 +3,9 @@
 #   GDS vs .mag XOR, tap distance (20 um), supply connectivity of every tap.
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-source "$ROOT/../tools/env.sh"
-KP="$ROOT/../tools/venv-precheck/bin/python"     # python with the klayout module
+TOOLS_ROOT="${TOOLS_ROOT:-$ROOT/../tools}"   # umbrella toolchain (tools/env.sh, venvs, PDK)
+source "$TOOLS_ROOT/env.sh"
+KP="$TOOLS_ROOT/venv-precheck/bin/python"     # python with the klayout module
 B="$ROOT/build/xor"; rm -rf "$B"; mkdir -p "$B"
 cat > "$B/w.tcl" <<TCL
 load $ROOT/mag/tt_um_chua_analog_gf180.mag

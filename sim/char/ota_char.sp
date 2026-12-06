@@ -5,11 +5,16 @@
 .lib $PDK_ROOT/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
 .include ../../netlist/tt_um_chua_analog_gf180.spice
 VDD vdd 0 3.3
-* bias reference copy (6 x 40k + 40-unit diode)
-XRB0 vdd vbn 0 ppolyf_u_1k r_width=1u r_length=240u
+* bias reference copy, as in the netlist: 6 x ppolyf_u_1k W1/L40 in series into the 40-unit diode MREF
+XRB0 vdd rb1 0 ppolyf_u_1k r_width=1u r_length=40u
+XRB1 rb1 rb2 0 ppolyf_u_1k r_width=1u r_length=40u
+XRB2 rb2 rb3 0 ppolyf_u_1k r_width=1u r_length=40u
+XRB3 rb3 rb4 0 ppolyf_u_1k r_width=1u r_length=40u
+XRB4 rb4 rb5 0 ppolyf_u_1k r_width=1u r_length=40u
+XRB5 rb5 vbn 0 ppolyf_u_1k r_width=1u r_length=40u
 XMREF vbn vbn 0 0 nfet_03v3 w=1u l=8u m=40
-* R-OTA bias at code 128: I = (96+128)*Iu/11 ; Iu measured from vbn
-XMDAC ia vbn 0 0 nfet_03v3 w=1u l=8u m=224
+* R-OTA bias at code 128: I(idac) = (128 + 128) units at vbn, mirrored 11:1 to vbr
+XMDAC ia vbn 0 0 nfet_03v3 w=1u l=8u m=256
 XMPD ia ia vdd vdd pfet_03v3 w=4u l=4u m=11
 XMPO vbr ia vdd vdd pfet_03v3 w=4u l=4u m=1
 XMND vbr vbr 0 0 nfet_03v3 w=1u l=8u m=16

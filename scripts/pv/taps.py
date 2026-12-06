@@ -1,4 +1,4 @@
-# Tap-distance and guard-ring check (adapted from the design review). usage: taps.py <gds>
+# Tap-distance and guard-ring check. usage: taps.py <gds>
 import klayout.db as kdb, sys
 ly = kdb.Layout(); ly.read(sys.argv[1]); top = ly.top_cell(); dbu = ly.dbu
 def R(l, d=0):

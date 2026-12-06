@@ -3,7 +3,7 @@
 
 Every OTA is a square-law differential pair: output current
     dI = (Iss/(2 Vov^2)) * v * sqrt(4 Vov^2 - v^2), clipped at +-Iss beyond |v| = sqrt(2) Vov,
-small-signal gm = Iss / Vov.  Finite output conductance is modelled as a parallel loss on each node.
+small-signal gm = Iss / Vov.  Finite output conductance is modeled as a parallel loss on each node.
 
 Usage: behav_model.py [sweep|nominal]
 """

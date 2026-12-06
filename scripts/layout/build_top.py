@@ -36,7 +36,7 @@ for i in range(8):
 
 STRIPES = [("VDPWR", 1.0), ("VGND", 4.0), ("VDPWR", 352.0), ("VGND", 356.0),
            ("VDPWR", 600.0), ("VGND", 604.0), ("VDPWR", 703.0), ("VGND", 707.0)]
-SX = {}  # stripe centres per net
+SX = {}  # stripe centers per net
 for n, x in STRIPES:
     SX.setdefault(n, []).append(x + 1.0)
 
