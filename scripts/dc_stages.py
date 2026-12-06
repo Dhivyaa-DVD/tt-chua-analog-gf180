@@ -5,7 +5,8 @@
       P1: equilibria and their stability.  For each condition (corner:temp:vdd[:seed]):
       1. DC sweep of V1 - vcm forced by a source (V2 and VL free): every zero of the source current
          is an equilibrium of the full circuit.
-      2. .op with .nodeset at each zero gives the equilibrium (all nodes).
+      2. .op with V1 - vcm forced at each zero (two Newton steps on the source current) gives the
+         equilibrium (all nodes; residual current in the result).
       3. AC at 10 kHz with V1, V2, VL held at the equilibrium: the 3x3 admittance Y = A - jwC gives
          the Jacobian J = C^-1 A of C dv/dt = F(v) (behav_model.jacobian) and its eigenvalues.
       4. Transient (trap, largest step 20 ns, 1 ms) from the .op solution with V1 offset by 10 uV:
@@ -98,15 +99,23 @@ def equil(cond, wd):
     eqs = []
     for n, z in enumerate(zs):
         e = dict(dv1_sweep=z["dv1"], slope_sweep_S=z["slope"])
-        # 2. exact equilibrium
-        d = H + "\n".join([f".nodeset v(xdut.v1)={z['vcm'] + z['dv1']:.6f} v(xdut.v2)={z['v2']:.6f} v(xdut.vl)={z['vl']:.6f}",
-                           ".control", "set num_threads=1", "set numdgt=12", "op",
-                           "print v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm)", ".endc", ".end"]) + "\n"
-        out = ngspice(d, wd, f"op{n}")
-        q = [grab(out, f"v(xdut.{x})") for x in ("v1", "v2", "vl", "vcm")]
-        if None in q:
+        # 2. exact equilibrium: V1 - vcm forced at the zero of the sweep, refined by two Newton steps
+        #    on the source current (a free .op with .nodeset can fall into another equilibrium)
+        x, q, res_i = z["dv1"], None, None
+        for it in range(3):
+            d = H + "\n".join([VREF, f"VF1 xdut.v1 vref DC {x:.12f}", ".control", "set num_threads=1", "set numdgt=12", "op",
+                               "print v(xdut.v1) v(xdut.v2) v(xdut.vl) v(xdut.vcm) i(VF1)", ".endc", ".end"]) + "\n"
+            out = ngspice(d, wd, f"op{n}_{it}")
+            q = [grab(out, f"v(xdut.{v})") for v in ("v1", "v2", "vl", "vcm")]
+            res_i = grab(out, "i(vf1)")
+            if None in q or res_i is None:
+                break
+            if it < 2:
+                x -= res_i / z["slope"]
+        if q is None or None in q or res_i is None:
             eqs.append(dict(e, error="op failed")); continue
-        e.update(v1=q[0], v2=q[1], vl=q[2], vcm=q[3], dv1=q[0] - q[3], dv2=q[1] - q[3], dvl=q[2] - q[3])
+        e.update(v1=q[0], v2=q[1], vl=q[2], vcm=q[3], dv1=q[0] - q[3], dv2=q[1] - q[3], dvl=q[2] - q[3],
+                 residual_A=res_i)
         e["op_matches_sweep"] = bool(abs(e["dv1"] - z["dv1"]) < 0.01)
         # 3. admittance matrix at the equilibrium
         L = [f"VF1 xdut.v1 0 DC {q[0]:.10f} AC 0", f"VF2 xdut.v2 0 DC {q[1]:.10f} AC 0",

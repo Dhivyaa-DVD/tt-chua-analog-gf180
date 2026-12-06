@@ -31,6 +31,10 @@
 #   equilmm     the same for every mismatch die at code 128                                     (P1)
 #   dcmc        DC Monte Carlo, 1000 dice; gcode: G of the R OTA against the code
 #   dac         DAC monotonicity under mismatch, 64 seeds at typical 27
+#   limcorners  nominal DC parameters (limiter threshold) per corner; mmparams: the same per mismatch die
+#   map         dcmc -> edge margins and sensitivity ranking (needs dcmc, gcode and the code sweep)
+# Bookkeeping: area (gate area by block, new and legacy core), pick (cases for persist, kick, tstep),
+#   report (scripts/report_stability.py: report.md, acceptance.json)
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TOOLS_ROOT="${TOOLS_ROOT:-$ROOT/../tools}"   # umbrella toolchain (tools/env.sh, venvs, PDK)
@@ -110,6 +114,29 @@ equilmm)
 dcmc)
   $AN "$PY" scripts/dc_stages.py dcmc --seeds 1:1000 --netlist "$NL" --jobs "$J" --tmp "$R/dc" --out "$E/dcmc.json"
   $AN "$PY" scripts/dc_stages.py gcode --netlist "$NL" --tmp "$R/dc" --out "$E/gcode.json" ;;
+limcorners)
+  # nominal limiter threshold and DC parameters per corner (3.3 V)
+  C="$(for c in typical ff ss fs sf; do for t in -40 27 85; do printf "%s:%s:3.3," $c $t; done; done)"
+  $AN "$PY" scripts/dc_stages.py params --conds "${C%,}" --netlist "$NL" --jobs "$J" --tmp "$R/dc" --out "$E/limiter_corners.json" ;;
+mmparams)
+  # DC parameters of every mismatch die (for the persist pick and the check of the dcmc mapping)
+  C="$("$PY" -c "import json; print(','.join(f\"{r['corner']}:{r['temp']}:{r['vdd']}:{r['seed']}\" for r in json.load(open('$E/mismatch.json'))))")"
+  $AN "$PY" scripts/dc_stages.py params --conds "$C" --netlist "$NL" --jobs "$J" --tmp "$R/dc" --out "$E/mm_params.json" ;;
+map)
+  # dcmc -> edge margins; nominal edges at typical 27 C from the code sweep
+  EDG="$("$PY" -c "
+import sys; sys.path.insert(0, 'scripts')
+import report_stability as rs
+e = rs.edges_of(rs.runs_vn(rs.Ev('$E')), 'typical', 27); print(f\"{e['lo']['edge']},{e['hi']['edge']}\")")"
+  "$PY" scripts/dc_stages.py map --dcmc "$E/dcmc.json" --gcode "$E/gcode.json" --edges "$EDG" --out "$E/dcmc_map.json" ;;
+area)
+  "$PY" scripts/gen_netlist.py --area --json "$E/area.json"
+  git show "${LEGACY_REF:-main}:netlist/tt_um_chua_analog_gf180.spice" > "$R/legacy.spice"
+  "$PY" scripts/gen_netlist.py --area-of "$R/legacy.spice" --json "$E/area_legacy.json" ;;
+pick)
+  "$PY" scripts/report_stability.py --dir "$E" --pick ;;
+report)
+  "$PY" scripts/report_stability.py --dir "$E" ;;
 dac)
   $AN "$PY" scripts/dac_mc.py --netlist "$NL" --seeds 1:64 --jobs "$J" --tmp "$R" --out "$E/dac_mc.json" ;;
 *)

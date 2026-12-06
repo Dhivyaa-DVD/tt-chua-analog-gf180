@@ -316,7 +316,7 @@ def main():
     if eq:
         out += ["## Equilibria (P1)", "",
                 "DC sweep of V1 forced against a buffered copy of vcm (V2, VL free): every zero of the source current is "
-                "an equilibrium. Each one: `.op` from a `.nodeset`, AC admittance matrix at 10 kHz with V1, V2, VL held "
+                "an equilibrium. Each one: `.op` with V1 forced at the zero (two Newton steps), AC admittance matrix at 10 kHz with V1, V2, VL held "
                 "(Jacobian J = C^-1 A, `behav_model.jacobian`), transient (trap, 20 ns, 1 ms) from the equilibrium with "
                 "V1 + 10 µV. Growth rate = ln 10 over the time from 0.1 mV to 1 mV of |V1 - V1eq|.", ""]
 
