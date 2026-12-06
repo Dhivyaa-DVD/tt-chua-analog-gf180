@@ -23,12 +23,12 @@ CFG = {
     # 5-transistor OTAs: NMOS pair (pw/pl; pw2 = second input device if it differs), PMOS load
     # (lw/ll), tail = number of unit devices (or tw/tl for a single wide tail device).
     "otas": {
-        "ota_gb":  dict(pw=3.5, pl=8.0, lw=2.0, ll=8.0, tail=7),    # |Gb| ~ 0.75 G0, saturates at ~0.28 V
-        "ota_da":  dict(pw=16.0, pl=2.0, lw=1.0, ll=8.0, tail=3),   # breakpoint pair (weak inversion), Ga-Gb
+        "ota_gb":  dict(pw=1.5, pl=8.0, lw=4.0, ll=8.0, tail=10),   # |Gb| ~ 0.5 G0 (outer slope), strong inversion
+        "ota_da":  dict(pw=12.0, pl=8.0, lw=4.0, ll=8.0, tail=8),   # breakpoint pair (moderate inversion, E1 ~ 0.14 V), Ga-Gb
         "ota_ga":  dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, tail=16),   # gyrator V2 -> VL (G0)
-        "ota_gl":  dict(pw=6.0, pl=8.0, lw=12.0, ll=8.0, tail=48),  # gyrator VL -> V2 (3 G0)
+        "ota_gl":  dict(pw=6.0, pl=8.0, lw=12.0, ll=8.0, tail=52),  # gyrator VL -> V2
         "ota_buf": dict(pw=8.0, pl=1.0, lw=20.0, ll=2.0, tail=8, tw=5.0, tl=2.0),  # output buffers (~40 uA)
-        "ota_r":   dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, tail=16),   # tail at vbr (DAC-controlled)
+        "ota_r":   dict(pw=1.8, pl=8.0, lw=12.0, ll=8.0, tail=16),  # tail at vbr (DAC); wide PMOS load for headroom
     },
     # Core instances: name -> [ota, inp, inn, out, bias].  Output current = gm*(inp-inn) into out.
     # Bias "vbn" is the reference node (ua[3]); "vbr" is the DAC-controlled R bias.
@@ -44,12 +44,12 @@ CFG = {
     # in strong inversion (flat to 0.3 % over 1.7..2.3 V).  MIM is not usable: on gf180mcuD it is an
     # M4-M5 device and Metal5 is forbidden in Tiny Tapeout projects.  Unit = W10/L10 = 0.40 pF.
     "cap_unit": dict(w=10.0, l=10.0),
-    "caps": {"C1": ["v1", 10], "C2": ["v2", 100], "CL": ["vl", 13], "CVCM": ["vcm", 5]},
+    "caps": {"C1": ["v1", 10], "C2": ["v2", 100], "CL": ["vl", 10], "CVCM": ["vcm", 5]},
     "res_unit": dict(w=1.0, l=40.0),   # ppolyf_u_1k, ~40 kOhm
     "bias": dict(n_rbias=6, ref_units=40),    # 240 kOhm into a 40-unit diode -> ~10 uA, 0.25 uA/unit
-    "vcm_div": [2, 3],                  # top / bottom resistor units: vcm = 0.6 VDD
+    "vcm_div": [2, 4],                  # top / bottom resistor units: vcm = 2/3 VDD
     # DAC: 8 binary bits + 'fixed' always-on units -> PMOS mirror mirror_in:1 -> NMOS diode 'mnd' units
-    "dac": dict(bits=8, fixed=128, mirror_in=11, mirror_w=4.0, mirror_l=4.0, mnd=16),
+    "dac": dict(bits=8, fixed=144, mirror_in=7, mirror_w=4.0, mirror_l=4.0, mnd=16),
     "reset": True,
     # reset transmission gates (NMOS gate = rst, PMOS gate = rstb) and the rstb inverter
     "clamp": dict(nw=1.0, pw=2.0, l=0.5, ipw=1.0, inw=0.5),
@@ -59,7 +59,9 @@ CFG = {
     # against a sink of N+d units (excess -> sourced into the node) and against N-d units (deficit ->
     # sunk from the node), each through a rectifying diode and a mirror pair.  Inside the threshold
     # both rectifiers are off: the conductance at the origin is zero whatever the mismatch.
-    "lims": {},
+    # V2 limiter: threshold ~ (d/N) x overdrive of the sensing pair (~0.07-0.10 V on V2), removes the
+    # relay-tank large cycle and keeps the double scroll (V2 0.09-0.24 Vpp) inside its dead zone.
+    "lims": {"2": dict(node="v2", N=10, d=2, pw=2.0, pl=8.0, gain=16)},
 }
 
 
@@ -160,7 +162,8 @@ def build(C):
     L.append(fet("MREF", "ua[3]", "ua[3]", G, G, "nfet_03v3", U["w"], U["l"], B["ref_units"]))
     L.append("* ua[3] is wired straight to vbn")
 
-    L.append("* ---- mid-rail reference vcm = 0.6*VDPWR")
+    nt, nb = C["vcm_div"]
+    L.append(f"* ---- mid-rail reference vcm = {nb}/{nt + nb} x VDPWR")
     L += res_chain("RVT", V, "vcm", C["vcm_div"][0], G, C["res_unit"])
     L += res_chain("RVB", "vcm", G, C["vcm_div"][1], G, C["res_unit"])
     cu = C["cap_unit"]
