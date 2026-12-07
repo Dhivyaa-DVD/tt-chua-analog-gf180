@@ -80,16 +80,20 @@ an bash -c "netgen -batch lvs \"$B/tt_um_chua_analog_gf180_lvs.spice tt_um_chua_
 {
   echo "LVS source: gds/tt_um_chua_analog_gf180.gds (magic gds read + extract), reference: netlist/tt_um_chua_analog_gf180.spice"
   grep -E "^Final result" "$B/lvs_report.txt" || echo "Final result: (missing)"
-  if grep -q "Property errors were found" "$B/lvs_report.txt"; then echo "PROPERTY ERRORS FOUND"; else echo "No property errors (strict W)"; fi
+  if [ ! -s "$B/lvs_report.txt" ]; then echo "LVS REPORT MISSING"
+  elif grep -q "Property errors were found" "$B/lvs_report.txt"; then echo "PROPERTY ERRORS FOUND"; else echo "No property errors (strict W)"; fi
   tail -2 "$B/devcheck.txt"
   echo "Negative test 1 (size error: reference with MREF = 4 x W10/L8 instead of 40 x W1/L8):"
   echo "  netgen: $(grep -E '^Final result' $N/strict.txt) / $(grep -c 'Property errors were found' $N/strict.txt) property-error report(s)"
   echo "  devcheck: $(tail -1 $N/devcheck.txt)"
-  if grep -q "DEVCHECK FAIL" "$N/devcheck.txt"; then echo "  REJECTED by devcheck.py"; else echo "  NOT REJECTED"; fi
+  if grep -q "DEVCHECK FAIL" "$N/devcheck.txt"; then echo "  REJECTED by devcheck.py"
+  elif grep -q "DEVCHECK PASS" "$N/devcheck.txt"; then echo "  NOT REJECTED"; else echo "  NOT RUN (no devcheck result)"; fi
   echo "Negative test 2 (two nets swapped: XR1 tail bias on ua[3], XDB tail bias on vbr):"
   echo "  netgen: $(grep -m1 -E '^Netlists do not match|^Circuits match' $N2/strict.txt) / $(grep -E '^Final result' $N2/strict.txt || echo 'Final result: (missing)')"
   echo "  devcheck: $(tail -1 $N2/devcheck.txt)"
-  if grep -q "^Final result: Circuits match uniquely" "$N2/strict.txt"; then echo "  NOT REJECTED"; else echo "  REJECTED by netgen (netlists do not match)"; fi
+  if grep -q "^Netlists do not match" "$N2/strict.txt" 2>/dev/null; then echo "  REJECTED by netgen (netlists do not match)"
+  elif grep -q "^Final result: Circuits match uniquely" "$N2/strict.txt" 2>/dev/null; then echo "  NOT REJECTED"
+  else echo "  NOT RUN (no netgen result)"; fi
 } > "$B/lvs_summary.txt"
 cat "$B/lvs_summary.txt"
 "$PY" "$HERE/fix_pex_ports.py" "$ROOT/netlist/tt_um_chua_analog_gf180_pex.spice"

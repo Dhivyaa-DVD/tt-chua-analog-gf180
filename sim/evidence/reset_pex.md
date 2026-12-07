@@ -1,6 +1,6 @@
 # Reset tests, extracted netlist (gear, largest time step 20 ns)
 
-Extracted netlist `netlist/tt_um_chua_analog_gf180_pex_sim.spice` (magic, `ext2spice scale off`), gear, largest time step 20 ns, 1 µs `rst_n` edge. Script: `scripts/reset_tests.py --netlist pex`.
+Extracted netlist `netlist/tt_um_chua_analog_gf180_pex_sim.spice` (magic, `ext2spice scale off`), gear, largest time step 20 ns; `rst_n` pulse edges 10 ns. Script: `scripts/reset_tests.py --netlist pex`.
 
 ## Hold: rst_n low, operating point, code 128
 

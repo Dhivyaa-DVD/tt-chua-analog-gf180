@@ -1,4 +1,4 @@
-# Reset tests (transmission-gate clamps)
+# Reset tests (transmission-gate clamps), schematic netlist
 
 ## Hold: rst_n low, operating point, code 128
 
@@ -22,11 +22,11 @@ Largest |V − vcm| of V1, V2 and VL with `rst_n` held low.
 | fs | 27 | 0.16 mV | 0.08 mV | 0.03 mV |
 | fs | 85 | 0.18 mV | 0.10 mV | 0.05 mV |
 
-Worst case over all 45 conditions: 0.19 mV.
+Worst case over all 45 conditions: 0.19 mV (0.193 mV, V2 at ss 85 °C, 3.0 V).
 
 ## Pulse width: start on the large cycle, pulse rst_n low at 2 ms
 
-Each cell: largest |V − vcm| at the end of the pulse, against the settled vcm (the operating point with `rst_n` low at the same corner, temperature and supply), / class after release (`L` large cycle, `D` double scroll, `w` periodic window, `p` periodic, `s` single scroll).
+Each cell: largest |V − vcm| at the end of the pulse, against the settled vcm (the operating point with `rst_n` low at the same corner, temperature and supply), / class after release (`L` large cycle, `D` double scroll, `w` periodic window, `p` periodic, `s` single scroll, `x` stopped; class over 3.0–4.5 ms).
 
 | corner | T [°C] | VDD | before | 0.5 µs | 1 µs | 2 µs | 5 µs | 10 µs | 20 µs | leaves large cycle from | residual < 10 mV from |
 |---|---|---|---|---|---|---|---|---|---|---|---|

@@ -9,6 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from chua_classify import LOBE_TH  # noqa: E402
 RUNS = os.path.join(ROOT, "sim", "runs")
 OUT = os.path.join(ROOT, "sim", "evidence")
 os.makedirs(OUT, exist_ok=True)
@@ -22,7 +24,7 @@ def load(tag):
                 res=json.load(open(os.path.join(RUNS, tag, "result.json"))))
 
 
-def lobe_switches(t, v1, t0, h=0.06):
+def lobe_switches(t, v1, t0, h=LOBE_TH):
     s, cnt, times = 0, 0, []
     for ti, x in zip(t, v1):
         if ti < t0:
@@ -46,7 +48,12 @@ ev["nominal"] = dict(code=128, window_ms=[1.0, t[-1] * 1e3], lobe_switches=n_sw,
                      v2_min=float(nom["v2"][m].min()), v2_max=float(nom["v2"][m].max()),
                      vl_min=float(nom["vl"][m].min()), vl_max=float(nom["vl"][m].max()),
                      ua0_min=float(nom["ua0"][m].min()), ua0_max=float(nom["ua0"][m].max()),
-                     idd_uA=float(np.mean(nom["idd"][m]) * 1e6), cls=nom["res"]["cls"])
+                     idd_uA=float(np.mean(nom["idd"][m]) * 1e6), cls=nom["res"]["cls"],
+                     fspec_khz_classifier_window=nom["res"].get("fspec_hz", 0) / 1e3)
+# bias point with rst_n low (operating point run), if it was made
+if os.path.exists(os.path.join(RUNS, f"{pre}_op128", "result.json")):
+    op = json.load(open(os.path.join(RUNS, f"{pre}_op128", "result.json")))
+    ev["op128"] = dict(vbn=op["vbn"], vcm=op["vcm"], idd_uA=op["idd"] * 1e6, dv1=op["dv1"], dv2=op["dv2"], dvl=op["dvl"])
 # bounded: split the window into halves, compare envelopes
 h1, h2 = m & (t < (t0 + t[-1]) / 2), t >= (t0 + t[-1]) / 2
 ev["nominal"]["bounded"] = dict(first_half_pp=float(np.ptp(v1[h1])), second_half_pp=float(np.ptp(v1[h2])))

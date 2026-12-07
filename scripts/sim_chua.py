@@ -206,7 +206,11 @@ def run_one(a, tag):
     try:
         d = np.loadtxt(os.path.join(wd, "out.txt"), skiprows=1)
     except Exception:  # noqa
-        return dict(base, cls="sim-error")
+        # no waveform: write the error into result.json, so a merge cannot keep an older result
+        r = dict(base, cls="sim-error", tstop=spice_time(a.tstop))
+        with open(os.path.join(wd, "result.json"), "w") as f:
+            json.dump(r, f, indent=1)
+        return r
     t = d[:, 0]
     vcm = d[:, 4]
     v1, v2, vl = d[:, 1] - vcm, d[:, 2] - vcm, d[:, 3] - vcm
@@ -275,7 +279,7 @@ def main():
     ap.add_argument("--trst", type=float, default=30e-6)
     ap.add_argument("--tstop", default="3m")
     ap.add_argument("--tprint", default="100n", help="output step (linearized)")
-    ap.add_argument("--tmax", default="20n", help="maximum internal time step (20n for the extracted netlist; see README, Corners on the extracted netlist)")
+    ap.add_argument("--tmax", default="20n", help="maximum internal time step (20n; see sim/evidence/timestep_convergence.md)")
     ap.add_argument("--rstpwl", default=None, help="PWL body for rst_n (overrides --trst/--no-reset)")
     ap.add_argument("--mm-seed", type=int, default=None, help="enable PDK mismatch with this seed")
     ap.add_argument("--seeds", default=None, help="mode mismatch: comma list of seeds")

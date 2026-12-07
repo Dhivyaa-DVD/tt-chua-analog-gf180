@@ -37,8 +37,11 @@ def peaks(tu, vu):
 def find_period(pk, amp):
     """Smallest P <= PMAX such that the tail of the peak sequence repeats with period P to within
     max(1 % of the V1 amplitude, 1 mV).  The tail is the last quarter of the maxima, and at least
-    the last 3 * PMAX maxima, so the test always includes the end of the run: a trajectory that
-    locks onto a periodic orbit late in the run is reported as periodic.  Returns (P, i0), where i0
+    the last 3 * PMAX maxima (the whole window if it has fewer), so the test always includes the end
+    of the run: a trajectory that locks onto a periodic orbit late in a long run is reported as
+    periodic.  In a window with fewer than 3 * PMAX maxima (the reset and evidence windows), a late
+    lock is found only if it covers the whole window.  Only lag-P differences are compared, so a
+    spiral that grows or decays slowly over the tail can pass as periodic-1.  Returns (P, i0), where i0
     is the index of the first maximum from which the sequence repeats with period P up to the last
     maximum, or (None, None) if the tail is aperiodic."""
     q = pk[-max(len(pk) // 4, min(len(pk), 3 * PMAX)):]

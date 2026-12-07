@@ -12,6 +12,7 @@ Codes chaotic in every row: 72..200 (17 codes).
 Codes chaotic in at least one row: 72..200.
 Rows with at least one chaotic code: 1 of 1.
 Class counts: `.` 4, `p` 5, `D` 17, `L` 6
+Run lengths: 32 runs of 20 ms.
 
 Double-scroll runs, per row: spiral rate (V1 maxima per second, one maximum per turn), V1 and V2 peak-to-peak, and supply current (mean over the classification window).
 
