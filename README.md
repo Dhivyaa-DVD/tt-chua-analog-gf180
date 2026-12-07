@@ -21,6 +21,11 @@ defined at first use and listed in the [Glossary of terms](#glossary-of-terms).
 
 ## Status summary
 
+**Branch `stability`: schematic signoff of a redesigned core.** A V2 current limiter removes the
+large cycle, and every G3 check passes on the schematic with back-annotated node capacitances,
+except the time-step check (7 of 8 cases). The layout below is still the legacy core. See
+[Stability redesign](#stability-redesign-schematic-branch-stability).
+
 **Status: physical signoff (1x2), legacy core.** The layout passes DRC, LVS and the Tiny Tapeout
 precheck. The circuit is the core of the signed-off 2x2 design without changes. Known limits:
 
@@ -54,6 +59,96 @@ each value names its source.
 **Code 128 is not chaotic on every chip.** In simulation with local mismatch, 2 of 8 seeds at ss
 −40 °C are on a periodic window at code 128. On the extracted 1x2 netlist without mismatch, code
 128 is a periodic window at ss −40 °C. Sweep the code on each chip.
+
+## Stability redesign (schematic, branch `stability`)
+
+This section describes the changes to the schematic that make the double scroll the only
+attractor found at the nominal codes. The layout, LVS and extracted-netlist sections of this
+README still describe the legacy circuit. The layout must be updated (roadmap step G4b) before
+these changes go to silicon.
+
+The configuration is frozen in `scripts/gen_netlist.py` (`CFG`). The simulation netlist
+`netlist/tt_um_chua_analog_gf180_cpar.spice` adds lumped node capacitances taken from the
+extracted netlist of the 1x2 layout (`CFG["parasitics"]`: v1 94.4 fF, v2 473.7 fF, vl 73.6 fF,
+vcm 78.3 fF, vbr 197.3 fF to ground, and the coupling capacitances between these nodes). The LVS
+reference netlist does not contain them. The evidence is in `sim/evidence/stability/`
+(`report.md`, `acceptance.json`), made by `scripts/stability_sims.sh` and
+`scripts/report_stability.py`.
+
+### Why the legacy circuit had a large cycle
+
+A five-segment Chua circuit has a second attractor, the large cycle, in addition to the double
+scroll. In it, V1 jumps between the two outer branches of the Chua diode characteristic, like a
+hysteretic relay. The C2 and gyrator tank on V2 rings between the jumps and keeps the cycle
+going. A steeper outer slope of the diode does not remove this cycle, because the relay
+threshold and the tank losses do not depend on it. The cycle needs a large V2 swing (1.1 Vpp in
+the legacy circuit, against 0.2 Vpp on the double scroll). A loss that acts only on large V2
+swings therefore removes it and leaves the double scroll unchanged.
+
+### V2 current limiter
+
+The *V2 current limiter* (`lim_2`, instance `XQ2`) is a conductance from V2 to `vcm` that is
+almost zero for |V2 − `vcm`| below a threshold and large above it:
+
+- An NMOS pair (W 2.4 µm, L 16 µm) senses V2 against `vcm`. A PMOS mirror makes two copies of
+  the drain current on the `vcm` side.
+- One copy is compared with a sink of N + d unit devices, the other with a sink of N − d units
+  (N = 10, d = 2). At rest both copies carry N units, so one sink takes all of its copy and the
+  other is starved. Almost no current flows to V2.
+- When V2 moves far enough to unbalance the pair by d units, one comparison changes sign. A
+  diode and a mirror then return the difference to V2 with a gain of 48, against the movement.
+
+The threshold is a fixed fraction of the overdrive voltage of the sensing pair, so it tracks
+the amplitude of the double scroll across corners. Nominal thresholds: +0.071 V to +0.128 V and
+−0.077 V to −0.140 V over the 15 corners (typical 27 °C: +0.101 V and −0.107 V). The
+conductance at the origin is at most 163 nS (ff 85 °C), against 12.8 µS for G0. The DC Monte
+Carlo (1000 dice, typical 27 °C) gives a threshold sigma of 3.9 mV (+) and 4.6 mV (−), which is
+3.3 and 3.9 sigma from the largest V2 excursion of the nominal double scroll.
+
+**Some dice reach their limiter knee on the double scroll.** On 19 of 80 mismatch dice the
+largest V2 excursion of the die is above its own threshold (worst by 15.9 mV, ff 85 °C), and at
+nominal ff 85 °C the V2 maximum (0.128 V) equals the threshold. 18 of these 19 dice are double scroll at
+code 128, and all 80 dice have a double-scroll code within 128 ± 8. In this range the limiter
+clips only the largest spirals.
+
+Design iteration 1 changed the limiter of the first stability core (pair W 2/L 8, gain 16)
+because its threshold (+0.077 V, −0.083 V at typical 27 °C) was below the V2 excursion of the
+double scroll (±0.088 V). In the exploration, a higher threshold without more gain gave a period-1 two-lobe relay
+orbit at −40 °C. The frozen version adds the balanced diode load (`bal`) and the sense mirror
+size `pmm` [4, 8].
+
+### Headroom of the R OTAs
+
+The R OTAs run at a large overdrive (about 0.55 V) for linearity, so their input common-mode
+range is narrow. At fs 85 °C and 3.0 V, the input transistor of the legacy load (PMOS W4/L8) had
+a saturation margin of 0.075 V at rest, and the double scroll did not start at any code. The
+PMOS loads of the R OTAs are now W12/L8, which lowers their source-gate voltage.
+
+### Results (schematic with node capacitances, every run 20 ms)
+
+| Check | Result |
+|---|---|
+| Code 128, 15 corners × 3.0 / 3.3 / 3.6 V | 45 of 45 double scroll; 230–424 µA at 3.3 V (310 µA typical 27 °C) |
+| Code window, 3.3 V | Functional from code 64–80 to 255 in every corner; smallest margin from 128: 48 codes (ff 85 °C, low edge) |
+| Local mismatch, code 128 | 63 of 64 dice double scroll, 64 of 64 functional with a double scroll within 128 ± 8; supplementary fs/sf dice at 3.0 / 3.6 V: 15 of 16 and 16 of 16 |
+| Equilibria | 3 per condition, all unstable in 45 conditions and on 80 dice; transient growth agrees with the Jacobian |
+| Basin and power-up | 42 of 42 initial states and 135 power-ups without reset end functional; no large cycle |
+| Code walk 0→255→128, excursion 0/255 | Double scroll after the return to 128 (typical 27 °C, ss −40 °C, ff 85 °C) |
+| Cross corners, supply ramps, bias pin, supply steps | All pass |
+| Gate area | 20550 µm² (legacy 19088 µm², +7.7 %; limiter 1137 µm²) |
+
+**A 20 ns time step can turn a double scroll into a periodic window.** Every non-chaotic run that
+counts against acceptance was run again with a largest step of 5 ns, and the 5 ns class is
+used (one mismatch die changed from periodic window to double scroll). In the time-step check,
+gear 20 ns and gear 5 ns agree in 7 of 8 cases. In the eighth (sf −40 °C, code 120), gear and
+trap at 20 ns give a periodic window, and gear 5 ns, gear 2.5 ns and trap 5 ns give a double
+scroll.
+
+An independent verifier ran 5 random runs again and checked their classes on the waveforms: all
+5 agree (`sim/evidence/stability/audit.md`).
+
+Scheduled code changes (`--codesched`) use B sources: PWL voltage sources stopped the 256-step
+walk with "timestep too small" at a code change.
 
 ## Architecture
 

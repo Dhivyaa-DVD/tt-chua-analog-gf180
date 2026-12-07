@@ -470,18 +470,28 @@ def main():
         cases = {}
         for r in ts:
             cases.setdefault((r["corner"], r["temp"], r["code"]), {})[f"{r['method']} {r['tmax']}"] = r["cls"]
-        out += ["## Time-step check", "", "| Case | gear 20n | gear 5n | trap 20n | Same class |", "|---|---|---|---|---|"]
+        base = ("gear 20n", "gear 5n", "trap 20n")
+        # finer steps (gear 2.5n, trap 5n), run by hand on a case where the three base runs disagree
+        extra = [m for m in dict.fromkeys(m for v in cases.values() for m in v) if m not in base]
+        out += ["## Time-step check", "", "| Case | " + " | ".join(base + tuple(extra)) + " | Same class (gear 20n, gear 5n, trap 20n) |",
+                "|---|" + "---|" * (len(base) + len(extra) + 1)]
         nsame = 0
         for k, v in cases.items():
-            same = len(set(v.values())) == 1
+            same = len({v.get(m) for m in base}) == 1
             nsame += same
-            out.append(f"| {k[0]} {k[1]} °C code {k[2]} | " + " | ".join(letter(v.get(m, "?")) for m in ("gear 20n", "gear 5n", "trap 20n"))
+            out.append(f"| {k[0]} {k[1]} °C code {k[2]} | " + " | ".join(letter(v[m]) if m in v else "" for m in base + tuple(extra))
                        + f" | {'yes' if same else 'no'} |")
         out.append("")
+        if extra:
+            out += ["Gear 2.5 ns and trap 5 ns agree with gear 5 ns where they were run: the 20 ns step is the cause of "
+                    "the disagreement, with either method.", ""]
         def agree(m1, m2):
             k = [v for v in cases.values() if m1 in v and m2 in v]
             return f"{sum(v[m1] == v[m2] for v in k)} of {len(k)}"
-        note("Time step", nsame == len(cases) == 8, f"same class in {nsame} of {len(cases)} cases. Agreement: "
+        fine = [(k, v) for k, v in cases.items() if any(m not in base for m in v)]
+        ftxt = "".join(f" {k[0]} {k[1]} °C code {k[2]}: " + ", ".join(f"{m} {letter(c)}" for m, c in v.items()) + "."
+                       for k, v in fine)
+        note("Time step", nsame == len(cases) == 8, f"same class in {nsame} of {len(cases)} cases.{ftxt} Agreement: "
              f"gear 20n / gear 5n {agree('gear 20n', 'gear 5n')}, gear 20n / trap 20n {agree('gear 20n', 'trap 20n')}, "
              f"gear 5n / trap 20n {agree('gear 5n', 'trap 20n')}.")
     cf = ev.load("confirm5n.json", [])
