@@ -9,8 +9,8 @@
 # or 20 ms after the last disturbance, rule RL):
 #   corner128   code 128, 15 corners x VDPWR 3.0/3.3/3.6 V                                  (C1, C2)
 #   window      codes 64..224 step 8 and 112..144 step 4, 15 corners at 3.3 V          (C3, C4, C5)
-#   windowx     codes below 64 / above 224 for corners still functional at 64 / 224
-#   edges       bisection of both edges of the lobe-switching range to one code, every corner (C4)
+#   windowx     codes 0, 16, 32, 48 / 232..255 for corners still functional at 64 / 224
+#   edges       bisection to one code of every edge within 40 codes of 128 (C4)
 #   c3          codes 120..136 at 3.0/3.6 V for corners not chaotic at 128                     (C3)
 #   basin       14 initial states x typical 27, ss -40, ff 85                                  (P2)
 #   noreset     power-up without reset, codes 96..160 step 8, 15 corners                       (P2)

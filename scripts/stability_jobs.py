@@ -51,7 +51,7 @@ def job(tag, **kw):
 def edge_codes(E):
     """Next bisection codes per corner from window.json (+ corner128.json and edges.json): for each
     side, the last functional code on a contiguous functional run from D and the first code outside;
-    returns the midpoints still to simulate (step 1 resolution)."""
+    returns the midpoints still to simulate (step 1 resolution, for edges within 40 codes of D)."""
     runs = [r for r in load(E, "window.json")]
     runs += [r for r in load(E, "corner128.json") if r["vdd"] == VN]
     if os.path.exists(os.path.join(E, "edges.json")):
@@ -70,7 +70,9 @@ def edge_codes(E):
                 else:
                     first_out = x
                     break
-            if first_out is None or abs(first_out - last) <= 1:
+            # refine to one code only where the margin matters (edge within 40 codes of D); farther
+            # edges keep the resolution of the sweep (8 codes, 16 below 64)
+            if first_out is None or abs(first_out - last) <= 1 or abs(last - D) >= 40:
                 continue
             mid = (first_out + last) // 2
             if mid not in cls:
@@ -92,7 +94,7 @@ def main():
         J = [job(tagc(P + "c128", c, t, v), corner=c, temp=t, vdd=v) for c, t in CORNERS for v in (VL, VN, VH)]
     elif st == "window":
         # codes 64..224 step 8 and step 4 in D +- 16; code D at VN comes from corner128
-        codes = sorted(set(range(64, 225, 8)) | set(range(D - 16, D + 17, 4)) - {D})
+        codes = sorted((set(range(64, 225, 8)) | set(range(D - 16, D + 17, 4))) - {D})
         J = [job(tagc(P + "win", c, t, code=k), corner=c, temp=t, code=k) for c, t in CORNERS for k in codes]
     elif st == "edges":
         J = [job(tagc(P + "edge", c, t, code=k), corner=c, temp=t, code=k) for c, t, k in edge_codes(E)]
@@ -102,7 +104,7 @@ def main():
         for c, t in CORNERS:
             cls = {r["code"]: r["cls"] for r in runs if r["corner"] == c and r["temp"] == t}
             if cls.get(64) in FUNCTIONAL:
-                J += [job(tagc(P + "win", c, t, code=k), corner=c, temp=t, code=k) for k in range(0, 64, 8)]
+                J += [job(tagc(P + "win", c, t, code=k), corner=c, temp=t, code=k) for k in (0, 16, 32, 48)]
             if cls.get(224) in FUNCTIONAL:
                 J += [job(tagc(P + "win", c, t, code=k), corner=c, temp=t, code=k) for k in (232, 240, 248, 255)]
     elif st == "c3":

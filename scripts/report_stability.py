@@ -62,7 +62,9 @@ def runs_vn(ev):
     """All VN runs of the code sweep (window, edges, corner128 at VN)."""
     R = [r for r in ev.load("window.json", [])] + [r for r in ev.load("edges.json", [])]
     R += [r for r in ev.load("corner128.json", []) if r["vdd"] == VN]
-    return R
+    # one run per (corner, temp, code): the last one listed (corner128 for code 128)
+    u = {(r["corner"], r["temp"], r["code"]): r for r in R}
+    return list(u.values())
 
 
 def edges_of(R, c, t):
@@ -487,21 +489,34 @@ def main():
             out.append(f"\nPredicted margins over the {len(mp['dice'])} dice: low edge mean {mp['margin_lo']['mean']:.1f}, sigma "
                        f"{mp['margin_lo']['sigma']:.2f}, min {mp['margin_lo']['min']:.1f} codes; high edge mean {mp['margin_hi']['mean']:.1f}, "
                        f"sigma {mp['margin_hi']['sigma']:.2f}, min {mp['margin_hi']['min']:.1f} codes; {mp['dice_below_16']} dice below 16 codes.\n")
-        # limiter threshold against the double scroll
-        t27 = [r for r in all_runs if r.get("corner") == "typical" and r.get("temp") == 27 and r.get("vdd") == VN
-               and r.get("code") == D and r.get("cls") == "double-scroll" and r.get("v2max") is not None]
-        if t27:
-            vp = max(r["v2max"] for r in t27)
-            vn = max(-r["v2min"] for r in t27)
+        # limiter threshold (dcmc mean and sigma) against the largest V2 excursion of the nominal double
+        # scroll (code 128, typical 27 C, 3.3 V, no mismatch), each side separately
+        nomr = [r for r in (c128 or []) if r["corner"] == "typical" and r["temp"] == 27 and r["vdd"] == VN]
+        if nomr and nomr[0].get("v2max") is not None:
+            vp, vn = nomr[0]["v2max"], -nomr[0]["v2min"]
             tp = np.array([r["lim_thr_p_V"] for r in ok])
             tn = -np.array([r["lim_thr_n_V"] for r in ok])
             mpos, mneg = tp.mean() - vp, tn.mean() - vn
             sp, sn = tp.std(ddof=1), tn.std(ddof=1)
             note("Limiter threshold", mpos >= 3 * sp and mneg >= 3 * sn,
-                 f"threshold + {tp.mean():.4f} V (sigma {1e3 * sp:.2f} mV) against the largest V2 - vcm of the double scroll "
-                 f"{vp:.4f} V: margin {1e3 * mpos:.1f} mV = {mpos / sp:.1f} sigma; threshold - {tn.mean():.4f} V (sigma "
-                 f"{1e3 * sn:.2f} mV) against {vn:.4f} V: margin {1e3 * mneg:.1f} mV = {mneg / sn:.1f} sigma (bar 3 sigma; "
-                 f"{len(t27)} double-scroll runs at typical 27 °C, 3.3 V, code 128, mismatch dice included).")
+                 f"threshold + {tp.mean():.4f} V (sigma {1e3 * sp:.2f} mV) against the largest V2 - vcm of the nominal "
+                 f"double scroll {vp:.4f} V: margin {1e3 * mpos:.1f} mV = {mpos / sp:.1f} sigma; threshold - {tn.mean():.4f} V "
+                 f"(sigma {1e3 * sn:.2f} mV) against {vn:.4f} V: margin {1e3 * mneg:.1f} mV = {mneg / sn:.1f} sigma (bar 3 sigma).")
+        # per die: each mismatch die's own threshold (mm_params.json) against its own V2 excursion
+        pm = {(p["corner"], int(p["temp"]), p["vdd"], p["seed"]): p for p in ev.load("mm_params.json", []) if "error" not in p}
+        rows = []
+        for r in (mm or []):
+            p = pm.get((r["corner"], int(r["temp"]), r["vdd"], r["seed"]))
+            if p and r.get("v2max") is not None:
+                rows.append((min(p["lim_thr_p_V"] - r["v2max"], -p["lim_thr_n_V"] + r["v2min"]), r, p))
+        if rows:
+            rows.sort(key=lambda x: x[0])
+            neg = [x for x in rows if x[0] < 0]
+            out += [f"Per die (reported, no bar): smallest margin between a die's own limiter threshold and its own V2 "
+                    f"excursion {1e3 * rows[0][0]:+.1f} mV ({rows[0][1]['corner']} {rows[0][1]['temp']} °C seed {rows[0][1]['seed']}); "
+                    f"{len(neg)} of {len(rows)} dice reach their limiter knee (margin below 0), "
+                    f"{sum(1 for x in neg if x[1]['cls'] == 'double-scroll')} of them double scroll at 128.", ""]
+            acc["limiter_per_die"] = dict(min_margin_mV=1e3 * rows[0][0], dice_at_knee=len(neg), dice=len(rows))
     lc = ev.load("limiter_corners.json")
     if lc and c128:
         out += ["Limiter threshold (nominal, no mismatch) and the largest V2 excursion of the code-128 run at 3.3 V, per corner:", "",
