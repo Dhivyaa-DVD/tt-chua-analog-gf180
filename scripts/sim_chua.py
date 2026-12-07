@@ -265,7 +265,11 @@ def run_one(a, tag):
     if "simulation(s) aborted" in log or "Timestep too small" in log:
         # an aborted transient still writes out.txt: "linearize" extends the last point to tstop,
         # so the time axis alone does not show the abort
-        return dict(base, cls="sim-error", error=[x for x in log.splitlines() if "Timestep too small" in x][:1])
+        r = dict(base, cls="sim-error", tstop=spice_time(a.tstop),
+                 error=[x for x in log.splitlines() if "Timestep too small" in x][:1])
+        with open(os.path.join(wd, "result.json"), "w") as f:
+            json.dump(r, f, indent=1)
+        return r
     try:
         d = np.loadtxt(os.path.join(wd, "out.txt"), skiprows=1)
     except Exception:  # noqa
