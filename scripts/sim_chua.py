@@ -138,11 +138,16 @@ def make_tb(a, workdir):
                 ts, c = item.split(":")
                 ts, nb = spice_time(ts), (int(c) >> i) & 1
                 if nb != lvl:
-                    # --sched-edge edges (default 1 us), times on a 1 ps grid: 2 ns and 20 ns edges
-                    # made the 256-step walk stop with "timestep too small"
+                    # --sched-edge edges (default 1 us), times on a 1 ps grid
                     pts.append(f"{ts:.12g} {lvl * vdd} {round(ts + a.sched_edge, 12):.12g} {nb * vdd}")
                     lvl = nb
-            L.append(f"VUI{i} ui_in[{i}] 0 PWL({' '.join(pts)})")
+            # a B source: a PWL voltage source with the 256-step walk (hundreds of breakpoints in
+            # several sources) stopped with "timestep too small" at a code change (time step 2.5e-20 s)
+            # with any edge time, method or gmin; the B source sets no breakpoints, and the largest
+            # time step (20 ns) resolves the 1 us edges.  pwl() in a B source extrapolates past its last
+            # point, so the last level is held to 10 s
+            pts.append(f"10 {lvl * vdd}")
+            L.append(f"BUI{i} ui_in[{i}] 0 V=pwl(time, {', '.join(x.replace(' ', ', ') for x in pts)})")
         elif a.code2 is not None and a.tswitch is not None:
             bit2 = (a.code2 >> i) & 1
             ts = a.tswitch
