@@ -22,6 +22,8 @@
 #   long        100 ms at typical 27 (background run)                                          (P3)
 #   kick        1 nA x 100 ns kick into v1 at 4 ms, at 128 and at a periodic control code
 #   tstep       gear 20 ns, gear 5 ns and trap 20 ns on 8 cases
+#   confirm     gear 5 ns rerun of every non-chaotic cell that counts against acceptance (C2, C4 edge
+#               cells, M1, P2, P3, excursion, RB); the report uses the 5 ns class and lists both
 #   xcorner     MOS ss/ff x resistor ff/ss x -40/85 C, VH with fast and VL with slow resistors  (RB)
 #   ramp        supply ramps of 1 ms and 10 ms, rst_n tied to the supply, 15 corners           (RB)
 #   biaspin     ua[3] with 10 MOhm, 1 MOhm, +-100 nA, 10 mV 100 kHz tone; 3 corners            (RB)
@@ -76,6 +78,8 @@ COND() {       # corner:temp:vdd list for the equil stage
 case "$STAGE" in
 corner128|window|basin|noreset|excursion|mismatch|mmsweep|persist|long|tstep|xcorner|ramp|biaspin|supply|c3)
   run_jobs "$STAGE" "$E/$STAGE.json" ;;
+confirm)
+  run_jobs confirm "$R/confirm_new.json"; merge "$E/confirm5n.json" "$R/confirm_new.json" ;;
 kick)
   run_jobs kick "$E/kick.json"
   # V1 difference between each kicked run and its reference (same time grid)

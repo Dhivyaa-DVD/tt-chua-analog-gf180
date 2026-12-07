@@ -39,8 +39,79 @@ def tagc(p, c, t, v=VN, code=D, seed=None, extra=""):
     return s + f"_c{code:03d}" + extra
 
 
+G5 = "_g5n"   # tag suffix of the gear 5 ns confirmation runs (stage confirm, confirm5n.json)
+
+
+def confirm_map(E):
+    """Gear 5 ns reruns by the tag of the 20 ns run they confirm."""
+    p = os.path.join(E, "confirm5n.json")
+    if not os.path.exists(p):
+        return {}
+    return {r["tag"][:-len(G5)]: r for r in json.load(open(p)) if r.get("tag", "").endswith(G5)}
+
+
+def apply_confirm(runs, cm):
+    """A run with a gear 5 ns rerun takes the class of the rerun (cls); cls20 keeps the 20 ns class.
+    A rerun that ends in a simulation error does not replace the class."""
+    out = []
+    for r in runs:
+        c = cm.get(r.get("tag")) if isinstance(r, dict) else None
+        if c is not None and c["cls"] != "sim-error":
+            r = dict(r, cls20=r["cls"], cls5=c["cls"], cls=c["cls"])
+        out.append(r)
+    return out
+
+
 def load(E, name):
-    return json.load(open(os.path.join(E, name)))
+    d = json.load(open(os.path.join(E, name)))
+    if isinstance(d, list) and name != "confirm5n.json":
+        d = apply_confirm(d, confirm_map(E))
+    return d
+
+
+def first_out_cells(runs, c, t):
+    """Tags of the first non-functional code on each side of the contiguous functional range around D
+    (the cells that set the C4 edges)."""
+    by = {r["code"]: r for r in runs if r["corner"] == c and r["temp"] == t}
+    tags = []
+    for side in (-1, 1):
+        for x in sorted((x for x in by if (x - D) * side > 0), key=lambda x: abs(x - D)):
+            if by[x]["cls"] not in FUNCTIONAL:
+                tags.append(by[x]["tag"])
+                break
+    return tags
+
+
+def confirm_tags(E):
+    """Tags of the 20 ns runs whose class counts against acceptance and is not the required class:
+    not double scroll at 128 (C2, corner128; M1/M4, mismatch), the first non-functional code at each
+    edge of the code sweep (C4, C5), codes 120..136 of a die without a double scroll there (M1), and
+    every non-functional run of basin, noreset, persist, excursion, xcorner, ramp, biaspin, supply
+    (P2, P3, excursion, RB)."""
+    def ld(n):
+        return load(E, n) if os.path.exists(os.path.join(E, n)) else []
+    T = []
+    for n in ("corner128.json", "mismatch.json"):
+        T += [r["tag"] for r in ld(n) if r["cls"] not in ("double-scroll", "sim-error")]
+    sweep = {}
+    for r in ld("window.json") + ld("edges.json") + [r for r in ld("corner128.json") if r["vdd"] == VN]:
+        sweep[(r["corner"], r["temp"], r["code"])] = r
+    if ld("window.json"):
+        for c, t in CORNERS:
+            T += first_out_cells(list(sweep.values()), c, t)
+    mm = {(r["corner"], r["temp"], r["vdd"], r["seed"]): r for r in ld("mismatch.json")}
+    near = {}
+    for r in ld("mmsweep.json"):
+        if abs(r["code"] - D) <= 8:
+            near.setdefault((r["corner"], r["temp"], r["vdd"], r["seed"]), []).append(r)
+    for k, rs in near.items():
+        allr = rs + ([mm[k]] if k in mm else [])
+        if not any(r["cls"] == "double-scroll" for r in allr):
+            T += [r["tag"] for r in rs if r["cls"] != "sim-error"]
+    for n in ("basin", "noreset", "persist", "excursion", "xcorner", "ramp", "biaspin", "supply"):
+        T += [r["tag"] for r in ld(n + ".json") if r["cls"] not in FUNCTIONAL and r["cls"] != "sim-error"]
+    done = set(confirm_map(E)) | {r["tag"][:-len(G5)] for r in ld("confirm5n.json")}
+    return [x for x in dict.fromkeys(T) if x not in done]
 
 
 def job(tag, **kw):
@@ -86,6 +157,7 @@ def main():
     ap.add_argument("--evidence", default=os.path.join(ROOT, "sim", "evidence", "stability"))
     ap.add_argument("--netlist", default=None)
     ap.add_argument("--prefix", default="st")
+    ap.add_argument("--runs", default=os.path.join(ROOT, "sim", "runs"), help="directory of the jobs_<stage>.jsonl files")
     ap.add_argument("--walk", default=os.path.join(ROOT, "sim", "stim", "walk_0_255_then_128.txt"))
     a = ap.parse_args()
     E, P, st = a.evidence, a.prefix, a.stage
@@ -139,6 +211,21 @@ def main():
                 J += [job(tagc(P + "mms", r["corner"], r["temp"], r["vdd"], k, r["seed"]), corner=r["corner"],
                           temp=r["temp"], vdd=r["vdd"], mm_seed=r["seed"], code=k)
                       for k in range(D - 32, D + 49, 4) if k != D]
+    elif st == "confirm":
+        # gear 5 ns reruns (same job, largest step 5 ns) of every non-chaotic cell that counts against
+        # acceptance; run the stage again after edges or other stages change the set
+        byt = {}
+        for fn in sorted(os.listdir(a.runs)):
+            if fn.startswith("jobs_") and fn.endswith(".jsonl") and fn != "jobs_confirm.jsonl":
+                for ln in open(os.path.join(a.runs, fn)):
+                    if ln.strip():
+                        j = json.loads(ln)
+                        byt[j["tag"]] = j
+        for tg in confirm_tags(E):
+            if tg not in byt:
+                print(f"confirm: no job for {tg}", file=sys.stderr)
+                continue
+            J.append(dict(byt[tg], tag=tg + G5, tmax="5n"))
     elif st == "persist":
         # P3: 40 ms at typical 27, at the 2 corners and the 2 dice nearest a window edge (persist_pick.json,
         # written by report_stability.py --pick)

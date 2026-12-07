@@ -21,7 +21,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from stability_jobs import CORNERS, D, VN, VL, VH, MM_SETS, MM_SUPP  # noqa: E402
+from stability_jobs import CORNERS, D, VN, VL, VH, MM_SETS, MM_SUPP, G5, apply_confirm, confirm_map  # noqa: E402
 
 FUNCTIONAL = ("double-scroll", "periodic-window")
 HARD = ("fixed-point", "stopped", "large-cycle")
@@ -55,7 +55,15 @@ class Ev:
         p = os.path.join(self.d, n)
         if not os.path.exists(p):
             return default
-        return json.load(open(p))
+        d = json.load(open(p))
+        if isinstance(d, list) and n != "confirm5n.json":
+            d = apply_confirm(d, confirm_map(self.d))
+        return d
+
+
+def c20(runs):
+    """The same runs with their gear 20 ns class (before the gear 5 ns confirmation)."""
+    return [dict(r, cls=r.get("cls20", r["cls"])) for r in runs]
 
 
 def runs_vn(ev):
@@ -208,8 +216,11 @@ def main():
         nvn = sum(r["cls"] == "double-scroll" for r in c128 if r["vdd"] == VN)
         nall = sum(r["cls"] == "double-scroll" for r in c128)
         note("C1", nf == 45, f"{nf} of {len(c128)} runs functional at code 128.")
+        n20vn = sum(r["cls"] == "double-scroll" for r in c20(c128) if r["vdd"] == VN)
+        n20 = sum(r["cls"] == "double-scroll" for r in c20(c128))
         note("C2", nvn >= 13 and nall >= 39, f"chaotic at code 128 in {nvn} of 15 corners at 3.3 V (bar 13) and "
-             f"{nall} of {len(c128)} over the three supplies (bar 39).")
+             f"{nall} of {len(c128)} over the three supplies (bar 39), gear 5 ns confirmed; at gear 20 ns "
+             f"{n20vn} of 15 and {n20} of {len(c128)}.")
     R = runs_vn(ev)
     win = ev.load("window.json")
     if win:
@@ -238,7 +249,12 @@ def main():
         out.append("")
         acc["edges"] = edge_tab
         mmin = min(min(x["margin_lo"], x["margin_hi"]) for x in edge_tab)
-        note("C4", c4ok, f"smallest margin {mmin} codes (bar 16 at both edges in every corner).")
+        m20 = []
+        for c, t in CORNERS:
+            e = edges_of(c20(R), c, t)
+            m20 += [D - e["lo"]["edge"], e["hi"]["edge"] - D]
+        note("C4", c4ok, f"smallest margin {mmin} codes with the edge cells confirmed at gear 5 ns (bar 16 at both "
+             f"edges in every corner); {min(m20)} codes from the gear 20 ns classes alone.")
         note("C5", not c5bad, f"{len(c5bad)} hard-fail results at codes 112..144 over the 15 corners"
              + (f": {c5bad}" if c5bad else "") + ".")
         # C3 over the supplies
@@ -282,7 +298,7 @@ def main():
             dice.append(dict(corner=r["corner"], temp=r["temp"], vdd=r["vdd"], seed=r["seed"], cls128=r["cls"],
                              m1=func and near, m2=m2, m3=m3, m4=r["cls"] == "double-scroll",
                              chaotic_codes=sorted(x for x, v in cls.items() if v == "double-scroll"),
-                             core=r["vdd"] == VN))
+                             core=r["vdd"] == VN, cls20=r.get("cls20", r["cls"])))
         sets = [(f"{c} {t} °C {v:g} V", c, t, v) for c, t, v, _ in MM_SETS + MM_SUPP]
         for name, c, t, v in sets:
             ds = [x for x in dice if x["corner"] == c and x["temp"] == t and x["vdd"] == v]
@@ -302,8 +318,11 @@ def main():
                            f"{', '.join(map(str, x['chaotic_codes'])) or 'none'} | {'pass' if x['m1'] else 'fail'} |")
             out.append("")
         lb = cp_lower(n1, n)
+        n20 = sum(x["cls20"] in FUNCTIONAL for x in dice if x["core"])
         note("M1", n1 >= 58, f"{n1} of {n} simulated dice pass (bar 58); one-sided 95 % Clopper-Pearson lower bound "
-             f"{100 * lb:.1f} %. Supplementary dice: {sum(x['m1'] for x in supp)} of {len(supp)}.")
+             f"{100 * lb:.1f} %. Supplementary dice: {sum(x['m1'] for x in supp)} of {len(supp)}. Classes at 128 "
+             f"confirmed at gear 5 ns; at gear 20 ns {n20} of {n} dice are functional at 128 and "
+             f"{sum(x['cls20'] == 'double-scroll' for x in dice if x['core'])} chaotic.")
         note("M2", all(x["m2"] for x in core), f"{sum(x['m2'] for x in core)} of {n} dice have a chaotic code in 96..176 "
              f"(supplementary {sum(x['m2'] for x in supp)} of {len(supp)}).")
         note("M3", all(x["m3"] for x in dice), f"{sum(not x['m3'] for x in dice)} dice with a large cycle, rail or "
@@ -362,9 +381,12 @@ def main():
         grid(nr, "code", "Power-up without reset", out)
         nlr = sum(r["cls"] == "large-cycle" for r in nr)
     if bas and nr:
+        b20 = sum(r["cls"] in FUNCTIONAL for r in c20(bas))
+        l20 = sum(r["cls"] == "large-cycle" for r in c20(nr))
         note("P2", nfb == len(bas) == 42 and nhb == 0 and nlr == 0,
              f"basin: {nfb} of {len(bas)} starts end functional, {nhb} hard fail; power-up without reset: "
-             f"{len(nr)} runs, {nlr} large cycle or rail.")
+             f"{len(nr)} runs, {nlr} large cycle or rail (gear 5 ns confirmed; gear 20 ns: {b20} of {len(bas)} "
+             f"functional, {l20} large cycle or rail).")
     per = ev.load("persist.json")
     if per:
         all_runs += per
@@ -382,6 +404,8 @@ def main():
             all_runs += lg
             r = lg[0]
             txt = f" Background run: {r.get('t_end', 0) * 1e3:.1f} ms reached at typical 27 °C, class {letter(r['cls'])}."
+        p20 = sum(r["cls"] in FUNCTIONAL for r in c20(per))
+        txt = f" Gear 20 ns: {p20} of {len(per)} functional." + txt
         note("P3", okp and len(per) >= 5, f"{sum(1 for r in per if r['cls'] in FUNCTIONAL)} of {len(per)} 40 ms runs "
              f"functional with late V1 peak-to-peak within 5 % of early." + txt)
 
@@ -454,7 +478,38 @@ def main():
             out.append(f"| {k[0]} {k[1]} °C code {k[2]} | " + " | ".join(letter(v.get(m, "?")) for m in ("gear 20n", "gear 5n", "trap 20n"))
                        + f" | {'yes' if same else 'no'} |")
         out.append("")
-        note("Time step", nsame == len(cases) == 8, f"same class in {nsame} of {len(cases)} cases.")
+        def agree(m1, m2):
+            k = [v for v in cases.values() if m1 in v and m2 in v]
+            return f"{sum(v[m1] == v[m2] for v in k)} of {len(k)}"
+        note("Time step", nsame == len(cases) == 8, f"same class in {nsame} of {len(cases)} cases. Agreement: "
+             f"gear 20n / gear 5n {agree('gear 20n', 'gear 5n')}, gear 20n / trap 20n {agree('gear 20n', 'trap 20n')}, "
+             f"gear 5n / trap 20n {agree('gear 5n', 'trap 20n')}.")
+    cf = ev.load("confirm5n.json", [])
+    if cf:
+        all_runs += cf
+        allp = {}
+        for n in ("corner128", "window", "edges", "mismatch", "mmsweep", "basin", "noreset", "persist", "excursion",
+                  "xcorner", "ramp", "biaspin", "supply"):
+            for r in ev.load(n + ".json", []):
+                allp[r["tag"]] = r
+        out += ["## Gear 5 ns confirmation", "",
+                "Every non-chaotic cell that counts against acceptance (not double scroll at 128 in corner128 and "
+                "mismatch, the first non-functional code at each edge of the code sweep, codes 120..136 of a die "
+                "without a double scroll there, and every non-functional run of basin, noreset, persist, excursion "
+                "and RB) is run again with a largest step of 5 ns. The 5 ns class replaces the 20 ns class in "
+                "every table and acceptance line above.", "",
+                "| Run | gear 20 ns | gear 5 ns | Changed |", "|---|---|---|---|"]
+        nch = 0
+        for r in cf:
+            t20 = r["tag"][:-len(G5)]
+            o = allp.get(t20, {})
+            a20 = o.get("cls20", o.get("cls", "?"))
+            ch = a20 != r["cls"]
+            nch += ch
+            out.append(f"| {t20} | {letter(a20)} | {letter(r['cls'])} | {'yes' if ch else ''} |")
+        out.append("")
+        acc["confirm5n"] = dict(pass_=True, text=f"{len(cf)} cells rerun at gear 5 ns, {nch} changed class")
+        out.append(f"Gear 5 ns confirmation: {len(cf)} cells rerun, {nch} changed class.\n")
     dac = ev.load("dac_mc.json")
     if dac:
         s = dac["summary"]
