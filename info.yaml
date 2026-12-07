@@ -2,7 +2,7 @@
 project:
   title:        "Chua chaotic oscillator, analog gm-C, 8-bit static DAC-tuned R (GF180)"
   author:       "Chaos Chip: Theresa O'Connor, Anvita Nagarkar, Dhivyaa Devarajan, Simarit Seera, Brian McDermott"
-  discord:      ""
+  discord:      "dvd_butterflys"
   description:  "Transistor-level Chua double-scroll oscillator (OTA-C) with an asynchronous 8-bit current DAC setting the coupling resistor"
   language:     "Analog"
   clock_hz:     0       # no clock required; the DAC is static
