@@ -47,6 +47,7 @@ Flattening unmatched subcell ota_gb in circuit tt_um_chua_analog_gf180 (1)(1 ins
 Flattening unmatched subcell ota_da in circuit tt_um_chua_analog_gf180 (1)(1 instance)
 Flattening unmatched subcell ota_ga in circuit tt_um_chua_analog_gf180 (1)(1 instance)
 Flattening unmatched subcell ota_gl in circuit tt_um_chua_analog_gf180 (1)(1 instance)
+Flattening unmatched subcell lim_2 in circuit tt_um_chua_analog_gf180 (1)(1 instance)
 Flattening unmatched subcell ota_buf in circuit tt_um_chua_analog_gf180 (1)(3 instances)
 
 Cell tt_um_chua_analog_gf180 (0) disconnected node: clk
@@ -77,9 +78,9 @@ Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[6]
 Cell tt_um_chua_analog_gf180 (1) disconnected node: ua[7]
 Cell tt_um_chua_analog_gf180 (1) disconnected node: ena
 Cell tt_um_chua_analog_gf180 (1) disconnected node: clk
-Class tt_um_chua_analog_gf180 (0):  Merged 683 parallel devices.
-Class tt_um_chua_analog_gf180 (0):  Merged 8 series devices.
-Class tt_um_chua_analog_gf180 (1):  Merged 8 series devices.
+Class tt_um_chua_analog_gf180 (0):  Merged 835 parallel devices.
+Class tt_um_chua_analog_gf180 (0):  Merged 9 series devices.
+Class tt_um_chua_analog_gf180 (1):  Merged 9 series devices.
 Cell tt_um_chua_analog_gf180 (0) disconnected node: clk
 Cell tt_um_chua_analog_gf180 (0) disconnected node: ena
 Cell tt_um_chua_analog_gf180 (0) disconnected node: ua[4]
@@ -111,11 +112,11 @@ Cell tt_um_chua_analog_gf180 (1) disconnected node: clk
 Subcircuit summary:
 Circuit 1: tt_um_chua_analog_gf180         |Circuit 2: tt_um_chua_analog_gf180         
 -------------------------------------------|-------------------------------------------
-nfet_03v3 (769->96)                        |nfet_03v3 (769->96)                        
-pfet_03v3 (43->33)                         |pfet_03v3 (43->33)                         
-ppolyf_u_1k (11->3)                        |ppolyf_u_1k (11->3)                        
-Number of devices: 132                     |Number of devices: 132                     
-Number of nets: 82                         |Number of nets: 82                         
+pfet_03v3 (94->41)                         |pfet_03v3 (94->41)                         
+nfet_03v3 (887->105)                       |nfet_03v3 (887->105)                       
+ppolyf_u_1k (12->3)                        |ppolyf_u_1k (12->3)                        
+Number of devices: 149                     |Number of devices: 149                     
+Number of nets: 89                         |Number of nets: 89                         
 ---------------------------------------------------------------------------------------
 Resolving symmetries by property value.
 Resolving symmetries by pin name.
@@ -125,44 +126,44 @@ Subcircuit pins:
 Circuit 1: tt_um_chua_analog_gf180         |Circuit 2: tt_um_chua_analog_gf180         
 -------------------------------------------|-------------------------------------------
 rst_n                                      |rst_n                                      
-VDPWR                                      |VDPWR                                      
-uio_oe[2]                                  |uio_oe[2]                                  
-uio_oe[5]                                  |uio_oe[5]                                  
-uio_out[2]                                 |uio_out[2]                                 
-uio_out[1]                                 |uio_out[1]                                 
-uio_oe[4]                                  |uio_oe[4]                                  
-uo_out[7]                                  |uo_out[7]                                  
-uo_out[1]                                  |uo_out[1]                                  
-uio_oe[7]                                  |uio_oe[7]                                  
-uio_out[4]                                 |uio_out[4]                                 
-uo_out[6]                                  |uo_out[6]                                  
-uio_out[3]                                 |uio_out[3]                                 
-uo_out[3]                                  |uo_out[3]                                  
 uo_out[0]                                  |uo_out[0]                                  
-uio_oe[6]                                  |uio_oe[6]                                  
-uio_out[7]                                 |uio_out[7]                                 
+uo_out[1]                                  |uo_out[1]                                  
+uo_out[2]                                  |uo_out[2]                                  
+uo_out[3]                                  |uo_out[3]                                  
+uo_out[4]                                  |uo_out[4]                                  
 uo_out[5]                                  |uo_out[5]                                  
+uo_out[6]                                  |uo_out[6]                                  
+uo_out[7]                                  |uo_out[7]                                  
+uio_out[0]                                 |uio_out[0]                                 
+uio_out[1]                                 |uio_out[1]                                 
+uio_out[2]                                 |uio_out[2]                                 
+uio_out[3]                                 |uio_out[3]                                 
+uio_out[4]                                 |uio_out[4]                                 
 uio_out[5]                                 |uio_out[5]                                 
 uio_out[6]                                 |uio_out[6]                                 
-uio_oe[3]                                  |uio_oe[3]                                  
-uio_oe[1]                                  |uio_oe[1]                                  
-uo_out[4]                                  |uo_out[4]                                  
+uio_out[7]                                 |uio_out[7]                                 
 uio_oe[0]                                  |uio_oe[0]                                  
-uo_out[2]                                  |uo_out[2]                                  
-uio_out[0]                                 |uio_out[0]                                 
+uio_oe[1]                                  |uio_oe[1]                                  
+uio_oe[2]                                  |uio_oe[2]                                  
+uio_oe[3]                                  |uio_oe[3]                                  
+uio_oe[4]                                  |uio_oe[4]                                  
+uio_oe[5]                                  |uio_oe[5]                                  
+uio_oe[6]                                  |uio_oe[6]                                  
+uio_oe[7]                                  |uio_oe[7]                                  
 VGND                                       |VGND                                       
 ua[3]                                      |ua[3]                                      
-ui_in[0]                                   |ui_in[0]                                   
-ui_in[1]                                   |ui_in[1]                                   
 ui_in[2]                                   |ui_in[2]                                   
-ui_in[3]                                   |ui_in[3]                                   
 ui_in[4]                                   |ui_in[4]                                   
+ui_in[3]                                   |ui_in[3]                                   
+ui_in[1]                                   |ui_in[1]                                   
+ui_in[0]                                   |ui_in[0]                                   
 ui_in[5]                                   |ui_in[5]                                   
 ui_in[6]                                   |ui_in[6]                                   
 ui_in[7]                                   |ui_in[7]                                   
 ua[2]                                      |ua[2]                                      
-ua[1]                                      |ua[1]                                      
 ua[0]                                      |ua[0]                                      
+ua[1]                                      |ua[1]                                      
+VDPWR                                      |VDPWR                                      
 clk                                        |clk                                        
 ena                                        |ena                                        
 ua[4]                                      |ua[4]                                      

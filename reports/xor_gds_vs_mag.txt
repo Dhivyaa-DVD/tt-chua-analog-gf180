@@ -1,20 +1,20 @@
 dbu 0.001 0.001 tops tt_um_chua_analog_gf180 tt_um_chua_analog_gf180
 layer 0/0: delivered 1 polys 112782.790 um2, from .mag 1 polys 112782.790 um2, XOR 0 polys 0.0000 um2
-layer 21/0: delivered 34 polys 2244.955 um2, from .mag 34 polys 2244.955 um2, XOR 0 polys 0.0000 um2
-layer 22/0: delivered 317 polys 22423.720 um2, from .mag 317 polys 22423.720 um2, XOR 0 polys 0.0000 um2
-layer 30/0: delivered 867 polys 23958.370 um2, from .mag 867 polys 23958.370 um2, XOR 0 polys 0.0000 um2
-layer 31/0: delivered 154 polys 3535.486 um2, from .mag 154 polys 3535.486 um2, XOR 0 polys 0.0000 um2
-layer 32/0: delivered 639 polys 22299.003 um2, from .mag 639 polys 22299.003 um2, XOR 0 polys 0.0000 um2
-layer 33/0: delivered 27502 polys 1331.097 um2, from .mag 27502 polys 1331.097 um2, XOR 0 polys 0.0000 um2
-layer 34/0: delivered 3244 polys 5795.733 um2, from .mag 3244 polys 5795.733 um2, XOR 0 polys 0.0000 um2
-layer 35/0: delivered 1528 polys 103.293 um2, from .mag 1528 polys 103.293 um2, XOR 0 polys 0.0000 um2
-layer 36/0: delivered 381 polys 9399.076 um2, from .mag 381 polys 9399.076 um2, XOR 0 polys 0.0000 um2
-layer 38/0: delivered 486 polys 32.854 um2, from .mag 486 polys 32.854 um2, XOR 0 polys 0.0000 um2
-layer 40/0: delivered 181 polys 12.236 um2, from .mag 181 polys 12.236 um2, XOR 0 polys 0.0000 um2
-layer 42/0: delivered 278 polys 1569.208 um2, from .mag 278 polys 1569.208 um2, XOR 0 polys 0.0000 um2
+layer 21/0: delivered 36 polys 6373.562 um2, from .mag 36 polys 6373.562 um2, XOR 0 polys 0.0000 um2
+layer 22/0: delivered 421 polys 24544.200 um2, from .mag 421 polys 24544.200 um2, XOR 0 polys 0.0000 um2
+layer 30/0: delivered 1109 polys 28298.081 um2, from .mag 1109 polys 28298.081 um2, XOR 0 polys 0.0000 um2
+layer 31/0: delivered 210 polys 4880.970 um2, from .mag 210 polys 4880.970 um2, XOR 0 polys 0.0000 um2
+layer 32/0: delivered 774 polys 23664.611 um2, from .mag 774 polys 23664.611 um2, XOR 0 polys 0.0000 um2
+layer 33/0: delivered 32335 polys 1565.014 um2, from .mag 32335 polys 1565.014 um2, XOR 0 polys 0.0000 um2
+layer 34/0: delivered 3915 polys 6892.795 um2, from .mag 3915 polys 6892.795 um2, XOR 0 polys 0.0000 um2
+layer 35/0: delivered 1850 polys 125.060 um2, from .mag 1850 polys 125.060 um2, XOR 0 polys 0.0000 um2
+layer 36/0: delivered 480 polys 11864.020 um2, from .mag 480 polys 11864.020 um2, XOR 0 polys 0.0000 um2
+layer 38/0: delivered 612 polys 41.371 um2, from .mag 612 polys 41.371 um2, XOR 0 polys 0.0000 um2
+layer 40/0: delivered 193 polys 13.047 um2, from .mag 193 polys 13.047 um2, XOR 0 polys 0.0000 um2
+layer 42/0: delivered 317 polys 2071.514 um2, from .mag 317 polys 2071.514 um2, XOR 0 polys 0.0000 um2
 layer 46/0: delivered 59 polys 5255.268 um2, from .mag 59 polys 5255.268 um2, XOR 0 polys 0.0000 um2
 layer 46/10: delivered 59 polys 5082.660 um2, from .mag 59 polys 5082.660 um2, XOR 0 polys 0.0000 um2
-layer 49/0: delivered 22 polys 689.832 um2, from .mag 22 polys 689.832 um2, XOR 0 polys 0.0000 um2
-layer 62/0: delivered 1 polys 916.036 um2, from .mag 0 polys 0.000 um2, XOR 1 polys 916.0360 um2  (intended: HRES marker)
-layer 110/5: delivered 22 polys 686.400 um2, from .mag 22 polys 686.400 um2, XOR 0 polys 0.0000 um2
+layer 49/0: delivered 24 polys 752.544 um2, from .mag 24 polys 752.544 um2, XOR 0 polys 0.0000 um2
+layer 62/0: delivered 1 polys 1000.076 um2, from .mag 0 polys 0.000 um2, XOR 1 polys 1000.0760 um2  (intended: HRES marker)
+layer 110/5: delivered 24 polys 748.800 um2, from .mag 24 polys 748.800 um2, XOR 0 polys 0.0000 um2
 XOR PASS: only the intended 62/0 HRES shapes differ

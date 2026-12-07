@@ -70,12 +70,12 @@ for kind in ("ptap", "ntap"):
     print(kind, "islands:", tot, "by stripe x:", dict(by), "NOT metal-connected to a stripe:", len(bad), bad[:15])
 
 import collections as C
-reg = {"cap array (x15-176,y30-165)":(15,30,176,165), "OTA column 1 + clamps (x210-253,y70-195)":(210,70,253,195),
-       "OTA column 2 (x277-320,y70-190)":(277,70,320,190),
+reg = {"cap array (x15-176,y30-164)":(15,30,176,164), "OTA column 1 + clamps (x205-253,y70-196)":(205,70,253,196),
+       "OTA column 2 (x271-320,y70-208)":(271,70,320,208),
        "output buffers (x205-330,y9-58)":(205,9,330,58), "digital row inverters/switches (x255-330,y285-310)":(255,285,330,310),
        "tie cells (x28-205,y299-310)":(28,299,205,310), "DAC unit array (x24-318,y235-283)":(24,235,318,283),
-       "MND row (x170-318,y231-235)":(170,231,318,235.4), "DAC pmos mirror (x148-210,y290-300)":(148,290,210,300),
-       "MREF unit array (x56-167,y8-24)":(56,8,167,24)}
+       "DAC row 0: MND + 16 fixed units (x24-318,y231-235)":(24,231,318,235.4), "DAC pmos mirror (x143-212,y290-300)":(143,290,212,300),
+       "MREF unit array (x56-167,y8-24)":(56,8,167,24), "V2 limiter (x8-178,y165-219)":(8,165,178,219)}
 for name,(x0,y0,x1,y1) in reg.items():
     cnt = C.Counter()
     for i in idx["sd"]:

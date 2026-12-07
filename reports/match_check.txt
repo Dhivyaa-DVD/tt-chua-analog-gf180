@@ -1,0 +1,155 @@
+Matching check of the ratioed groups (scripts/pv/match_check.py)
+columns: result, group, rule, detail (rules in the script header)
+pass  mref           units    W1/L8 expected, 40 fingers; units per drain net {'vbn': 40} (table {'vbn': 40})
+pass  mref           orient   10 diffusion(s), device type ['n'], vertical gates
+pass  mref           endbal   end-finger fraction vbn 0.50 (spread 0.00, tol 0.10)
+pass  XR1.pair       units    input pair M1/M2: W1.8/L8 expected, 2 fingers
+pass  XR1.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XR1.pair       dummies  poly end dummies at both ends
+pass  XR1.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XR1.load       units    PMOS load M3/M4: W12/L8 expected, 2 fingers
+pass  XR1.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XR1.load       dummies  poly end dummies at both ends
+pass  XR1.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XR1.tail       units    W1/L8 expected, 16 fingers; units per drain net {'T': 16} (table {'T': 16})
+pass  XR1.tail       orient   4 diffusion(s), device type ['n'], vertical gates
+pass  XR1.tail       endbal   end-finger fraction T 0.50 (spread 0.00, tol 0.10)
+pass  XR1.tail       endbal   end fraction vs MREF: 0.50 vs 0.50 (tol 0.10)
+pass  XR2.pair       units    input pair M1/M2: W1.8/L8 expected, 2 fingers
+pass  XR2.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XR2.pair       dummies  poly end dummies at both ends
+pass  XR2.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XR2.load       units    PMOS load M3/M4: W12/L8 expected, 2 fingers
+pass  XR2.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XR2.load       dummies  poly end dummies at both ends
+pass  XR2.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XR2.tail       units    W1/L8 expected, 16 fingers; units per drain net {'T': 16} (table {'T': 16})
+pass  XR2.tail       orient   4 diffusion(s), device type ['n'], vertical gates
+pass  XR2.tail       endbal   end-finger fraction T 0.50 (spread 0.00, tol 0.10)
+pass  XR2.tail       endbal   end fraction vs MREF: 0.50 vs 0.50 (tol 0.10)
+pass  XDB.pair       units    input pair M1/M2: W1.5/L8 expected, 2 fingers
+pass  XDB.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XDB.pair       dummies  poly end dummies at both ends
+pass  XDB.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XDB.load       units    PMOS load M3/M4: W4/L8 expected, 2 fingers
+pass  XDB.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XDB.load       dummies  poly end dummies at both ends
+pass  XDB.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XDB.tail       units    W1/L8 expected, 10 fingers; units per drain net {'T': 10} (table {'T': 10})
+pass  XDB.tail       orient   3 diffusion(s), device type ['n'], vertical gates
+pass  XDB.tail       endbal   end-finger fraction T 0.60 (spread 0.00, tol 0.10)
+pass  XDB.tail       endbal   end fraction vs MREF: 0.60 vs 0.50 (tol 0.10)
+pass  XDA.pair       units    input pair M1/M2: W12/L8 expected, 2 fingers
+pass  XDA.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XDA.pair       dummies  poly end dummies at both ends
+pass  XDA.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XDA.load       units    PMOS load M3/M4: W4/L8 expected, 2 fingers
+pass  XDA.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XDA.load       dummies  poly end dummies at both ends
+pass  XDA.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XDA.tail       units    W1/L8 expected, 8 fingers; units per drain net {'T': 8} (table {'T': 8})
+pass  XDA.tail       orient   2 diffusion(s), device type ['n'], vertical gates
+pass  XDA.tail       endbal   end-finger fraction T 0.50 (spread 0.00, tol 0.10)
+pass  XDA.tail       endbal   end fraction vs MREF: 0.50 vs 0.50 (tol 0.10)
+pass  XGA.pair       units    input pair M1/M2: W2/L8 expected, 2 fingers
+pass  XGA.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XGA.pair       dummies  poly end dummies at both ends
+pass  XGA.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XGA.load       units    PMOS load M3/M4: W4/L8 expected, 2 fingers
+pass  XGA.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XGA.load       dummies  poly end dummies at both ends
+pass  XGA.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XGA.tail       units    W1/L8 expected, 16 fingers; units per drain net {'T': 16} (table {'T': 16})
+pass  XGA.tail       orient   4 diffusion(s), device type ['n'], vertical gates
+pass  XGA.tail       endbal   end-finger fraction T 0.50 (spread 0.00, tol 0.10)
+pass  XGA.tail       endbal   end fraction vs MREF: 0.50 vs 0.50 (tol 0.10)
+pass  XGL.pair       units    input pair M1/M2: W6/L8 expected, 2 fingers
+pass  XGL.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XGL.pair       dummies  poly end dummies at both ends
+pass  XGL.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XGL.load       units    PMOS load M3/M4: W12/L8 expected, 2 fingers
+pass  XGL.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XGL.load       dummies  poly end dummies at both ends
+pass  XGL.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XGL.tail       units    W1/L8 expected, 52 fingers; units per drain net {'T': 52} (table {'T': 52})
+pass  XGL.tail       orient   13 diffusion(s), device type ['n'], vertical gates
+pass  XGL.tail       endbal   end-finger fraction T 0.50 (spread 0.00, tol 0.10)
+pass  XGL.tail       endbal   end fraction vs MREF: 0.50 vs 0.50 (tol 0.10)
+pass  XB0.pair       units    buffer input pair: W8/L1 expected, 2 fingers
+pass  XB0.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XB0.pair       dummies  poly end dummies at both ends
+pass  XB0.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XB0.load       units    buffer PMOS load: W20/L2 expected, 2 fingers
+pass  XB0.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XB0.load       dummies  poly end dummies at both ends
+pass  XB0.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XB1.pair       units    buffer input pair: W8/L1 expected, 2 fingers
+pass  XB1.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XB1.pair       dummies  poly end dummies at both ends
+pass  XB1.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XB1.load       units    buffer PMOS load: W20/L2 expected, 2 fingers
+pass  XB1.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XB1.load       dummies  poly end dummies at both ends
+pass  XB1.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XB2.pair       units    buffer input pair: W8/L1 expected, 2 fingers
+pass  XB2.pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  XB2.pair       dummies  poly end dummies at both ends
+pass  XB2.pair       arrange  columns ['X', 'S', 'O']: shared source in the middle, AB mirror-symmetric
+pass  XB2.load       units    buffer PMOS load: W20/L2 expected, 2 fingers
+pass  XB2.load       orient   1 diffusion(s), device type ['p'], vertical gates
+pass  XB2.load       dummies  poly end dummies at both ends
+pass  XB2.load       arrange  columns ['X', 'V', 'O']: shared source in the middle, AB mirror-symmetric
+info  XB0..2.tail    -        buffer tails are single W5/L2 devices (not a unit mirror of MREF): not checked
+pass  dac_units      units    W1/L8 expected, 415 fingers; units per drain net {'dsrcf': 144, 'vbr': 16, 'dsrc0': 1, 'dsrc1': 2, 'dsrc2': 4, 'dsrc3': 8, 'dsrc4': 16, 'dsrc5': 32, 'dsrc6': 64, 'dsrc7': 128} (table {'dsrcf': 144, 'vbr': 16, 'dsrc0': 1, 'dsrc1': 2, 'dsrc2': 4, 'dsrc3': 8, 'dsrc4': 16, 'dsrc5': 32, 'dsrc6': 64, 'dsrc7': 128})
+pass  dac_units      orient   104 diffusion(s), device type ['n'], vertical gates
+pass  dac_units      endbal   end-finger fraction dsrcf 0.50, vbr 0.50, dsrc2 0.50, dsrc3 0.50, dsrc4 0.50, dsrc5 0.50, dsrc6 0.50, dsrc7 0.50 (spread 0.00, tol 0.10)
+pass  dac_units      endbal   dsrc0: 1 unit(s), end fraction 1.00 (fewer than 4 units: reported only)
+pass  dac_units      endbal   dsrc1: 2 unit(s), end fraction 0.50 (fewer than 4 units: reported only)
+pass  dac_units      arrange  centroid dsrcf (144 units) - array: dx -0.29 um, dy -1.80 um (tol 8.52, 3.90)
+pass  dac_units      arrange  centroid dsrc0 (1 units) - array: dx -124.27 um, dy +2.97 um (tol 8.52, 3.90) (fewer than 8 units: reported only)
+pass  dac_units      arrange  centroid dsrc1 (2 units) - array: dx -137.05 um, dy +2.97 um (tol 8.52, 3.90) (fewer than 8 units: reported only)
+pass  dac_units      arrange  centroid dsrc2 (4 units) - array: dx +127.95 um, dy +2.97 um (tol 8.52, 3.90) (fewer than 8 units: reported only)
+pass  dac_units      arrange  centroid dsrc3 (8 units) - array: dx -0.29 um, dy +2.97 um (tol 8.52, 3.90)
+pass  dac_units      arrange  centroid dsrc4 (16 units) - array: dx -0.29 um, dy +2.97 um (tol 8.52, 3.90)
+pass  dac_units      arrange  centroid dsrc5 (32 units) - array: dx -0.29 um, dy -0.93 um (tol 8.52, 3.90)
+pass  dac_units      arrange  centroid dsrc6 (64 units) - array: dx -0.29 um, dy +1.02 um (tol 8.52, 3.90)
+pass  dac_units      arrange  centroid dsrc7 (128 units) - array: dx -0.29 um, dy +1.02 um (tol 8.52, 3.90)
+pass  dac_mirror     units    W4/L4 expected, 8 fingers; devices per drain net {'I': 7, 'R': 1} (table {'I': 7, 'R': 1})
+pass  dac_mirror     orient   3 diffusion(s), device type ['p'], vertical gates
+pass  dac_mirror     dummies  poly end dummies on all 3 diffusions
+pass  dac_mirror     arrange  centroid R - I: dx -3.87 um (tol 4.52), dy +0.00 um (tol 0.00)
+pass  lim_sinks      units    W1/L8 expected, 40 fingers; units per drain net {'t': 20, 'n1': 12, 'n2': 8} (table {'t': 20, 'n1': 12, 'n2': 8})
+pass  lim_sinks      orient   20 diffusion(s), device type ['n'], vertical gates
+pass  lim_sinks      endbal   end-finger fraction t 1.00, n1 1.00, n2 1.00 (spread 0.00, tol 0.10)
+pass  lim_sinks      arrange  centroid t (20 units) - array: dx +0.00 um, dy +0.00 um (tol 8.52, 3.90)
+pass  lim_sinks      arrange  centroid n1 (12 units) - array: dx +0.00 um, dy -0.00 um (tol 8.52, 3.90)
+pass  lim_sinks      arrange  centroid n2 (8 units) - array: dx +0.00 um, dy +0.00 um (tol 8.52, 3.90)
+pass  lim_pair       units    sense pair M1/M2: W2.4/L16 expected, 2 fingers
+pass  lim_pair       orient   1 diffusion(s), device type ['n'], vertical gates
+pass  lim_pair       dummies  poly end dummies at both ends
+pass  lim_pair       arrange  columns ['a', 't', 'b']: shared source in the middle, AB mirror-symmetric
+pass  lim_pmirror    units    W4/L8 expected, 4 fingers; devices per drain net {'a': 1, 'n1': 1, 'n2': 1, 'b': 1} (table {'a': 1, 'n1': 1, 'n2': 1, 'b': 1})
+pass  lim_pmirror    orient   2 diffusion(s), device type ['p'], vertical gates
+pass  lim_pmirror    dummies  poly end dummies on all 2 diffusions
+pass  lim_pmirror    arrange  centroid n1+n2 - a: dx -4.26 um (tol 8.52), dy +3.85 um (tol 7.70)
+pass  lim_pmirror    arrange  centroid n1 - a: dx -8.52 um (tol 8.52), dy +0.00 um (tol 7.70)
+pass  lim_pmirror    arrange  centroid n2 - a: dx +0.00 um (tol 8.52), dy +7.70 um (tol 7.70)
+pass  lim_pmirror    arrange  common centroid MP1+MP2 vs MP0+MPB: dx +0.00 um, dy +0.00 um
+pass  lim_mr1        units    MR1/MR1O: W1/L4 expected, 2 fingers
+pass  lim_mr1        orient   1 diffusion(s), device type ['n'], vertical gates
+pass  lim_mr1        dummies  poly end dummies at both ends
+pass  lim_mr1        arrange  columns ['n1', 'G', 'p1']: shared source in the middle, AB mirror-symmetric
+pass  lim_mq2        units    W1/L4 expected, 49 fingers; devices per drain net {'k2': 1, 'v2': 48} (table {'k2': 1, 'v2': 48})
+pass  lim_mq2        orient   5 diffusion(s), device type ['n'], vertical gates
+pass  lim_mq2        dummies  poly end dummies on all 5 diffusions
+pass  lim_mq2        arrange  centroid v2 - k2: dx +0.00 um (tol 4.52), dy +0.00 um (tol 4.70)
+pass  lim_mr2        units    MR2/MR2O: W2/L4 expected, 2 fingers
+pass  lim_mr2        orient   1 diffusion(s), device type ['p'], vertical gates
+pass  lim_mr2        dummies  poly end dummies at both ends
+pass  lim_mr2        arrange  columns ['n2', 'G', 'k2']: shared source in the middle, AB mirror-symmetric
+pass  lim_mq1        units    W2/L4 expected, 49 fingers; devices per drain net {'p1': 1, 'v2': 48} (table {'p1': 1, 'v2': 48})
+pass  lim_mq1        orient   5 diffusion(s), device type ['p'], vertical gates
+pass  lim_mq1        dummies  poly end dummies on all 5 diffusions
+pass  lim_mq1        arrange  centroid v2 - p1: dx +0.00 um (tol 4.52), dy +0.00 um (tol 5.70)
+checks: 150, violations: 0
+MATCH_CHECK PASS: 0 violations

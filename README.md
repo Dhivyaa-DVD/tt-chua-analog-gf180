@@ -7,7 +7,7 @@ transconductance amplifiers (OTAs) and MOS capacitors. An asynchronous 8-bit cur
 DAC, driven by `ui_in[7:0]`, sets the coupling conductance G = 1/R. Terms and abbreviations are
 defined at first use and listed in the [Glossary of terms](#glossary-of-terms).
 
-- **Tile:** 1x2 (346.64 x 325.36 µm). The circuit is the same as in the signed-off 2x2 design (commit 20b6483).
+- **Tile:** 1x2 (346.64 x 325.36 µm). On branch `stability` the layout holds the stability core (frozen `CFG` in `scripts/gen_netlist.py`). The legacy circuit, the same as in the signed-off 2x2 design (commit 20b6483), is tag `legacy-1x2-r1`.
 - **Analog pins:** 4.
 - **Supply:** VDPWR (3.3 V) only.
 - **Supply current:** 284 µA at typical 27 °C, code 128 (schematic and extracted netlist). 211–388 µA at code 128 over 15 corners (extracted netlist of the 1x2 layout).
@@ -23,11 +23,20 @@ defined at first use and listed in the [Glossary of terms](#glossary-of-terms).
 
 **Branch `stability`: schematic signoff of a redesigned core.** A V2 current limiter removes the
 large cycle, and every G3 check passes on the schematic with back-annotated node capacitances,
-except the time-step check (7 of 8 cases). The layout below is still the legacy core. See
+except the time-step check (7 of 8 cases). See
 [Stability redesign](#stability-redesign-schematic-branch-stability).
 
-**Status: physical signoff (1x2), legacy core.** The layout passes DRC, LVS and the Tiny Tapeout
-precheck. The circuit is the core of the signed-off 2x2 design without changes. Known limits:
+**Branch `stability`: layout of the stability core (roadmap step G4b).** The 1x2 layout now holds
+the stability core, with the V2 limiter. It passes magic DRC, LVS (993 of 993 devices), the
+matching check and the Tiny Tapeout precheck. The rows "Magic DRC", "KLayout DRC", "LVS",
+"GDS against `.mag` XOR" and "Free area" in the table below are for this layout. The simulation
+rows below ("Nominal" to "Output load") are still the evidence of the legacy core and of the
+extracted legacy layout (tag `legacy-1x2-r1`). The simulations of the extracted stability layout
+are roadmap step G5.
+
+**Legacy core (tag `legacy-1x2-r1`): physical signoff (1x2).** The legacy layout passed DRC, LVS
+and the Tiny Tapeout precheck. Its circuit is the core of the signed-off 2x2 design without
+changes. Known limits of the legacy core:
 
 - A large rail cycle coexists with the double scroll. Pulse `rst_n` low for at least 20 µs after
   power-up.
@@ -44,7 +53,7 @@ each value names its source.
 |---|---|---|
 | Magic DRC | 0 errors | `reports/magic_drc.txt` |
 | KLayout DRC, antenna, TT precheck | 0 violations, 0 violations, 13 of 13 checks pass | `reports/precheck/` |
-| LVS from the GDS | Circuits match uniquely. Every device size and count is identical (823 devices). Negative test 1 (size error) is rejected by `devcheck.py`, negative test 2 (two swapped nets) by netgen | `reports/lvs_summary.txt`, `reports/devcheck.txt` |
+| LVS from the GDS | Circuits match uniquely. Every device size and count is identical (993 devices). Negative test 1 (size error) is rejected by `devcheck.py`, negative test 2 (two swapped nets) by netgen | `reports/lvs_summary.txt`, `reports/devcheck.txt` |
 | Classifier self-test | 7 of 7 fixtures get the expected class | `sim/fixtures/expected.json` |
 | GDS against `.mag` XOR | Only the HRES marker (GDS layer 62/0) differs | `reports/xor_gds_vs_mag.txt` |
 | Nominal, code 128, typical 27 °C | Double scroll. V1 0.430 Vpp, 284 µA (schematic and extracted 1x2). Dominant line 167 kHz (schematic) and 165 kHz (extracted 1x2) | `sim/evidence/evidence_ev.json`, `sim/evidence/evidence_px.json` |
@@ -54,7 +63,8 @@ each value names its source.
 | Reset hold | V1, V2 and VL are within 0.19 mV of `vcm` (45 conditions, schematic and extracted 1x2) | `sim/evidence/reset_tests.md`, `sim/evidence/reset_pex.md` |
 | Reset pulse width | Hold `rst_n` low for at least 20 µs. Schematic, 23 conditions: residual at most 1.17 mV after 20 µs. Extracted 1x2 at ss −40 °C, ss 85 °C and sf −40 °C, 3.0 V, and typical 27 °C: residual at most 0.33 mV after 20 µs. Every run leaves the large cycle. After the release, ss −40 °C, 3.0 V is a single scroll on the extracted netlist | `sim/evidence/reset_tests.md`, `sim/evidence/reset_pex.md` |
 | Output load, extracted 1x2 | Gain to the pad 0.993 (V1) and 0.990 (V2) with a 10× probe | `sim/evidence/evidence_px.json` |
-| Free area | 22022 µm² in usable pockets inside the core guard ring, 19.5 % of the tile | `reports/free_area.txt` |
+| Matching check | 0 violations in 150 checks (unit sizes, orientation, dummies, arrangement, end balance) | `reports/match_check.txt` |
+| Free area | 10623 µm² in usable pockets inside the core guard ring, 9.4 % of the tile | `reports/free_area.txt` |
 
 **Code 128 is not chaotic on every chip.** In simulation with local mismatch, 2 of 8 seeds at ss
 −40 °C are on a periodic window at code 128. On the extracted 1x2 netlist without mismatch, code
@@ -63,9 +73,9 @@ each value names its source.
 ## Stability redesign (schematic, branch `stability`)
 
 This section describes the changes to the schematic that make the double scroll the only
-attractor found at the nominal codes. The layout, LVS and extracted-netlist sections of this
-README still describe the legacy circuit. The layout must be updated (roadmap step G4b) before
-these changes go to silicon.
+attractor found at the nominal codes. The [Layout](#layout) section describes the layout of this
+core (roadmap step G4b). The simulation sections after this one still describe the legacy circuit
+and its extracted layout.
 
 The configuration is frozen in `scripts/gen_netlist.py` (`CFG`). The simulation netlist
 `netlist/tt_um_chua_analog_gf180_cpar.spice` adds lumped node capacitances taken from the
@@ -74,6 +84,21 @@ vcm 78.3 fF, vbr 197.3 fF to ground, and the coupling capacitances between these
 reference netlist does not contain them. The evidence is in `sim/evidence/stability/`
 (`report.md`, `acceptance.json`), made by `scripts/stability_sims.sh` and
 `scripts/report_stability.py`.
+
+The wiring capacitances of the stability layout (`scripts/pv/node_caps.py`,
+`reports/node_caps.txt`) compare with the assumed values as follows (fF, to ground):
+
+| Net | Extracted | Assumed | Change | Total with coupling |
+|---|---|---|---|---|
+| v1 | 97.2 | 94.4 | +3.0 % | 126.8 |
+| v2 | 588.6 | 473.7 | +24.3 % | 639.7 |
+| vl | 62.8 | 73.6 | −14.7 % | 91.7 |
+| vcm | 100.2 | 78.3 | +27.9 % | 132.6 |
+| vbr | 183.9 | 197.3 | −6.8 % | 190.3 |
+
+The largest coupling change is v2–vcm, 15.4 fF (assumed 9.3 fF). Each change is less than 1 % of
+the node capacitor (C2 = 40 pF on v2, CVCM = 2 pF on `vcm`). The junction capacitances of the
+MOS drains are in the device models, not in this table.
 
 ### Why the legacy circuit had a large cycle
 
@@ -664,8 +689,9 @@ same as in the 2x2 template. The script `scripts/layout/build.sh` then:
 2. Runs magic DRC (`drc(full)`).
 3. Adds the HRES marker (see [Limitations](#limitations-and-open-items), item 2).
 
-The circuit is the same as in the 2x2 version (the 2x2 signoff is commit 20b6483). Only the
-placement and the routing changed. The capacitors keep their full size.
+On branch `stability` the layout holds the stability core of `CFG`. The legacy layout (the
+circuit of the 2x2 signoff, commit 20b6483) is tag `legacy-1x2-r1`, and
+`scripts/cfg/legacy_core.json` reproduces it.
 
 ### Modular generator
 
@@ -683,8 +709,9 @@ origin from the `FLOORPLAN` table and returns its connection points:
 | Block | Function | Contents |
 |---|---|---|
 | Digital row | `digital_row` | Output ties, DAC inverters, the `rst_n` inverter and the current-steering switches |
-| DAC | `dac_block` | DAC unit array (383 units in 12 rows), the MND row (16 units, bottom row of the array) and the PMOS mirror MPD/MPO |
-| Bias | `bias_block` | 11 horizontal ppolyf_u_1k resistors (bias and `vcm` divider) and the MREF unit array (40 units) |
+| DAC | `dac_block` | DAC unit array (399 units: 255 binary and 144 fixed, in 12 rows) and row 0 (the 16 MND units in the middle, 16 fixed units in the outer slots). The rows are placed symmetrically about the centre row (bits 0–4), in the order b5, b6, b7, fixed. The 7:1 PMOS mirror MPD/MPO is three islands [MPD×3][MPO][MPD×4] with end dummies, on the VDPWR stripe at x = 255 µm |
+| Bias | `bias_block` | 12 horizontal ppolyf_u_1k resistors at a pitch of 2 µm (bias and the 2:4 `vcm` divider) and the MREF unit array (40 units) |
+| V2 limiter | `limiter_block` | Limiter `lim_2` (`XQ2`) in the pocket above the capacitor array: point-symmetric sink array (MT, MS1, MS2), MQ2 and MR1 rows, the input pair, a 2×2 common-centroid PMOS mirror and MQ1 |
 | Output buffers | `buffers_block` | XB0..2 inside a p+ ring and an n-well ring |
 | Capacitor array | `cap_array` | C2, C1, CL and CVCM rows, right-aligned |
 | Gyrator | `ota_stack` | XGL and XGA (OTA column 1) |
@@ -693,7 +720,7 @@ origin from the `FLOORPLAN` table and returns its connection points:
 | Chua diode | `ota_stack` | XDB and XDA (OTA column 2, upper half) |
 
 A *core router* joins the blocks through vertical metal3 trunk channels and short metal2 bridges.
-The *trunk channels* are TR (x 179.5–193.5 µm: `rst`, V1, V2, VL, `vcm`, `vbn`), TMa and TMb
+The *trunk channels* are TR (x 181.5–193.5 µm: V1, V2, VL, `vcm`, `vbn`, `rst`), TMa and TMb
 (x 264–277 µm) between the two OTA columns, and TRR (x 320.5–324.5 µm) on the right. To move a
 block, change its `FLOORPLAN` entry and run `scripts/run_all.sh layout`. A new block needs a new
 `FLOORPLAN` entry, and new nets need new trunk positions. The generator writes the bounding box of each
@@ -707,28 +734,29 @@ Block bounding boxes, including the power drops of each block (`reports/free_are
 | Block | x (µm) | y (µm) | Area (µm²) |
 |---|---|---|---|
 | Digital row | 1.1–343.9 | 301.4–325.4 | 8213 |
-| DAC with MND row and mirror | 4.1–343.9 | 231.7–318.3 | 29427 |
-| Bias resistors and MREF | 1.1–166.5 | 0.8–24.0 | 3838 |
-| Output buffers | 193.3–343.9 | 0.0–60.6 | 9126 |
-| Capacitor array | 15.4–191.7 | 31.4–163.0 | 23191 |
-| Gyrator (XGL, XGA) | 189.3–268.2 | 71.3–173.8 | 8088 |
-| Reset clamps and `rstb` inverter | 179.3–260.5 | 175.1–190.2 | 1226 |
-| R pair (XR2, XR1) | 270.8–331.7 | 71.3–130.6 | 3612 |
-| Chua diode (XDB, XDA) | 270.8–331.7 | 132.5–182.8 | 3064 |
+| DAC with row 0 and mirror | 4.1–343.9 | 231.7–318.3 | 29427 |
+| Bias resistors and MREF | 1.1–166.5 | 0.4–24.0 | 3904 |
+| Output buffers | 189.3–343.9 | 0.0–60.6 | 9369 |
+| Capacitor array | 15.4–187.7 | 31.4–163.0 | 22664 |
+| V2 limiter, with its buses | 8.3–260.5 | 159.6–226.0 | 16746 |
+| Gyrator (XGL, XGA) | 185.3–268.2 | 71.3–177.7 | 8821 |
+| Reset clamps and `rstb` inverter | 181.3–260.5 | 179.0–194.1 | 1196 |
+| R pair (XR2, XR1) | 270.8–331.7 | 71.3–146.2 | 4562 |
+| Chua diode (XDB, XDA) | 270.8–331.7 | 148.1–205.2 | 3478 |
 | Core guard ring (polygon) | 7.5–334.6 | 25.4–228.0 | 60496 inside |
 
 The core guard ring is a polygon. It encloses the capacitor array, both OTA columns and the
-clamps. Its lower-right notch (x > 200 µm, y < 62 µm) leaves the output buffers outside the ring.
+clamps and the limiter. Its lower-right notch (x > 200 µm, y < 62 µm) leaves the output buffers outside the ring.
 The bias block sits below the ring, and the DAC sits above it.
 
 Metal4 power stripes, 2 µm wide, from y 5 µm to y 320.4 µm:
 
 | Stripe pair (VDPWR, VGND), left edge x (µm) | Supplies |
 |---|---|
-| 1.0, 4.0 | DAC unit array, MND row, MREF, bias resistors, output ties |
-| 255.0, 258.6 | Capacitor ground plates, OTA column 1, reset clamps, core guard ring |
+| 1.0, 4.0 | DAC unit array, row 0 (MND), MREF, bias resistors, output ties |
+| 255.0, 258.6 | Capacitor ground plates, OTA column 1, reset clamps, V2 limiter, DAC PMOS mirror (VDPWR only), core guard ring |
 | 326.6, 329.8 | OTA column 2 |
-| 338.0, 342.0 | Digital row, PMOS mirror, output buffers |
+| 338.0, 342.0 | Digital row, output buffers |
 
 The four VDPWR stripes and the four VGND stripes are not joined in the layout. Tiny Tapeout
 connects each stripe to the supply pins.
@@ -742,30 +770,38 @@ metal1–3 within 1 µm. A *usable pocket* is a free region that is at least 10 
 |---|---|---|
 | Tile | 112783 | 100 % |
 | Inside the core guard ring | 60496 | 53.6 % |
-| Free, no device or metal1–3 within 1 µm | 27348 | 24.2 % |
-| Free, in usable pockets | 22022 | 19.5 % |
-| Free of devices, in pockets of at least 10 µm (metal1–3 can cross) | 33086 | 29.3 % |
+| Free, no device or metal1–3 within 1 µm | 16165 | 14.3 % |
+| Free, in usable pockets | 10623 | 9.4 % |
+| Free of devices, in pockets of at least 10 µm (metal1–3 can cross) | 23428 | 20.8 % |
 
-The three largest usable pockets are 13282 µm² (x 15–184 µm, y 111–226 µm, above the capacitor
-array), 3989 µm² (x 181–274 µm, y 178–226 µm, above OTA column 1) and 2419 µm² (x 276–333 µm,
-y 184–226 µm, above OTA column 2). This area is for later stability changes, for example an outer
-bounding segment of the Chua diode, a constant-gm bias, larger mirror and reference devices, or a
-trim DAC on `uio_in`.
+The three largest usable pockets are 3185 µm² (x 15–93 µm, y 111–165 µm, left of the short
+capacitor rows), 2701 µm² (x 195–274 µm, y 186–226 µm, above OTA column 1) and 1146 µm²
+(x 276–333 µm, y 206–226 µm, above OTA column 2).
 
 ### Unit devices and LVS
 
 Each unit array has p-tap columns between its slots, so every unit is within about 18 µm of a
-substrate tap. The netlist and the layout are device-for-device identical: 823 devices in each,
+substrate tap. The netlist and the layout are device-for-device identical: 993 devices in each,
 with the same count for every (model, W, L) (`reports/devcheck.txt`).
+
+The OTA input pairs and loads, the output buffer pairs, the DAC mirror and the limiter devices
+have poly end dummies (floating poly lines at gate length, no diffusion), so netgen sees no extra
+devices. `scripts/layout/lay.py` records every drawn device, and `scripts/pv/match_check.py`
+checks each ratioed group against `CFG` (`reports/match_check.txt`): unit size and count, one
+orientation and device type, end dummies, the arrangement (shared source in the middle and
+mirror symmetry for pairs, common centroid for the limiter PMOS mirror, centroid of each DAC bit
+near the array centre) and the end balance of unit arrays. The unit arrays (MREF, tails, DAC,
+limiter sinks) have no dummies; the end-balance rule replaces them (the same fraction of end
+fingers for each net). The script header states each rule and its tolerance.
 
 Netgen merges parallel devices before it compares, and by default it adds their widths. A W8
 finger would then match 8 W1 units. The LVS setup `scripts/lvs/netgen_strict.tcl` makes the MOS
 width a critical property, so devices of different widths are not merged. Two negative
 tests show that the checks reject a wrong reference (`reports/lvs_summary.txt`). Test 1 uses a
-reference in which MREF is 4 x W10/L8 instead of 40 x W1/L8. Netgen reports a property error but
+reference in which the limiter sink MS1 is 1 x W12/L8 instead of 12 x W1/L8. Netgen reports a property error but
 still prints "Circuits match uniquely", so this test is rejected by the device count check
-`scripts/lvs/devcheck.py` (`reports/lvs_negative_test_devcheck.txt`). Test 2 swaps the tail bias
-nets of two OTAs. The device sizes and counts do not change, so the device count check passes, and
+`scripts/lvs/devcheck.py` (`reports/lvs_negative_test_devcheck.txt`). Test 2 swaps the node and
+reference inputs of the V2 limiter `XQ2` (v2 and `vcm`). The device sizes and counts do not change, so the device count check passes, and
 netgen rejects it ("Netlists do not match", `reports/lvs_negative_test2_report.txt`). The summary
 reports a test as REJECTED only when it finds this positive evidence.
 
@@ -777,11 +813,11 @@ Measured on the GDS by `scripts/pv/taps.py` and `scripts/pv/conn2.py`
 - Every NCOMP (n+ diffusion outside n-well) is within 20 µm of a p-tap, and every PCOMP (p+
   diffusion in n-well) is within 20 µm of an n-tap.
 - Each MOS capacitor row has a p-tap strip under its full length.
-- A closed p+ ring surrounds the analog core (capacitors, both OTA columns, clamps). It is tied to
+- A closed p+ ring surrounds the analog core (capacitors, limiter, both OTA columns, clamps). It is tied to
   the VGND stripe at x = 258.6 µm.
 - The three pad-connected output buffers sit inside a closed p+ ring (VGND) and an outer closed
   n-well ring (VDPWR).
-- All 55 p-tap islands and 24 n-tap islands connect through metal to a power stripe.
+- All 62 p-tap islands and 35 n-tap islands connect through metal to a power stripe.
 - The capacitor ground plates connect only to the VGND stripe at x = 258.6 µm.
 
 There is no deep n-well.
@@ -793,14 +829,14 @@ There is no deep n-well.
 - The DAC output reaches the core as the analog current `vbr`. It enters the core on metal2 at
   y = 229 µm, then runs down the TMb trunk.
 - The only digital-level net that enters the core is `rst`. It is static during operation. Its
-  metal3 trunk is at x = 179.5 µm, 6 µm from the V1 trunk at x = 185.5 µm. It is not next to the
-  V1 or V2 trunks of TMb or TRR. The `rstb` inverter is local to the clamps.
-- On metal2, `rst` runs beside `vbr` (the DAC bias of the R-OTAs) for 68.6 µm at a spacing of less
-  than 1 µm. The coupling capacitance is 3.21 fF. This is harmless, because `rst` is static while
+  metal3 trunk is at x = 193.5 µm, at the right edge of TR, next to `vbn` (4 µm) and 12 µm from
+  the V1 trunk at x = 181.5 µm. The `rstb` inverter is local to the clamps.
+- Extracted coupling of `rst`: 3.75 fF to `vbr`, 0.84 fF to V1, 0.13 fF to V2 and VL
+  (`netlist/tt_um_chua_analog_gf180_pex.spice`). This is harmless, because `rst` is static while
   the oscillator runs.
 - The digital row and the output buffers use the stripes at x = 338 and 342 µm. The capacitor
-  ground plates, the OTA columns and the clamps use only the stripes at x = 255–259.6 µm and
-  326.6–331.8 µm.
+  ground plates, the OTA columns, the clamps, the limiter and the DAC PMOS mirror use only the
+  stripes at x = 255–259.6 µm and 326.6–331.8 µm (`reports/supply_connectivity.txt`).
 
 ### Decoupling
 
@@ -813,15 +849,17 @@ and CL sit between the core nodes and the analog VGND. The digital row draws cur
 | Check | Command | Result | Report |
 |---|---|---|---|
 | Magic DRC | `scripts/run_all.sh layout` | `magic DRC (drc(full)) total: 0` | `reports/magic_drc.txt` |
-| LVS from the GDS | `scripts/run_all.sh lvs` | `Final result: Circuits match uniquely.`, no property errors with the strict width setup, nfet 769, pfet 43, ppolyf_u_1k 11 on each side | `reports/lvs_report.txt`, `reports/lvs_summary.txt` |
-| Device size check | (part of `lvs`) | `DEVCHECK PASS: identical device sizes and counts` (823 devices) | `reports/devcheck.txt` |
-| LVS negative test 1 | (part of `lvs`) | Size error (MREF drawn as 4 x W10/L8) rejected by `devcheck.py`: `DEVCHECK FAIL` | `reports/lvs_negative_test_report.txt`, `reports/lvs_summary.txt` |
-| LVS negative test 2 | (part of `lvs`) | Two swapped nets (XR1 tail bias on `ua[3]`, XDB tail bias on `vbr`) rejected by netgen: netlists do not match | `reports/lvs_negative_test2_report.txt`, `reports/lvs_summary.txt` |
+| LVS from the GDS | `scripts/run_all.sh lvs` | `Final result: Circuits match uniquely.`, no property errors with the strict width setup, nfet 887, pfet 94, ppolyf_u_1k 12 on each side | `reports/lvs_report.txt`, `reports/lvs_summary.txt` |
+| Device size check | (part of `lvs`) | `DEVCHECK PASS: identical device sizes and counts` (993 devices) | `reports/devcheck.txt` |
+| LVS negative test 1 | (part of `lvs`) | Size error (limiter sink MS1 as 1 x W12/L8) rejected by `devcheck.py`: `DEVCHECK FAIL` | `reports/lvs_negative_test_report.txt`, `reports/lvs_summary.txt` |
+| LVS negative test 2 | (part of `lvs`) | Two swapped nets (node and reference of the limiter `XQ2`, v2 and `vcm`) rejected by netgen: netlists do not match | `reports/lvs_negative_test2_report.txt`, `reports/lvs_summary.txt` |
 | Classifier self-test | `python3 scripts/sim_chua.py selftest` | 7 of 7 fixtures classified as expected | `sim/fixtures/expected.json` |
 | GDS vs .mag XOR | `scripts/run_all.sh pv` | `XOR PASS: only the intended 62/0 HRES shapes differ` | `reports/xor_gds_vs_mag.txt` |
 | Tap distance | (part of `pv`) | `NCOMP->ptap all within 20 um`, `PCOMP->ntap all within 20 um` | `reports/taps.txt` |
 | Tap connectivity | (part of `pv`) | 0 tap islands without a metal path to a stripe | `reports/supply_connectivity.txt` |
-| Free area and block boxes | (part of `pv`) | 22022 µm² in usable pockets inside the core guard ring (19.5 % of the tile) | `reports/free_area.txt`, `reports/floorplan_blocks.json` |
+| Matching check | (part of `pv`) | `MATCH_CHECK PASS: 0 violations` | `reports/match_check.txt` |
+| Node capacitances | (part of `pv`) | Wiring capacitance of v1, v2, vl, `vcm`, `vbr` against `CFG["parasitics"]` | `reports/node_caps.txt` |
+| Free area and block boxes | (part of `pv`) | 10623 µm² in usable pockets inside the core guard ring (9.4 % of the tile) | `reports/free_area.txt`, `reports/floorplan_blocks.json` |
 | KLayout gf180mcu DRC | `scripts/run_all.sh precheck` | 0 violations | `reports/precheck/drc_gf180mcuD.xml` |
 | Antenna | (part of `precheck`) | 0 violations | `reports/precheck/drc_antenna.xml` |
 | TT precheck | `scripts/run_all.sh precheck` | All 13 checks pass | `reports/precheck/results.md` |
@@ -855,7 +893,7 @@ documents; the simulations and the physical checks need the toolchain.
 | `scripts/behav_model.py` | Python behavioral model used for the architecture decisions |
 | `scripts/layout/{build_top,lay,blocks}.py`, `build.sh`, `add_hres.py`, `render.py` | Layout generator |
 | `scripts/lvs/run_lvs.sh`, `netgen_strict.tcl`, `devcheck.py`, `fix_pex_ports.py`, `merge_parallel.py` | LVS from the GDS, device check, both negative tests, PEX netlists. Both magic extractions use `ext2spice scale off` |
-| `scripts/pv/run_pv.sh`, `xor.py`, `taps.py`, `conn2.py`, `free_area.py` | XOR, tap distance and tap connectivity checks, free area inside the core guard ring |
+| `scripts/pv/run_pv.sh`, `xor.py`, `taps.py`, `conn2.py`, `free_area.py`, `match_check.py`, `node_caps.py` | XOR, tap distance and tap connectivity checks, free area inside the core guard ring, matching check, extracted node capacitances |
 | `gds/`, `lef/`, `mag/` | Layout deliverables |
 | `netlist/tt_um_chua_analog_gf180_pex.spice` | Extracted netlist (magic, C to substrate and coupling C) |
 | `netlist/tt_um_chua_analog_gf180_pex_sim.spice` | The same with identical parallel MOSFETs merged into m = N (used for the post-layout simulations) |

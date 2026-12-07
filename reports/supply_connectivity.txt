@@ -1,13 +1,14 @@
 M4 stripes by net root: [[1.0], [4.0], [255.0], [258.6], [326.6], [329.8], [338.0], [342.0]]
-ptap islands: 55 by stripe x: {(342.0,): 6, (4.0,): 14, (258.6,): 27, (329.8,): 8} NOT metal-connected to a stripe: 0 []
-ntap islands: 24 by stripe x: {(338.0,): 16, (326.6,): 4, (255.0,): 4} NOT metal-connected to a stripe: 0 []
-cap array (x15-176,y30-165) -> S/D diffusions tied directly to power stripes at x: {(258.6,): 138}
-OTA column 1 + clamps (x210-253,y70-195) -> S/D diffusions tied directly to power stripes at x: {(258.6,): 49, (255.0,): 3}
-OTA column 2 (x277-320,y70-190) -> S/D diffusions tied directly to power stripes at x: {(326.6,): 4, (329.8,): 31}
-output buffers (x205-330,y9-58) -> S/D diffusions tied directly to power stripes at x: {(342.0,): 15, (338.0,): 3}
+ptap islands: 62 by stripe x: {(342.0,): 6, (4.0,): 14, (258.6,): 34, (329.8,): 8} NOT metal-connected to a stripe: 0 []
+ntap islands: 35 by stripe x: {(338.0,): 16, (326.6,): 8, (255.0,): 11} NOT metal-connected to a stripe: 0 []
+cap array (x15-176,y30-164) -> S/D diffusions tied directly to power stripes at x: {(258.6,): 135}
+OTA column 1 + clamps (x205-253,y70-196) -> S/D diffusions tied directly to power stripes at x: {(258.6,): 52, (255.0,): 3}
+OTA column 2 (x271-320,y70-208) -> S/D diffusions tied directly to power stripes at x: {(329.8,): 38, (326.6,): 4}
+output buffers (x205-330,y9-58) -> S/D diffusions tied directly to power stripes at x: {(338.0,): 3, (342.0,): 15}
 digital row inverters/switches (x255-330,y285-310) -> S/D diffusions tied directly to power stripes at x: {(338.0,): 17, (342.0,): 9}
 tie cells (x28-205,y299-310) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 24}
 DAC unit array (x24-318,y235-283) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 287}
-MND row (x170-318,y231-235) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 12}
-DAC pmos mirror (x148-210,y290-300) -> S/D diffusions tied directly to power stripes at x: {(338.0,): 7}
+DAC row 0: MND + 16 fixed units (x24-318,y231-235) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 24}
+DAC pmos mirror (x143-212,y290-300) -> S/D diffusions tied directly to power stripes at x: {(255.0,): 6}
 MREF unit array (x56-167,y8-24) -> S/D diffusions tied directly to power stripes at x: {(4.0,): 30}
+V2 limiter (x8-178,y165-219) -> S/D diffusions tied directly to power stripes at x: {(258.6,): 70, (255.0,): 32}
