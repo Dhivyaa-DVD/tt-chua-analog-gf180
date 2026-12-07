@@ -2,7 +2,10 @@
 """Generate the full layout of tt_um_chua_analog_gf180 (TT 1x2 analog tile, gf180mcuD) as a magic
 Tcl script.  Run build.sh to execute magic (DEF template -> layout -> .mag/.gds/.lef).
 
-The layout is built from placeable blocks.  Each block is one function that draws its devices and
+usage: build_top.py <outdir> [--cfg file.json]   (--cfg: JSON merged into CFG, as gen_netlist.py --cfg)
+
+Every device size comes from CFG of scripts/gen_netlist.py (the netlist generator), so the layout and
+the LVS reference are drawn from one table.  The layout is built from placeable blocks.  Each block is one function that draws its devices and
 local wiring at an origin taken from the FLOORPLAN table and returns its connection points:
 
   digital_row   tie-low cells, ui_in inverters, rst_n inverter (top, under the pins)
@@ -36,14 +39,36 @@ Power (metal4, 2 um wide, y 5-320.36):
   x 326.6/329.8 VDPWR/VGND, analog: OTA column 2
   x 338/342   VDPWR/VGND: digital drivers, DAC switches, PMOS mirror, output buffers and rings
 """
+import argparse
+import copy
 import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 from lay import Lay, mos, tap, hires_h, PAD  # noqa: E402
 from blocks import (ota, cap_row, inverter, tie, switch_pair, fixed_switch,  # noqa: E402
                     gate_via, unit_array, unit_rows)
+import gen_netlist  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument("outdir", nargs="?", default=".")
+ap.add_argument("--cfg", default=None, help="JSON file deep-merged into CFG (as gen_netlist.py --cfg)")
+ARGS = ap.parse_args()
+CFG = copy.deepcopy(gen_netlist.CFG)
+if ARGS.cfg:
+    gen_netlist.merge(CFG, json.load(open(ARGS.cfg)))
+UNIT = CFG["unit_n"]                 # unit NMOS current source of every unit array
+LOGIC = CFG["logic"]
+
+
+def ota_p(inst):
+    """Layout parameters of core instance `inst` from CFG: pair, load, tail of unit devices."""
+    o = CFG["otas"][CFG["core"][inst][0]]
+    assert o.get("pw2", o["pw"]) == o["pw"] and "tw" not in o, inst
+    return dict(pw=o["pw"], pl=o["pl"], lw=o["lw"], ll=o["ll"], units=o["tail"])
 
 TOP = "tt_um_chua_analog_gf180"
 W, H = 346.64, 325.36
@@ -178,7 +203,7 @@ def digital_row(YD):
     gy_tie = None
     for pn in tie_pins:
         x = PIN_X[pn]
-        t = tie(L, x, YD)
+        t = tie(L, x, YD, LOGIC["nw"], LOGIC["l"])
         gy_tie = t["gate_y"]
         pin_stub_top(x)
         m3(x, YD - 1.5, 318.3)
@@ -200,9 +225,9 @@ def digital_row(YD):
     inv = {}
     for i in range(8):
         x = PIN_X[f"ui_in[{i}]"]
-        inv[i] = inverter(L, x, YD)
+        inv[i] = inverter(L, x, YD, LOGIC["nw"], LOGIC["pw"], LOGIC["l"])
         pin_stub_top(x)
-    inv["rst"] = inverter(L, PIN_X["rst_n"], YD)
+    inv["rst"] = inverter(L, PIN_X["rst_n"], YD, LOGIC["nw"], LOGIC["pw"], LOGIC["l"])
     pin_stub_top(PIN_X["rst_n"])
     m3(PIN_X["rst_n"], inv["rst"]["in_y"], 318.3)
     xd_min = PIN_X["ui_in[7]"] - 4.4
@@ -218,11 +243,12 @@ def digital_row(YD):
 # ============================================================================ block: dac
 def dac_block(XDAC, YDAC, YS, x_mpd0, inv):
     """Current-steering switches, PMOS mirror, unit-device sources (MND in the bottom row)."""
+    DC = CFG["dac"]
+    assert DC["bits"] == 8
     sw = {}
     for i in range(8):
         x = PIN_X[f"ui_in[{i}]"]
-        w = 2.0 if i >= 5 else 1.0
-        s = switch_pair(L, x, YS, w)
+        s = switch_pair(L, x, YS, DC["sw_w"][i], DC["sw_l"])
         sw[i] = s
         L.via2(x, s["g_y"])
         m3(x, s["g_y"], 318.3)
@@ -231,7 +257,7 @@ def dac_block(XDAC, YDAC, YS, x_mpd0, inv):
         L.via2(xb, s["g_y"])
         m3(xb, s["g_y"], inv[i]["out_y"])
         m2h(xb, s["g0_x"], s["g_y"])
-    fs = fixed_switch(L, 258.0, YS, 2.0)
+    fs = fixed_switch(L, 258.0, YS, DC["fsw_w"], DC["sw_l"])
     L.via2(255.8, fs["g_y"])
     m2h(255.8, fs["g_x"], fs["g_y"])
     L.via2(255.8, YS - 1.6)
@@ -245,13 +271,14 @@ def dac_block(XDAC, YDAC, YS, x_mpd0, inv):
     for xx in (257.0, 290.0, 316.0):
         L.r("metal1", xx - 0.2, YS - 4.6, xx + 0.2, YS - 3.1)
         L.via1(xx, YS - 4.4)
-    # PMOS DAC mirror: MPD (W4/L4 x11, diode on idac) and MPO (W4/L4 x1, drain vbr)
-    mpd = mos(L, "p", x_mpd0, YS, 4.0, 4.0, 11, ["V" if i % 2 == 0 else "I" for i in range(12)], col_ext=2.6)
+    # PMOS DAC mirror: MPD (mirror_in fingers, diode on idac) and MPO (one finger, drain vbr)
+    mw, ml, mi = DC["mirror_w"], DC["mirror_l"], DC["mirror_in"]
+    mpd = mos(L, "p", x_mpd0, YS, mw, ml, mi, ["V" if i % 2 == 0 else "I" for i in range(mi + 1)], col_ext=2.6)
     for x, t in mpd.cols:
         L.via1(x, YS - (0.8 if t == "I" else 1.6))
-    mpo = mos(L, "p", mpd.xend + 2.0, YS, 4.0, 4.0, 1, ["V", "R"], col_ext=2.6)
+    mpo = mos(L, "p", mpd.xend + 2.0, YS, mw, ml, 1, ["V", "R"], col_ext=2.6)
     L.via1(mpo.cols[0][0], YS - 1.6)
-    L.r("nwell", mpd.xend, YS - 0.43, mpo.bbox[0], YS + 4.43)
+    L.r("nwell", mpd.xend, YS - 0.43, mpo.bbox[0], YS + mw + 0.43)
     xi = mpd.cols[1][0]
     gyp = mpd.gates[0][2]
     L.via1(xi, gyp + 0.05)
@@ -260,31 +287,32 @@ def dac_block(XDAC, YDAC, YS, x_mpd0, inv):
     m3(xi, YS - 0.8, gyp + 0.05)
     L.r("metal1", mpd.gates[0][1] - 0.1, gyp - 0.15, mpo.gates[0][0] + 0.1, gyp + 0.15)
     tap(L, "n", x_mpd0 - 1.3, YS, x_mpd0 - 0.7, YS + 2.0)
-    L.r("nwell", x_mpd0 - 1.73, YS - 0.43, x_mpd0, YS + 4.43)
+    L.r("nwell", x_mpd0 - 1.73, YS - 0.43, x_mpd0, YS + mw + 0.43)
     L.r("metal1", x_mpd0 - 1.2, YS - 1.8, x_mpd0 - 0.8, YS + 0.3)
     L.via1(x_mpd0 - 1.0, YS - 1.6)
     xt2 = mpo.xend + 0.6
     tap(L, "n", xt2, YS, xt2 + 0.6, YS + 2.0)
-    L.r("nwell", mpo.xend, YS - 0.43, xt2 + 1.03, YS + 4.43)
+    L.r("nwell", mpo.xend, YS - 0.43, xt2 + 1.03, YS + mw + 0.43)
     L.r("metal1", xt2 + 0.1, YS - 1.8, xt2 + 0.5, YS + 0.3)
     L.via1(xt2 + 0.3, YS - 1.6)
-    YNT = YS + 5.0
+    YNT = YS + mw + 1.0
     tap(L, "n", x_mpd0 - 1.3, YNT, xt2 + 0.6, YNT + 0.5)
-    L.r("nwell", x_mpd0 - 1.73, YS + 4.0, xt2 + 1.03, YNT + 0.5 + 0.43)
+    L.r("nwell", x_mpd0 - 1.73, YS + mw, xt2 + 1.03, YNT + 0.5 + 0.43)
     L.r("metal1", x_mpd0 - 1.2, YS + 0.3, x_mpd0 - 0.8, YNT + 0.3)
     x_vbr = mpo.cols[1][0]
     L.via1(x_vbr, YS - 2.4)
     L.via2(x_vbr, YS - 2.4)
-    # Unit-device sources (W1/L8, one device per finger, identical to the netlist).
-    # Bottom row: MND (16-unit diode on vbr) in slots 4-7.  Then 12 DAC rows of 8 slots:
-    #   rows 0-3 fixed 128 units, rows 4-7 bit 7, rows 8-9 bit 6, row 10 bit 5,
-    #   row 11: bit 4 (4 slots), bit 3 (2 slots), bit 2 (1 slot), bits 1 and 0 (one slot of 3 units)
-    mnd_row = [["G"]] * 4 + [["G", "vbr", "G", "vbr", "G"]] * 4
-    rows = ([mnd_row] + unit_rows(128, "dsrcf", 8) + unit_rows(128, "dsrc7", 8) + unit_rows(64, "dsrc6", 8)
-            + unit_rows(32, "dsrc5", 8)
+    # Unit-device sources (CFG unit_n, one device per finger, identical to the netlist).
+    # Bottom row: MND (mnd-unit diode on vbr) in the right slots.  Then the DAC rows of 8 slots:
+    #   fixed units, bit 7, bit 6, bit 5 (whole rows),
+    #   last row: bit 4 (4 slots), bit 3 (2 slots), bit 2 (1 slot), bits 1 and 0 (one slot of 3 units)
+    assert DC["mnd"] % 4 == 0 and DC["mnd"] <= 32
+    mnd_row = [["G"]] * (8 - DC["mnd"] // 4) + [["G", "vbr", "G", "vbr", "G"]] * (DC["mnd"] // 4)
+    rows = ([mnd_row] + unit_rows(DC["fixed"], "dsrcf", 8)
+            + sum((unit_rows(2 ** k, f"dsrc{k}", 8) for k in (7, 6, 5)), [])
             + [[["G", "dsrc4", "G", "dsrc4", "G"]] * 4 + [["G", "dsrc3", "G", "dsrc3", "G"]] * 2
                + [["G", "dsrc2", "G", "dsrc2", "G"], ["G", "dsrc1", "G", "dsrc0"]]])
-    dac = unit_array(L, XDAC, YDAC, rows)
+    dac = unit_array(L, XDAC, YDAC, rows, UNIT)
     for k, row in enumerate(dac["rows"]):
         pdrop("VGND", "L", row["gnd_y"], XDAC)
         if k == 0:                                          # MND: gate = drain = vbr
@@ -324,13 +352,14 @@ def dac_block(XDAC, YDAC, YS, x_mpd0, inv):
 
 # ============================================================================ block: bias
 def bias_block(RX0, RY0, XMR, YMR):
-    """11 horizontal ppolyf_u_1k (W1/L40) at 2 um pitch, rows bottom to top: R10 .. R0.
+    """11 horizontal ppolyf_u_1k (CFG res_unit) at 2 um pitch, rows bottom to top: R10 .. R0.
     RB chain R0..R5 (VDPWR at R0 left .. vbn at R5 left), RVT R6-R7 (VDPWR at R6 left, vcm at
-    R7 left), RVB R8-R10 (vcm at R8 left .. VGND at R10 right).  MREF: 40-unit diode on vbn."""
-    RLEN = 40.0
+    R7 left), RVB R8-R10 (vcm at R8 left .. VGND at R10 right).  MREF: ref_units-unit diode on vbn."""
+    RU, BI = CFG["res_unit"], CFG["bias"]
+    assert BI["n_rbias"] == 6 and list(CFG["vcm_div"]) == [2, 3], "the wiring below is for 6 + 2 + 3 resistors"
     heads = {}
     for i in range(11):
-        heads[i] = hires_h(L, RX0, RY0 + 2.0 * (10 - i), 1.0, RLEN)
+        heads[i] = hires_h(L, RX0, RY0 + 2.0 * (10 - i), RU["w"], RU["l"])
 
     def link(i, j, side):                    # side 0 = left head, 1 = right head
         a, c = heads[i][side], heads[j][side]
@@ -359,7 +388,7 @@ def bias_block(RX0, RY0, XMR, YMR):
     L.via2(x7, y78)
     m3(x7, 1.0, y78)
     L.via2(x7, 1.0)
-    mref = unit_array(L, XMR, YMR, unit_rows(40, "vbn", 3))
+    mref = unit_array(L, XMR, YMR, unit_rows(BI["ref_units"], "vbn", 3), UNIT)
     for row in mref["rows"]:
         pdrop("VGND", "L", row["gnd_y"], XMR)
         m2h(XVBN, row["d"]["vbn"][0], row["d_y"])
@@ -371,12 +400,13 @@ def bias_block(RX0, RY0, XMR, YMR):
 
 # ============================================================================ block: buffers
 def buffers_block(YBUF, xs, x_vbias):
-    PB = dict(pw=8.0, pl=1.0, lw=20.0, ll=2.0, tw=5.0, tnf=8, tl=2.0)
+    o = CFG["otas"]["ota_buf"]
+    PB = dict(pw=o["pw"], pl=o["pl"], lw=o["lw"], ll=o["ll"], tw=o["tw"], tnf=o["tail"], tl=o["tl"])
     buf = {}
     for k, (net_pin, x0) in enumerate(zip(("ua[0]", "ua[1]", "ua[2]"), xs)):
         xp = PIN_X[net_pin]
         xin = x0 - 4.0
-        P = ota(L, x0, YBUF, PB, xl=(xin, x_vbias), xr=(xp, xp))
+        P = ota(L, x0, YBUF, PB, UNIT, xl=(xin, x_vbias), xr=(xp, xp))
         buf[k] = (P, xin, xp)
         L.via2(xp, P["inn_y"])
         L.via2(xp, P["out_y"])
@@ -406,7 +436,11 @@ def buffers_block(YBUF, xs, x_vbias):
 
 
 # ============================================================================ block: cap_array
-CAPROWS = [("v2", 15)] * 6 + [("v2", 10), ("v1", 10), ("vl", 13), ("vcm", 5)]
+CAP_ROW_MAX = 15                     # fingers per capacitor row
+CAPROWS = []                         # (net, fingers) per row, bottom to top: C2, C1, CL, CVCM
+for _cn in ("C2", "C1", "CL", "CVCM"):
+    _net, _n = CFG["caps"][_cn]
+    CAPROWS += [(_net, CAP_ROW_MAX)] * (_n // CAP_ROW_MAX) + ([(_net, _n % CAP_ROW_MAX)] if _n % CAP_ROW_MAX else [])
 CAP_PITCH = 13.2
 
 
@@ -416,9 +450,10 @@ def cap_array(x1, y0):
     the cap ground trunk XCG and from there to the analog VGND stripe only."""
     gys, gnds = [], []
     y = y0
+    cu = CFG["cap_unit"]
     for net, nf in CAPROWS:
-        width = 2 * 0.44 + nf * 10.0 + (nf - 1) * 0.52 + 1.4      # tap + diffusion
-        c = cap_row(L, x1 - width, y, nf, TRK["TR"][net], XCG)
+        width = 2 * 0.44 + nf * cu["l"] + (nf - 1) * 0.52 + 1.4      # tap + diffusion
+        c = cap_row(L, x1 - width, y, nf, TRK["TR"][net], XCG, cu)
         tr_tap("TR", net, c["gate_y"][0])
         gys.append(c["gate_y"][0])
         gnds.append(c["gnd_y"])
@@ -437,11 +472,11 @@ def ota_stack(x0, y0, otas, chan_l, chan_r, pset, pside, avoid_left=()):
         xl = (TRK[chan_l][ninp], TRK[chan_l][nvb])
         xr = (TRK[chan_r][ninn], TRK[chan_r][nout])
         while True:
-            Pd = ota(Lay(), x0, yo, p, xl=xl, xr=xr)
+            Pd = ota(Lay(), x0, yo, p, UNIT, xl=xl, xr=xr)
             if clear([Pd["inp_y"], Pd["vbias_y"]], avoid_left):
                 break
             yo += 0.1
-        P = ota(L, x0, yo, p, xl=xl, xr=xr)
+        P = ota(L, x0, yo, p, UNIT, xl=xl, xr=xr)
         tr_tap(chan_l, ninp, P["inp_y"])
         tr_tap(chan_l, nvb, P["vbias_y"])
         tr_tap(chan_r, ninn, P["inn_y"])
@@ -455,28 +490,21 @@ def ota_stack(x0, y0, otas, chan_l, chan_r, pset, pside, avoid_left=()):
     return dict(otas=out, top=yo)
 
 
-PR = dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, units=16)
+def stack_spec(insts):
+    """(name, layout params, inp, inn, out, bias) per core instance, nets from CFG core."""
+    return [(n, ota_p(n), *CFG["core"][n][1:]) for n in insts]
 
 
 def gyrator(x0, y0, avoid):
-    return ota_stack(x0, y0, [
-        ("XGL", dict(pw=6.0, pl=8.0, lw=12.0, ll=8.0, units=48), "vl", "vcm", "v2", "vbn"),
-        ("XGA", dict(pw=2.0, pl=8.0, lw=4.0, ll=8.0, units=16), "vcm", "v2", "vl", "vbn"),
-    ], "TR", "TMa", "A", "r", avoid)
+    return ota_stack(x0, y0, stack_spec(["XGL", "XGA"]), "TR", "TMa", "A", "r", avoid)
 
 
 def r_pair(x0, y0):
-    return ota_stack(x0, y0, [
-        ("XR2", PR, "v1", "v2", "v2", "vbr"),
-        ("XR1", PR, "v2", "v1", "v1", "vbr"),
-    ], "TMb", "TRR", "A2", "r")
+    return ota_stack(x0, y0, stack_spec(["XR2", "XR1"]), "TMb", "TRR", "A2", "r")
 
 
 def chua_diode(x0, y0):
-    return ota_stack(x0, y0, [
-        ("XDB", dict(pw=3.5, pl=8.0, lw=2.0, ll=8.0, units=7), "v1", "vcm", "v1", "vbn"),
-        ("XDA", dict(pw=16.0, pl=2.0, lw=1.0, ll=8.0, units=3), "v1", "vcm", "v1", "vbn"),
-    ], "TMb", "TRR", "A2", "r")
+    return ota_stack(x0, y0, stack_spec(["XDB", "XDA"]), "TMb", "TRR", "A2", "r")
 
 
 # ============================================================================ block: reset_clamps
@@ -486,10 +514,11 @@ def reset_clamps(XO, y0, avoid):
     YCL = y0 + 4.0
     while not clear([YCL - 0.6, YCL - 1.3, YCL - 2.0, YCL - 2.7, YCL + 1.5], avoid):
         YCL += 0.1
-    cl1 = mos(L, "n", XO, YCL, 1.0, 0.5, 2, ["v1", "vcm", "v2"], col_ext=3.0)
-    cl2 = mos(L, "n", cl1.xend + 2.0, YCL, 1.0, 0.5, 1, ["vl", "vcm"], col_ext=3.0)
-    pl1 = mos(L, "p", cl2.xend + 3.5, YCL, 2.0, 0.5, 2, ["v1", "vcm", "v2"], col_ext=3.0, nwell=False)
-    pl2 = mos(L, "p", pl1.xend + 2.0, YCL, 2.0, 0.5, 1, ["vl", "vcm"], col_ext=3.0, nwell=False)
+    K = CFG["clamp"]
+    cl1 = mos(L, "n", XO, YCL, K["nw"], K["l"], 2, ["v1", "vcm", "v2"], col_ext=3.0)
+    cl2 = mos(L, "n", cl1.xend + 2.0, YCL, K["nw"], K["l"], 1, ["vl", "vcm"], col_ext=3.0)
+    pl1 = mos(L, "p", cl2.xend + 3.5, YCL, K["pw"], K["l"], 2, ["v1", "vcm", "v2"], col_ext=3.0, nwell=False)
+    pl2 = mos(L, "p", pl1.xend + 2.0, YCL, K["pw"], K["l"], 1, ["vl", "vcm"], col_ext=3.0, nwell=False)
     xnt = pl2.xend + 0.8
     L.r("nwell", pl1.bbox[0] - 0.43, YCL - 0.43, xnt + 0.6 + 0.43, pl1.bbox[3] + 0.1)
     tap(L, "n", xnt, YCL, xnt + 0.6, YCL + 2.0)
@@ -511,7 +540,7 @@ def reset_clamps(XO, y0, avoid):
     pgx, pgy = gate_via(L, pl2, 0, "r")
     xci = xnt + 8.0
     YI = YCL + 9.0
-    ri = inverter(L, xci, YI)
+    ri = inverter(L, xci, YI, K["inw"], K["ipw"], LOGIC["l"])
     m2h(xci - 4.4, xci + 4.2, YI - 3.5)
     pdrop("VDPWR", "A", YI - 3.5, xci + 4.2)
     m2h(xci - 4.4, xci + 4.2, YI - 2.7)
@@ -644,7 +673,7 @@ nlabel("dsrcf", "metal2", 100.0, 282.6)
 print(f"core: caps top {C['top']:.1f}, column 1 top {R['top']:.1f}, column 2 top {CD['top']:.1f}")
 
 # ============================================================================ output
-outdir = sys.argv[1] if len(sys.argv) > 1 else "."
+outdir = ARGS.outdir
 os.makedirs(outdir, exist_ok=True)
 json.dump(dict(die=[0, 0, W, H], core_ring=CORE_RING, blocks=BLOCKS, floorplan=FLOORPLAN, trunks=TRK),
           open(os.path.join(outdir, "blocks.json"), "w"), indent=1)

@@ -55,7 +55,11 @@ CFG = {
     "bias": dict(n_rbias=6, ref_units=40),    # 240 kOhm into a 40-unit diode -> ~10 uA, 0.25 uA/unit
     "vcm_div": [2, 4],                  # top / bottom resistor units: vcm = 2/3 VDD
     # DAC: 8 binary bits + 'fixed' always-on units -> PMOS mirror mirror_in:1 -> NMOS diode 'mnd' units
-    "dac": dict(bits=8, fixed=144, mirror_in=7, mirror_w=4.0, mirror_l=4.0, mnd=16),
+    "dac": dict(bits=8, fixed=144, mirror_in=7, mirror_w=4.0, mirror_l=4.0, mnd=16,
+                # current-steering switches (L sw_l): width per bit, width of the always-on switch
+                sw_l=0.5, sw_w=[1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0], fsw_w=2.0),
+    # static logic: ui_in inverters of the DAC, rst inverter (rst_n -> rst), tie-low cells (NMOS nw/l)
+    "logic": dict(pw=1.0, nw=0.5, l=0.28),
     "reset": True,
     # reset transmission gates (NMOS gate = rst, PMOS gate = rstb) and the rstb inverter
     "clamp": dict(nw=1.0, pw=2.0, l=0.5, ipw=1.0, inw=0.5),
@@ -202,19 +206,20 @@ def build(C, parasitics=False):
 
     D = C["dac"]
     L.append(f"* ---- {D['bits']}-bit static current-steering DAC (ui_in[{D['bits']-1}:0]), no clock")
+    K = C["logic"]
     for i in range(D["bits"]):
         m = 2 ** i
-        sw_w = 1.0 if m < 32 else 2.0
+        sw_w = D["sw_w"][i]
         L.append(f"* bit {i}")
         L.append(fet(f"MID{i}", f"dsrc{i}", "ua[3]", G, G, "nfet_03v3", U["w"], U["l"], m))
         # current-steering pair: ui_in[i]=1 steers the bit current to idac, 0 dumps it to VDPWR
-        L.append(fet(f"MSWP{i}", "idac", f"ui_in[{i}]", f"dsrc{i}", G, "nfet_03v3", sw_w, 0.5))
-        L.append(fet(f"MSWN{i}", V, f"bn{i}", f"dsrc{i}", G, "nfet_03v3", sw_w, 0.5))
+        L.append(fet(f"MSWP{i}", "idac", f"ui_in[{i}]", f"dsrc{i}", G, "nfet_03v3", sw_w, D["sw_l"]))
+        L.append(fet(f"MSWN{i}", V, f"bn{i}", f"dsrc{i}", G, "nfet_03v3", sw_w, D["sw_l"]))
         # static CMOS inverter for the complementary gate (own supply strap in layout)
-        L.append(fet(f"MI1P{i}", f"bn{i}", f"ui_in[{i}]", V, V, "pfet_03v3", 1.0, 0.28))
-        L.append(fet(f"MI1N{i}", f"bn{i}", f"ui_in[{i}]", G, G, "nfet_03v3", 0.5, 0.28))
+        L.append(fet(f"MI1P{i}", f"bn{i}", f"ui_in[{i}]", V, V, "pfet_03v3", K["pw"], K["l"]))
+        L.append(fet(f"MI1N{i}", f"bn{i}", f"ui_in[{i}]", G, G, "nfet_03v3", K["nw"], K["l"]))
     L.append(fet("MIDF", "dsrcf", "ua[3]", G, G, "nfet_03v3", U["w"], U["l"], D["fixed"]))
-    L.append(fet("MSWF", "idac", V, "dsrcf", G, "nfet_03v3", 2.0, 0.5))
+    L.append(fet("MSWF", "idac", V, "dsrcf", G, "nfet_03v3", D["fsw_w"], D["sw_l"]))
     L.append(f"* DAC current -> pmos mirror {D['mirror_in']}:1 -> nmos diode ({D['mnd']}u) -> R OTA tails")
     L.append(fet("MPD", "idac", "idac", V, V, "pfet_03v3", D["mirror_w"], D["mirror_l"], D["mirror_in"]))
     L.append(fet("MPO", "vbr", "idac", V, V, "pfet_03v3", D["mirror_w"], D["mirror_l"], 1))
@@ -231,13 +236,14 @@ def build(C, parasitics=False):
             L.append(fet(cname, G, node, G, G, "nfet_03v3", cu["w"], cu["l"], n))
 
     if C["reset"]:
+        Q = C["logic"]
         K = C["clamp"]
         L.append("* ---- reset: rst_n low clamps v1, v2, vl to vcm through transmission gates (static, async)")
         L.append("* rst = not rst_n (digital row); rstb = not rst (static inverter next to the clamps)")
-        L.append(fet("MRSTP", "rst", "rst_n", V, V, "pfet_03v3", 1.0, 0.28))
-        L.append(fet("MRSTN", "rst", "rst_n", G, G, "nfet_03v3", 0.5, 0.28))
-        L.append(fet("MRBP", "rstb", "rst", V, V, "pfet_03v3", K["ipw"], 0.28))
-        L.append(fet("MRBN", "rstb", "rst", G, G, "nfet_03v3", K["inw"], 0.28))
+        L.append(fet("MRSTP", "rst", "rst_n", V, V, "pfet_03v3", Q["pw"], Q["l"]))
+        L.append(fet("MRSTN", "rst", "rst_n", G, G, "nfet_03v3", Q["nw"], Q["l"]))
+        L.append(fet("MRBP", "rstb", "rst", V, V, "pfet_03v3", K["ipw"], Q["l"]))
+        L.append(fet("MRBN", "rstb", "rst", G, G, "nfet_03v3", K["inw"], Q["l"]))
         for n in ("v1", "v2", "vl"):
             L.append(fet(f"MCL{n}", n, "rst", "vcm", G, "nfet_03v3", K["nw"], K["l"]))
             L.append(fet(f"MCP{n}", n, "rstb", "vcm", V, "pfet_03v3", K["pw"], K["l"]))
@@ -260,7 +266,7 @@ def build(C, parasitics=False):
     L.append("* ---- digital outputs tied low through nmos ties (TT rule: outputs driven)")
     for bus in ("uo_out", "uio_out", "uio_oe"):
         for i in range(8):
-            L.append(fet(f"MT_{bus}{i}", f"{bus}[{i}]", V, G, G, "nfet_03v3", 0.5, 0.28))
+            L.append(fet(f"MT_{bus}{i}", f"{bus}[{i}]", V, G, G, "nfet_03v3", C["logic"]["nw"], C["logic"]["l"]))
     L.append(".ends tt_um_chua_analog_gf180")
     return "\n".join(L) + "\n"
 

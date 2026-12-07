@@ -5,6 +5,8 @@ Conventions inside blocks:
   metal2: horizontal straps, branches, local rails
   metal3: vertical connections / trunks
 Every block returns a dict with connection points.
+Device sizes are parameters (from CFG of scripts/gen_netlist.py, passed by build_top.py); the
+geometry offsets in this file are layout choices, not device sizes.
 """
 from lay import mos, tap, hires, PAD
 
@@ -30,19 +32,20 @@ def gate_via(L, dev, gi, side="l", inset=0.25):
 
 
 # ---------------------------------------------------------------------------------------------
-def ota(L, x0, y0, p, xl=None, xr=None):
+def ota(L, x0, y0, p, unit, xl=None, xr=None):
     """5T OTA (M1 inp/diode side, M2 inn/out side, M3/M4 pmos mirror, M5 tail).
-    p: pw pl lw ll tw tnf [tl]
+    p: pw pl lw ll and either units (tail of `units` unit devices, unit = dict(w, l)) or tw tnf tl
+    (one tail device of tnf fingers W tw / L tl)
     Branches (metal2) are drawn from the terminals to x = xl (left: inp, vbias) and
     x = xr (right: inn, out).  Returns ys of the branches, rails and bbox."""
     P = {}
-    tl = p.get("tl", 8.0)
+    tl = p.get("tl")
     yg = y0 + 0.2                      # GND rail center
     yA = y0 + 2.2
     units = p.get("units")
     if units:
         # tail = `units` unit NMOS (W1/L8), one slot (4 units) per row, p-taps on both sides
-        ua = unit_array(L, x0, yA, unit_rows(units, "T", 1))
+        ua = unit_array(L, x0, yA, unit_rows(units, "T", 1), unit)
         tail_top = ua["rows"][-1]["gate_y"] + 0.25
         tail_xend = ua["x1"]
         yB = tail_top + 2.0
@@ -145,14 +148,14 @@ def ota(L, x0, y0, p, xl=None, xr=None):
 
 
 # ---------------------------------------------------------------------------------------------
-def cap_row(L, x0, y0, nf, xg_to, gnd_x_to, segs=None):
-    """Row of MOS capacitor fingers (nfet W10/L10), S/D to GND, gates joined.
+def cap_row(L, x0, y0, nf, xg_to, gnd_x_to, cu, segs=None):
+    """Row of MOS capacitor fingers (nfet, cu = dict(w, l) of the unit, W10/L10), S/D to GND, gates joined.
     segs: list of (start_finger, n_fingers) groups with separate gate strips (default one group).
     Gate strip(s) connected by via1 + metal2 branch at the strip height to x = xg_to (list per seg).
     GND strip (metal2) at y0-1.0 extended to gnd_x_to.  Returns dict."""
     tags = ["G"] * (nf + 1)
     groups = [list(range(s, s + n)) for s, n in (segs or [(0, nf)])]
-    d = mos(L, "n", x0 + 1.4, y0, 10.0, 10.0, nf, tags, gate_groups=groups, col_ext=1.2)
+    d = mos(L, "n", x0 + 1.4, y0, cu["w"], cu["l"], nf, tags, gate_groups=groups, col_ext=1.2)
     yg = y0 - 1.0
     xa, xb = strip_connect(L, d, "G", yg)
     L.r("metal2", min(xa, gnd_x_to, x0 + 0.1), yg - 0.2, max(xb, gnd_x_to), yg + 0.2)
@@ -174,13 +177,14 @@ def cap_row(L, x0, y0, nf, xg_to, gnd_x_to, segs=None):
 
 
 # ---------------------------------------------------------------------------------------------
-def inverter(L, xc, y0, kind_tags=None):
-    """Static inverter for the DAC drivers: nfet W0.5/L0.28 at xc-3.2, pfet W1/L0.28 at xc+0.8,
+def inverter(L, xc, y0, nw, pw, l):
+    """Static inverter for the DAC drivers: nfet W nw at xc-3.2, pfet W pw at xc+0.8 (both L l;
+    the geometry below is laid out for W0.5 / W1 / L0.28),
     input on metal3 at x = xc (via stack on both gate strips), output strip (metal2) at y0-1.7.
     Rails: VDD m2 at y0-3.5, GND m2 at y0-2.7 (drawn by caller across the row).
     Returns dict(out_x, out_y, in_y)."""
-    n = mos(L, "n", xc - 3.2, y0, 0.5, 0.28, 1, ["G", "O"], col_ext=3.7)
-    p = mos(L, "p", xc + 0.8, y0, 1.0, 0.28, 1, ["O", "V"], col_ext=3.7, nwell=False)
+    n = mos(L, "n", xc - 3.2, y0, nw, l, 1, ["G", "O"], col_ext=3.7)
+    p = mos(L, "p", xc + 0.8, y0, pw, l, 1, ["O", "V"], col_ext=3.7, nwell=False)
     L.r("nwell", xc + 0.8 - 0.43, y0 - 0.43, xc + 3.23, y0 + 1.0 + 0.6 + 0.2)
     # n-tap
     tap(L, "n", xc + 2.3, y0, xc + 2.8, y0 + 1.0)
@@ -207,23 +211,23 @@ def inverter(L, xc, y0, kind_tags=None):
     return dict(out_x=n.cols[1][0], out_y=yo, in_y=min(gyn, gyp), in_ytop=max(gyn, gyp))
 
 
-def tie(L, xc, y0):
-    """Tie-low cell: nfet W0.5/L0.28, drain column exactly at x = xc, source -> GND rail at
+def tie(L, xc, y0, w, l):
+    """Tie-low cell: nfet W w / L l (W0.5/L0.28), drain column exactly at x = xc, source -> GND rail at
     y0-2.8 (m2), gate -> VDD rail (m2) at the gate strip height.  Returns dict."""
     x0 = xc - 0.98
-    d = mos(L, "n", x0, y0, 0.5, 0.28, 1, ["G", "O"], col_ext=3.0)
+    d = mos(L, "n", x0, y0, w, l, 1, ["G", "O"], col_ext=3.0)
     assert abs(d.cols[1][0] - xc) < 1e-6, d.cols
     L.via1(d.cols[0][0], y0 - 2.8)
     gx, gy = gate_via(L, d, 0, "l", inset=0.2)
     return dict(gate_y=gy, out_x=xc)
 
 
-def switch_pair(L, xc, y0, w):
-    """Current-steering pair for one DAC bit, 2 fingers L=0.5: columns [VDD, dsrc, idac];
+def switch_pair(L, xc, y0, w, l):
+    """Current-steering pair for one DAC bit, 2 fingers W w / L l (L0.5): columns [VDD, dsrc, idac];
     gate0 (dump, bn) at left, gate1 (steer, ui_in) centered at x = xc.
     Column levels (metal2): idac at y0-0.8, VDD at y0-1.6, dsrc pad at y0-2.4."""
     x0 = xc - 1.71
-    d = mos(L, "n", x0, y0, w, 0.5, 2, ["V", "D", "I"], gate_groups=[[0], [1]], col_ext=2.6)
+    d = mos(L, "n", x0, y0, w, l, 2, ["V", "D", "I"], gate_groups=[[0], [1]], col_ext=2.6)
     assert abs((d.gates[1][0] + d.gates[1][1]) / 2 - xc) < 0.01
     L.via1(d.cols[2][0], y0 - 0.8)
     L.via1(d.cols[0][0], y0 - 1.6)
@@ -236,16 +240,16 @@ def switch_pair(L, xc, y0, w):
     return dict(d_x=d.cols[1][0], d_y=y0 - 2.4, g_y=gy, g0_x=g0[0] + 0.27, x0=x0, x1=d.xend)
 
 
-def fixed_switch(L, x0, y0, w):
+def fixed_switch(L, x0, y0, w, l):
     """Always-on switch for the fixed DAC current: columns [idac, dsrcf], gate = VDD."""
-    d = mos(L, "n", x0, y0, w, 0.5, 1, ["I", "D"], col_ext=2.6)
+    d = mos(L, "n", x0, y0, w, l, 1, ["I", "D"], col_ext=2.6)
     L.via1(d.cols[0][0], y0 - 0.8)
     L.via1(d.cols[1][0], y0 - 2.4)
     gx, gy = gate_via(L, d, 0, "l", inset=0.2)
     return dict(d_x=d.cols[1][0], d_y=y0 - 2.4, g_x=gx, g_y=gy, x1=d.xend)
 
 
-def src_dev(L, x0, y0, w, nf, l=8.0):
+def src_dev(L, x0, y0, w, nf, l):
     """Current source (nfet L=8): columns alternate GND / D; GND strip at y0-1.6, D strip at
     y0-0.8; gate strip on top.  Returns dict."""
     tags = ["G" if i % 2 == 0 else "D" for i in range(nf + 1)]
@@ -261,20 +265,19 @@ def src_dev(L, x0, y0, w, nf, l=8.0):
 
 
 # ---------------------------------------------------------------------------------------------
-UNIT_W, UNIT_L = 1.0, 8.0          # the unit NMOS current source (netlist UNIT_N)
 UA_PITCH = 3.9                     # row pitch of a unit array
 UA_SLOT = 4                        # units per slot; a p-tap column sits between slots
 UA_GAP = 0.8                       # tap column to diffusion spacing
 UA_TAPW = 0.6
 
 
-def ua_slot_pitch():
-    seg = 2 * 0.44 + UA_SLOT * UNIT_L + (UA_SLOT - 1) * 0.52
+def ua_slot_pitch(unit):
+    seg = 2 * 0.44 + UA_SLOT * unit["l"] + (UA_SLOT - 1) * 0.52
     return seg + 2 * UA_GAP + UA_TAPW
 
 
-def unit_array(L, x0, y0, rows):
-    """Array of unit NMOS current sources (W1/L8, one device per finger).
+def unit_array(L, x0, y0, rows, unit):
+    """Array of unit NMOS current sources (unit = dict(w, l), W1/L8; one device per finger).
 
     rows: list (bottom to top) of rows; a row is a list of segments (one per slot, left to
     right); a segment is the list of its S/D column tags: 'G' = source (VGND), any other string
@@ -286,7 +289,7 @@ def unit_array(L, x0, y0, rows):
     p-tap columns (psd, contact, metal1) between all slots, over the full array height.
     Returns dict(rows=[dict(y, gnd_y, gate_y, d={net: [xa, xb]}, x1)], taps=[x centers], x1,
                  ybot, ytop)."""
-    sp = ua_slot_pitch()
+    sp = ua_slot_pitch(unit)
     nslot = max(len(r) for r in rows)
     out = dict(rows=[], taps=[])
     ybot = y0 - 1.9
@@ -305,7 +308,7 @@ def unit_array(L, x0, y0, rows):
             if nf < 1:
                 continue
             xs = tapx[k] + UA_TAPW + UA_GAP
-            dev = mos(L, "n", xs, y, UNIT_W, UNIT_L, nf, tags, col_ext=1.8)
+            dev = mos(L, "n", xs, y, unit["w"], unit["l"], nf, tags, col_ext=1.8)
             for cx, t in dev.cols:
                 if t == "G":
                     L.via1(cx, y - 1.6)
@@ -339,19 +342,3 @@ def unit_rows(n, net, slots_per_row):
     if row:
         rows.append(row)
     return rows
-
-
-def test_ota():
-    from lay import Lay
-    L = Lay()
-    ota(L, 0, 0, dict(pw=6.0, pl=8.0, lw=12.0, ll=8.0, units=7), xl=(-10, -12), xr=(45, 47))
-    ota(L, 0, 60, dict(pw=16.0, pl=2.0, lw=1.0, ll=8.0, units=3), xl=(-10, -12), xr=(45, 47))
-    return L
-
-
-def test_ua():
-    from lay import Lay
-    L = Lay()
-    rows = unit_rows(7, "T", 1) + [[["G", "b1", "G", "b0"], ["G", "b2", "G", "b2", "G"]]]
-    unit_array(L, 0, 2, rows)
-    return L

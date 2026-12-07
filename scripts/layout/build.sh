@@ -1,6 +1,7 @@
 #!/bin/bash
 # Build the layout: python -> draw.tcl -> magic (.mag/.gds/.lef) -> magic DRC (extraction: scripts/lvs/run_lvs.sh).
-# Usage: scripts/layout/build.sh   (from anywhere; TOOLS_ROOT selects the toolchain, default ../tools)
+# Usage: scripts/layout/build.sh [--cfg file.json]   (from anywhere; TOOLS_ROOT selects the toolchain,
+# default ../tools; --cfg: JSON merged into CFG of scripts/gen_netlist.py, e.g. scripts/cfg/legacy_core.json)
 set -e
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -9,7 +10,7 @@ source "$TOOLS_ROOT/env.sh"
 B="$ROOT/build/layout"
 mkdir -p "$B" "$ROOT/gds" "$ROOT/lef" "$ROOT/mag" "$ROOT/netlist"
 cp "$TOOLS_ROOT/build/tt-chua-gf/tt/tech/gf180mcuD/def/analog/tt_analog_1x2.def" "$B/"
-"${PY:-$TOOLS_ROOT/venv-gf180-analog/bin/python}" "$HERE/build_top.py" "$B"
+"${PY:-$TOOLS_ROOT/venv-gf180-analog/bin/python}" "$HERE/build_top.py" "$B" "$@"
 cat > "$B/run.tcl" <<TCL
 source $B/draw.tcl
 select top cell

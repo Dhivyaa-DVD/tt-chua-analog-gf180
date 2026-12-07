@@ -669,6 +669,14 @@ placement and the routing changed. The capacitors keep their full size.
 
 ### Modular generator
 
+All device sizes come from one table: `build_top.py` imports `CFG` from `scripts/gen_netlist.py`,
+and the functions in `blocks.py` take the sizes as parameters. The layout and the LVS reference are
+therefore drawn from the same numbers. `build.sh --cfg <file.json>` merges a JSON file into `CFG`
+(as `gen_netlist.py --cfg` does). `scripts/cfg/legacy_core.json` holds the configuration of the
+legacy core and is the regression input of the generator: with it, the generator reproduced the
+netlist of tag `legacy-1x2-r1` (equal apart from comments) and its GDS (XOR 0 on all 18 layers,
+identical bytes apart from the GDS timestamps; magic DRC 0; LVS 823 of 823 devices).
+
 Each block is one function in `build_top.py`, with its own local wiring. The function takes its
 origin from the `FLOORPLAN` table and returns its connection points:
 

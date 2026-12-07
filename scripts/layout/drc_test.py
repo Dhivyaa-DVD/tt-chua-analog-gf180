@@ -1,12 +1,32 @@
 #!/usr/bin/env python3
-"""Draw a test cell from blocks.test_<name>() and run magic DRC on it.  usage: drc_test.py <name> <outdir>"""
+"""Draw one block as a test cell and run magic DRC on it (run under the `an` launcher).
+usage: drc_test.py <name> <outdir>     name: ota_<cfg ota name> | ua"""
 import os, subprocess, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 import blocks
+from lay import Lay
+from gen_netlist import CFG
+
+
+def test(name):
+    L, U = Lay(), CFG["unit_n"]
+    if name.startswith("ota_"):
+        o = CFG["otas"][name]
+        p = dict(pw=o["pw"], pl=o["pl"], lw=o["lw"], ll=o["ll"], units=o["tail"])
+        blocks.ota(L, 0, 0, p, U, xl=(-10, -12), xr=(45, 47))
+    elif name == "ua":
+        rows = blocks.unit_rows(7, "T", 1) + [[["G", "b1", "G", "b0"], ["G", "b2", "G", "b2", "G"]]]
+        blocks.unit_array(L, 0, 2, rows, U)
+    else:
+        sys.exit(f"unknown test {name}")
+    return L
+
+
 name, outdir = sys.argv[1], sys.argv[2]
 os.makedirs(outdir, exist_ok=True)
-L = getattr(blocks, "test_" + name)()
-tcl = L.tcl("t_" + name)
+tcl = test(name).tcl("t_" + name)
 tcl += f"""select top cell
 drc catchup
 drc check
