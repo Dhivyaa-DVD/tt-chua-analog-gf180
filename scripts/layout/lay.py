@@ -29,6 +29,10 @@ PAD = 0.40         # metal landing pad around vias (area 0.16 > 0.1444 min)
 NW_PDIFF = 0.43    # nwell enclosure of pdiff
 NW_NDIFF = 0.43    # nwell spacing to ndiff
 NW_TAP = 0.12      # nwell enclosure of n-tap / spacing to p-tap
+DUM_SP = 0.10      # end dummy poly to diffusion (PL.5a): dummy edge 0.54 from the outer gate, the
+                   # gate-to-gate spacing inside the device is 0.52
+DEVICES = []       # placement record of every MOS drawn: dict(kind, x0, y0, w, l, nf, tags, dummies, group)
+GROUP = [None]     # current matching-group label (set by the caller around a placement)
 
 
 class Lay:
@@ -140,7 +144,7 @@ class Dev:
         self.col_bot = None  # bottom y of the S/D m1 columns (for vias)
 
 
-def mos(L, kind, x0, y0, w, l, nf, tags, gate_groups=None, col_ext=1.0, nwell=True):
+def mos(L, kind, x0, y0, w, l, nf, tags, gate_groups=None, col_ext=1.0, nwell=True, dummy=False):
     """Draw a multi-finger MOS with horizontal diffusion starting at (x0,y0).
 
     tags: list of nf+1 net tags for the S/D columns (left to right).
@@ -148,6 +152,9 @@ def mos(L, kind, x0, y0, w, l, nf, tags, gate_groups=None, col_ext=1.0, nwell=Tr
                  (default: all fingers joined).
     S/D metal1 columns extend col_ext below the diffusion so vias can land there.
     Gate poly contacts sit above the diffusion; joined by metal1 strips.
+    dummy: an end dummy (poly of the gate length, no diffusion, floating) at both ends, DUM_SP
+    outside the diffusion; d.dx0 / d.dx1 = outer x of the dummies (= diffusion ends without).
+    All gates are vertical poly (one orientation); every placement is recorded in DEVICES.
     """
     assert len(tags) == nf + 1
     d = Dev()
@@ -160,6 +167,13 @@ def mos(L, kind, x0, y0, w, l, nf, tags, gate_groups=None, col_ext=1.0, nwell=Tr
         x += l + GATE_PITCH_ADD
     xend = xs[-1] + l + SD_END
     L.r(diff, x0, y0, xend, y0 + w)
+    d.dx0, d.dx1 = x0, xend
+    if dummy:
+        d.dx0, d.dx1 = x0 - DUM_SP - l, xend + DUM_SP + l
+        L.r("poly", d.dx0, y0 - GATE_EXT, x0 - DUM_SP, y0 + w + GATE_EXT)
+        L.r("poly", xend + DUM_SP, y0 - GATE_EXT, d.dx1, y0 + w + GATE_EXT)
+    DEVICES.append(dict(kind=kind, x0=sn(x0), y0=sn(y0), x1=sn(xend), w=w, l=l, nf=nf, tags=list(tags),
+                        gates=[sn(g) for g in xs], dummies=dummy, group=GROUP[0]))
     # columns
     cxs = [x0 + DIFF_CO + CO / 2] + [g + l + CO_GATE + CO / 2 for g in xs]
     cxs[-1] = xend - DIFF_CO - CO / 2

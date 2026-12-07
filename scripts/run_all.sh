@@ -10,7 +10,12 @@
 #   mismatch  local mismatch on the schematic netlist
 #   pex       the extracted-netlist evidence (= sims --netlist pex) and the merge equivalence
 #   corners   extracted netlist: 5 corners x -40/27/85 C x $CODES (scripts/pex_sims.sh corners)
+#             and its non-chaotic cells again with gear 5 ns (scripts/pex_sims.sh step5)
 #   conv      time-step convergence on the extracted netlist (scripts/pex_sims.sh conv)
+# The layout step rewrites gds/, mag/ and lef/, and the lvs step rewrites both extracted netlists in
+# netlist/ (capacitor order can change; magic also writes new timestamps into the GDS and .mag). For a
+# frozen layout, run them on a copy, or restore those files with git afterwards. The pv step needs
+# build/layout/blocks.json from a layout build.
 # Curated results are copied to sim/evidence/; working copies in sim/ are not tracked.
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -21,13 +26,15 @@ STEP="${1:-all}"
 NL=""
 if [ "$2" = --netlist ]; then NL="$3"; elif [ "$1" = --netlist ]; then STEP=all; NL="$2"; fi
 case "$NL" in ""|sch|pex) ;; *) echo "unknown netlist '$NL' (sch or pex)" >&2; exit 2 ;; esac
+case "$STEP" in all|netlist|layout|lvs|pv|precheck|sims|reset|mismatch|pex|corners|conv) ;;
+  *) echo "unknown step '$STEP'" >&2; exit 2 ;; esac
 cd "$ROOT"
 run() { [ "$STEP" = all ] || [ "$STEP" = "$1" ]; }
 # netlists of the sims and reset steps
 nets() { if [ -n "$NL" ]; then echo "$NL"; elif [ "$STEP" = all ]; then echo "sch pex"; else echo sch; fi; }
 
 if run netlist; then   # schematic netlist (simulation + LVS reference)
-  python3 scripts/gen_netlist.py
+  "$PY" scripts/gen_netlist.py
 fi
 if run layout; then    # python -> magic: .mag/.gds/.lef + magic DRC (build/layout/magic_drc.txt)
   scripts/layout/build.sh
@@ -37,6 +44,7 @@ if run lvs; then       # LVS from the GDS (strict W, device count check), both n
   scripts/lvs/run_lvs.sh
   cp build/lvs/lvs_report.txt build/lvs/lvs_summary.txt build/lvs/devcheck.txt reports/
   cp build/lvs_neg/strict.txt reports/lvs_negative_test_report.txt
+  cp build/lvs_neg/devcheck.txt reports/lvs_negative_test_devcheck.txt
   cp build/lvs_neg2/strict.txt reports/lvs_negative_test2_report.txt
 fi
 if run pv; then        # GDS vs .mag XOR, tap distance, supply connectivity of the taps, free area
@@ -87,7 +95,8 @@ fi
 if run mismatch; then  # local mismatch, 8 seeds at tt/27 and 8 at ss/-40 (schematic netlist)
   scripts/mismatch_sims.sh
   "$PY" scripts/report_mismatch.py
-  cp sim/mismatch*.md sim/mismatch*.png sim/mm_stage1.json sim/mm_trim.json sim/evidence/ 2>/dev/null || true
+  cp sim/mismatch.md sim/mismatch_stage1.md sim/mismatch_stage1.png sim/mm_stage1.json sim/evidence/
+  if [ -f sim/mm_trim.json ]; then cp sim/mismatch_trim.md sim/mismatch_trim.png sim/mm_trim.json sim/evidence/; fi
 fi
 if [ "$STEP" = pex ]; then  # extracted-netlist evidence (in "all", the sims step runs it)
   scripts/pex_sims.sh evidence > sim/pex.log 2>&1
@@ -98,8 +107,9 @@ if run pex; then       # merged against full extracted netlist (sim/evidence/pex
 fi
 if run corners; then   # extracted netlist: 5 corners x -40/27/85 C x $CODES, 10 ms, 20 ms for non-terminal cells
   scripts/pex_sims.sh corners
-  "$PY" scripts/report_sweep.py sim/corners_pex.json sim/corners_pex "Extracted netlist, 15 corners, 10 ms runs, 20 ms for every cell that is not a fixed point, stopped, a large cycle or one-lobe periodic after 10 ms"
+  "$PY" scripts/report_sweep.py sim/corners_pex.json sim/corners_pex "Extracted netlist of the 1x2 layout, 15 corners, 10 ms runs, 20 ms for every cell that is not a fixed point, stopped, a large cycle or one-lobe periodic after 10 ms"
   cp sim/corners_pex.json sim/corners_pex.md sim/corners_pex.png sim/evidence/
+  scripts/pex_sims.sh step5   # non-chaotic cells again with gear 5 ns (sim/evidence/corners_pex_step5.md)
 fi
 if run conv; then      # time-step convergence on the extracted netlist (sim/evidence/timestep_convergence.md)
   scripts/pex_sims.sh conv >> sim/pex.log 2>&1

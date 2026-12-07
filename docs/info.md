@@ -34,7 +34,7 @@ double scroll.
 2. Set `ui_in` to 128 (0x80).
 3. Hold `rst_n` low for at least 20 µs, then release it.
 4. Look for the double scroll: two spirals, with V1 about ±0.2 V around 1.98 V. The spiral
-   frequency is about 165 kHz at room temperature (130–223 kHz over process and temperature).
+   frequency is about 165 kHz at room temperature (130–222 kHz over process and temperature).
 5. If you see a single spiral, a small closed loop, or a large square loop, change the code by 8
    and do steps 3 and 4 again. Typical behavior against code at 27 °C:
 
@@ -46,7 +46,8 @@ double scroll.
 
    These ranges come from simulation of the schematic netlist in steps of 8 codes. On a real chip
    they move by 30 codes or more. In simulation with local mismatch, the double scroll was found between codes 96 and 176
-   on every simulated chip, but no single code was chaotic on all of them.
+   on every simulated chip. None of the three codes run on all 16 chips (128, 152, 176) was
+   chaotic on all of them.
 
 6. If the circuit is on the large, nearly square limit cycle (about 1.5 Vpp on V1), pulse
    `rst_n` low. That limit cycle coexists with the double scroll, and the reset restarts the

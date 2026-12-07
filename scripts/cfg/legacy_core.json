@@ -1,0 +1,14 @@
+{
+  "_comment": "Legacy core (tag legacy-1x2-r1): merged into CFG of scripts/gen_netlist.py by --cfg. Regression input: gen_netlist.py --cfg scripts/cfg/legacy_core.json --out x.spice reproduces the legacy-1x2-r1 netlist apart from comments; scripts/layout/build.sh --cfg scripts/cfg/legacy_core.json reproduces its GDS.",
+  "otas": {
+    "ota_gb": {"pw": 3.5, "pl": 8.0, "lw": 2.0, "ll": 8.0, "tail": 7},
+    "ota_da": {"pw": 16.0, "pl": 2.0, "lw": 1.0, "ll": 8.0, "tail": 3},
+    "ota_gl": {"pw": 6.0, "pl": 8.0, "lw": 12.0, "ll": 8.0, "tail": 48},
+    "ota_r": {"pw": 2.0, "pl": 8.0, "lw": 4.0, "ll": 8.0, "tail": 16}
+  },
+  "caps": {"CL": ["vl", 13]},
+  "vcm_div": [2, 3],
+  "dac": {"fixed": 128, "mirror_in": 11},
+  "lims": {"2": null},
+  "parasitics": null
+}

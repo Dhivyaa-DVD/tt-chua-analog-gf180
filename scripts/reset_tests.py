@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reset tests for the transmission-gate clamps, on the schematic netlist or (--netlist pex) on the
-extracted netlist netlist/tt_um_chua_analog_gf180_pex_sim.spice (gear, largest step 20 ns, 1 us rst_n
-edge).
+extracted netlist netlist/tt_um_chua_analog_gf180_pex_sim.spice (gear, largest step 20 ns).  The
+pulse runs give rst_n as a PWL with 10 ns edges on both netlists (--rstpwl; --rst-edge does not apply).
 
 hold:  operating point with rst_n held low, 5 process corners x -40/27/85 C x 3.0/3.3/3.6 V.
        Reports V1, V2, VL minus vcm.
@@ -16,8 +16,9 @@ pulse: the circuit starts without reset (rst_n follows the supply), which puts i
        every residual < 10 mV.
        Schematic: 15 corners at 3.3 V, and typical 27 C, ss -40 C, ss 85 C, ff -40 C at 3.0 and 3.6 V,
        W = 0.5..20 us (tags hold_*, rp_*; files sim/reset_hold.json, sim/reset_pulse.json,
-       sim/reset_tests.md).  Extracted: the slowest conditions of the schematic test (ss -40 C,
-       ss 85 C and sf -40 C at 3.0 V) and typical 27 C 3.3 V, W = 5, 10, 20 us (tags pxhold_*, pxrp_*;
+       sim/reset_tests.md).  Extracted: ss -40 C and ss 85 C at 3.0 V (slow
+       conditions of the schematic test), sf -40 C at 3.0 V (not in the schematic test), and
+       typical 27 C 3.3 V, W = 5, 10, 20 us (tags pxhold_*, pxrp_*;
        files sim/reset_pex_hold.json, sim/reset_pex_pulse.json, sim/reset_pex.md).
 usage: reset_tests.py hold|pulse|report [--netlist pex]   (run through the `an` wrapper; JOBS runs)
        reset_tests.py pulse-jobs [--netlist pex]      print the pulse simulations as command lines
@@ -135,7 +136,7 @@ def report():
     L = [f"# {TITLE}", ""]
     if PEX:
         L += ["Extracted netlist `netlist/tt_um_chua_analog_gf180_pex_sim.spice` (magic, `ext2spice scale off`), "
-              "gear, largest time step 20 ns, 1 µs `rst_n` edge. Script: `scripts/reset_tests.py --netlist pex`.", ""]
+              "gear, largest time step 20 ns; `rst_n` pulse edges 10 ns. Script: `scripts/reset_tests.py --netlist pex`.", ""]
     h = json.load(open(HOLD))
     L += ["## Hold: rst_n low, operating point, code 128", "",
           "Largest |V − vcm| of V1, V2 and VL with `rst_n` held low.", "",

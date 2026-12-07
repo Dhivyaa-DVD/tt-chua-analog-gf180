@@ -23,11 +23,12 @@ bb = top.bounding_box()
 ax.set_xlim(bb[0][0], bb[1][0]); ax.set_ylim(bb[0][1], bb[1][1]); ax.set_aspect("equal")
 ax.legend(loc="upper right", fontsize=8, ncol=8)
 ax.set_title("tt_um_chua_analog_gf180 (1x2 tile, 346.64 x 325.36 um)")
-for x, y, t in [(95, 95, "MOS caps\nC2 / C1 / CL / CVCM"), (233, 120, "gyrator\nXGL, XGA"),
-                (300, 105, "R pair\nXR2, XR1"), (300, 160, "Chua diode\nXDB, XDA"), (232, 200, "reset clamps\n+ rstb inv."),
-                (170, 262, "DAC: 383 unit NMOS (W1/L8)"), (245, 229, "MND row"), (290, 312, "digital row"),
+for x, y, t in [(95, 80, "MOS caps\nC2 / C1 / CL / CVCM"), (228, 120, "gyrator\nXGL, XGA"),
+                (300, 105, "R pair\nXR2, XR1"), (300, 178, "Chua diode\nXDB, XDA"), (222, 187, "reset clamps"),
+                (95, 192, "V2 limiter lim_2\n(sinks, pair, mirrors)"), (170, 262, "DAC: 399 unit NMOS (W1/L8)"),
+                (110, 233, "row 0: fixed units + MND"), (178, 288, "DAC PMOS mirror 7:1"), (290, 314, "digital row"),
                 (30, 30, "bias R"), (110, 30, "MREF (40 units)"), (268, 64, "output buffers\n(double guard ring)"),
-                (95, 190, "free (top left)"), (60, 222, "p+ guard ring (core)")]:
+                (232, 206, "free"), (55, 138, "free"), (55, 216, "free")]:
     ax.text(x, y, t, fontsize=8, ha="center", bbox=dict(fc="white", alpha=0.7, ec="none"))
 fig.tight_layout()
 fig.savefig(os.path.join(ROOT, "docs", "layout.png"), dpi=90)

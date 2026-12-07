@@ -1,5 +1,5 @@
 {
- "description": "Classifier fixtures for scripts/sim_chua.py selftest. Each .npz holds V1, V2 and VL relative to vcm over the classification window of one real run (int16, step lsb in V, uniform step dt in s from t_start), written by scripts/make_fixture.py. cls is the expected class of the whole fixture; rail, if given, is the expected rail flag; first_half_cls, if given, is the expected class of the first half of the fixture.",
+ "description": "Classifier fixtures for scripts/sim_chua.py selftest. Each .npz holds V1, V2 and VL relative to vcm over the classification window of one real run (int16, step lsb in V, uniform step dt in s from t_start), written by scripts/make_fixture.py. cls is the expected class of the whole fixture; rail, if given, is the expected rail flag; first_half_cls, if given, is the expected class of the first half of the fixture. The first six fixtures come from runs made for the 2x2 design of the same circuit (tag legacy-2x2-r1); late_one_lobe comes from the 1x2 layout.",
  "fixtures": {
   "double_scroll": {
    "cls": "double-scroll",
@@ -28,6 +28,11 @@
    "cls": "large-cycle",
    "rail": true,
    "source": "schematic netlist, typical 27 C, code 128, power-up without reset, 3 ms (sim/runs/ev_start_noreset); window 1..3 ms, decimated by 2. In this design every large cycle also has a node more than 1 V from vcm."
+  },
+  "late_one_lobe": {
+   "cls": "periodic-3",
+   "first_half_cls": "double-scroll",
+   "source": "extracted netlist of the 1x2 layout, ss -40 C, code 176, 10 ms, gear 20 ns; window 3.3..10 ms, decimated by 4. Double scroll until about 6.7 ms, then a one-lobe orbit of period 3 to the end of the run. The periodicity test passes on the tail, and the periodic part has no lobe switch, so the class is periodic-3 (the classifier of legacy-2x2-r1 judged p or w on the lobe switches of the whole window and reported a periodic window)."
   }
  }
 }

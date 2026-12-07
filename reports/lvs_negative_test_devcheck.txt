@@ -1,0 +1,25 @@
+model          W(um)   L(um)  layout netlist
+nfet_03v3        0.5    0.28      34      34
+nfet_03v3          1     0.5      13      13
+nfet_03v3          1       4      51      51
+nfet_03v3          1       8     613     601   <-- MISMATCH
+nfet_03v3        1.5       8       2       2
+nfet_03v3        1.8       8       4       4
+nfet_03v3          2     0.5       7       7
+nfet_03v3          2       8       2       2
+nfet_03v3        2.4      16       2       2
+nfet_03v3          5       2      24      24
+nfet_03v3          6       8       2       2
+nfet_03v3          8       1       6       6
+nfet_03v3         10      10     125     125
+nfet_03v3         12       8       2       3   <-- MISMATCH
+pfet_03v3          1    0.28      10      10
+pfet_03v3          2     0.5       3       3
+pfet_03v3          2       4      51      51
+pfet_03v3          4       4       8       8
+pfet_03v3          4       8      10      10
+pfet_03v3         12       8       6       6
+pfet_03v3         20       2       6       6
+ppolyf_u_1k        1      40      12      12
+total devices: layout 993, netlist 982
+DEVCHECK FAIL

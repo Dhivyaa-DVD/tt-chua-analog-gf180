@@ -16,13 +16,14 @@
   "ua0_max": 2.193025827407837,
   "idd_uA": 284.1752896927438,
   "cls": "double-scroll",
+  "fspec_khz_classifier_window": 167.09917019750873,
   "bounded": {
    "first_half_pp": 0.42970848083496094,
    "second_half_pp": 0.4297020435333252
   }
  },
  "sensitivity": {
-  "kick": "1 nA x 100 ns into v1 at 4 ms, on the attractor (dV ~ 25 uV on C1 = 4 pF)",
+  "kick": "1 nA x 100 ns into v1 at 4 ms, on the attractor (0.1 fC: 25 uV on C1 = 4 pF; dv_after_kick_V is the measured median |dV1| 2-20 us after the kick)",
   "code128": {
    "cls": "double-scroll",
    "kick_time_ms": 4.0,
@@ -56,7 +57,7 @@
   "ev_sw128_100": {
    "t_switch_ms": 2.5,
    "lobe_switches_before": 66,
-   "lobe_switches_after": 77,
+   "lobe_switches_after": 81,
    "v1pp_after": 0.4881230592727661,
    "cls_after": "double-scroll",
    "rail_after": false

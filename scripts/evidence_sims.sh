@@ -45,4 +45,4 @@ echo "--code 128 --no-reset --corner ff --temp 85 --tstop 3m --tag ${P}_start_no
 # pad loads behind the 500 ohm TT analog mux: 10x probe (default, = the nominal run), 1x probe, 10 kohm
 echo "--code 128 --tstop 3m --load 1Meg,100p --tag ${P}_load_1M_100p"
 echo "--code 128 --tstop 3m --load 10k,15p --tag ${P}_load_10k"
-} | xargs -P "$J" -L 1 bash -c "an $PY scripts/sim_chua.py run $O \$0 \"\$@\" > /dev/null"
+} | xargs -r -P "$J" -L 1 bash -c "an $PY scripts/sim_chua.py run $O \$0 \"\$@\" > /dev/null"

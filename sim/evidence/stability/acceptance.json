@@ -1,0 +1,1526 @@
+{
+ "Area": {
+  "passed": true,
+  "text": "20550 \u00b5m\u00b2 gate area (legacy 19088 \u00b5m\u00b2, +7.7 %); budget 22022 \u00b5m\u00b2."
+ },
+ "C1": {
+  "passed": true,
+  "text": "45 of 45 runs functional at code 128."
+ },
+ "C2": {
+  "passed": true,
+  "text": "chaotic at code 128 in 15 of 15 corners at 3.3 V (bar 13) and 45 of 45 over the three supplies (bar 39), gear 5 ns confirmed; at gear 20 ns 15 of 15 and 45 of 45."
+ },
+ "edges": [
+  {
+   "corner": "typical",
+   "temp": -40,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "typical",
+   "temp": 85,
+   "lo": 72,
+   "hi": 255,
+   "margin_lo": 56,
+   "margin_hi": 127
+  },
+  {
+   "corner": "ff",
+   "temp": -40,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "ff",
+   "temp": 27,
+   "lo": 72,
+   "hi": 255,
+   "margin_lo": 56,
+   "margin_hi": 127
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "lo": 80,
+   "hi": 255,
+   "margin_lo": 48,
+   "margin_hi": 127
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "ss",
+   "temp": 27,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "ss",
+   "temp": 85,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "fs",
+   "temp": -40,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "fs",
+   "temp": 85,
+   "lo": 72,
+   "hi": 255,
+   "margin_lo": 56,
+   "margin_hi": 127
+  },
+  {
+   "corner": "sf",
+   "temp": -40,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "lo": 64,
+   "hi": 255,
+   "margin_lo": 64,
+   "margin_hi": 127
+  },
+  {
+   "corner": "sf",
+   "temp": 85,
+   "lo": 72,
+   "hi": 255,
+   "margin_lo": 56,
+   "margin_hi": 127
+  }
+ ],
+ "C4": {
+  "passed": true,
+  "text": "smallest margin 48 codes with the edge cells confirmed at gear 5 ns (bar 16 at both edges in every corner); 48 codes from the gear 20 ns classes alone."
+ },
+ "C5": {
+  "passed": true,
+  "text": "0 hard-fail results at codes 112..144 over the 15 corners."
+ },
+ "C3": {
+  "passed": true,
+  "text": "every corner and supply has a chaotic code within 128 +-8."
+ },
+ "M1": {
+  "passed": true,
+  "text": "64 of 64 simulated dice pass (bar 58); one-sided 95 % Clopper-Pearson lower bound 95.4 %. Supplementary dice: 16 of 16. Classes at 128 confirmed at gear 5 ns; at gear 20 ns 64 of 64 dice are functional at 128 and 62 chaotic."
+ },
+ "M2": {
+  "passed": true,
+  "text": "64 of 64 dice have a chaotic code in 96..176 (supplementary 16 of 16)."
+ },
+ "M3": {
+  "passed": true,
+  "text": "0 dice with a large cycle, rail or simulation error at a tested code (of 80, supplementary included)."
+ },
+ "M4": {
+  "passed": true,
+  "text": "63 of 64 chaotic at exactly 128"
+ },
+ "mm_dice": [
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 1,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 2,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 3,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 4,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 5,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 6,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 7,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 8,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 9,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 10,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 11,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 12,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 13,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 14,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 15,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 16,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 17,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 18,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 19,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 20,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 21,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 22,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 23,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 24,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 25,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 26,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 27,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 28,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 29,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 30,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 31,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "typical",
+   "temp": 27,
+   "vdd": 3.3,
+   "seed": 32,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 101,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 102,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 103,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 104,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 105,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 106,
+   "cls128": "periodic-window",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": false,
+   "chaotic_codes": [
+    96,
+    100,
+    104,
+    108,
+    112,
+    120,
+    124,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160
+   ],
+   "core": true,
+   "cls20": "periodic-window"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 107,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 108,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 109,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 110,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 111,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 112,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 113,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 114,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 115,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ss",
+   "temp": -40,
+   "vdd": 3.3,
+   "seed": 116,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 201,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 202,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 203,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 204,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 205,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 206,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 207,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 208,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 209,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "periodic-window"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 210,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 211,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 212,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 213,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 214,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 215,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "ff",
+   "temp": 85,
+   "vdd": 3.3,
+   "seed": 216,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": true,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 301,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 302,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 303,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 304,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 305,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 306,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 307,
+   "cls128": "periodic-window",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": false,
+   "chaotic_codes": [
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124,
+    132,
+    136,
+    140,
+    144,
+    148,
+    152,
+    156,
+    160,
+    164,
+    168,
+    172
+   ],
+   "core": false,
+   "cls20": "periodic-window"
+  },
+  {
+   "corner": "fs",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 308,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 309,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 310,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 311,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.0,
+   "seed": 312,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 313,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 314,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 315,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  },
+  {
+   "corner": "sf",
+   "temp": 27,
+   "vdd": 3.6,
+   "seed": 316,
+   "cls128": "double-scroll",
+   "m1": true,
+   "m2": true,
+   "m3": true,
+   "m4": true,
+   "chaotic_codes": [
+    128
+   ],
+   "core": false,
+   "cls20": "double-scroll"
+  }
+ ],
+ "P1": {
+  "passed": true,
+  "text": "every equilibrium unstable in 45 of 45 conditions and on 80 of 80 dice; equilibria per condition: [3]; transient growth and Jacobian agree within 25 % on every equilibrium in 45 of 45 conditions and 80 of 80 dice."
+ },
+ "P2": {
+  "passed": true,
+  "text": "basin: 42 of 42 starts end functional, 0 hard fail; power-up without reset: 135 runs, 0 large cycle or rail (gear 5 ns confirmed; gear 20 ns: 42 of 42 functional, 0 large cycle or rail)."
+ },
+ "P3": {
+  "passed": true,
+  "text": "5 of 5 40 ms runs functional with late V1 peak-to-peak within 5 % of early. Gear 20 ns: 5 of 5 functional. Background run: 100.0 ms reached at typical 27 \u00b0C, class D."
+ },
+ "Excursion and walk": {
+  "passed": true,
+  "text": "valid runs (supply current within 10 % of the code-128 run of the corner, lobe switches above 0) and functional after the return to 128 in typical 27 \u00b0C, ss -40 \u00b0C, ff 85 \u00b0C."
+ },
+ "RB": {
+  "passed": true,
+  "text": "xcorner: 10 of 10 pass; ramp: 30 of 30 pass; biaspin: 9 of 9 required cases (10 MOhm, +-100 nA) pass; other cases (limits): stbp_r1M_typical_T27 D, stbp_tone10mV_typical_T27 D, stbp_r1M_ss_T-40 W, stbp_tone10mV_ss_T-40 D, stbp_r1M_ff_T85 D, stbp_tone10mV_ff_T85 D; supply: 6 of 6 pass."
+ },
+ "Kick": {
+  "passed": true,
+  "text": "divergence 660 mV at 128 (bar > 100 mV), 0.026 mV at the periodic control code 48 (bar < 1 mV)."
+ },
+ "Time step": {
+  "passed": false,
+  "text": "same class in 7 of 8 cases. sf -40 \u00b0C code 120: gear 20n W, gear 5n D, trap 20n W, gear 2.5n D, trap 5n D. Agreement: gear 20n / gear 5n 7 of 8, gear 20n / trap 20n 8 of 8, gear 5n / trap 20n 7 of 8."
+ },
+ "confirm5n": {
+  "passed": true,
+  "text": "18 cells rerun at gear 5 ns, 1 changed class"
+ },
+ "DAC": {
+  "passed": true,
+  "text": "64 of 64 seeds monotonic (typical 27 \u00b0C); worst DNL -0.881 LSB, worst direct carry step 0.328 LSB."
+ },
+ "Limiter threshold": {
+  "passed": true,
+  "text": "threshold + 0.1006 V (sigma 3.90 mV) against the largest V2 - vcm of the nominal double scroll 0.0876 V: margin 13.0 mV = 3.3 sigma; threshold - 0.1066 V (sigma 4.55 mV) against 0.0889 V: margin 17.7 mV = 3.9 sigma (bar 3 sigma)."
+ },
+ "limiter_per_die": {
+  "min_margin_mV": -15.875353965538574,
+  "dice_at_knee": 19,
+  "dice": 80
+ },
+ "Simulation errors": {
+  "passed": true,
+  "text": "0 sim-error entries and 0 runs that end before 0.98 tstop in 938 transient runs."
+ }
+}

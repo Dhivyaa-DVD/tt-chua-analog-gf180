@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Apply the current classifier (chua_classify.py) to kept runs (<runs>/<tag>/out.npy) without
 simulating again, and update the class fields of their result.json.  The classification window
-starts at the t0 of the run (stored in result.json; for older runs: --t0, default tstop / 3).
+starts at the t0 of the run (stored in result.json).  Older runs have no t0: give --t0, or the
+default is t_end / 3, which is wrong for a run made with --tsettle.
 Runs written before result.json carried tstop and t_end get them from tb.sp and out.npy; a run
 that ended before 0.98 tstop is reported as sim-error, as in sim_chua.py.
 usage: reclassify_kept.py [--runs DIR] [--t0 SECONDS] [--summary OUT.json] <tag> [<tag> ...]
@@ -48,7 +49,7 @@ for tag in a.tags:
     new = sc.classify(d[:, 0], d[:, 1] - vcm, d[:, 2] - vcm, d[:, 3] - vcm, t0)
     old = r.get("cls")
     for k in ("switches", "period", "f_orbit_hz", "v1pp_tail", "v1_tail_mean", "periodic_from_s",
-              "switches_periodic"):
+              "switches_periodic", "npeaks", "fpeak_hz", "fspec_hz", "fspiral_hz"):
         r.pop(k, None)
     r.update(new, t0=t0)
     r.setdefault("t_end", float(d[-1, 0]))
